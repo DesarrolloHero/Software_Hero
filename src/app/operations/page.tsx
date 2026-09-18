@@ -6,7 +6,9 @@ export default async function OperationsPage() {
 
   return (
     <main className="app-shell narrow-shell">
-      <Link className="back-link" href="/phase-one-check">← Volver a la prueba</Link>
+      <Link className="back-link" href="/phase-one-check">
+        ← Volver a la prueba
+      </Link>
       <p className="eyebrow">RUTA PROTEGIDA</p>
       <h1>Edición de activos</h1>
       <p>Acceso concedido a {user.email}. Este permiso pertenece al operador.</p>

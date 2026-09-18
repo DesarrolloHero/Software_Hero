@@ -14,11 +14,11 @@ Abrir `http://localhost:3000`.
 
 ## Identidades demo
 
-| Correo | Contraseña | Rol |
-| --- | --- | --- |
-| `owner@agenciahero.test` | `Owner123!` | Propietario |
-| `operator@agenciahero.test` | `Operator123!` | Operador |
-| `viewer@agenciahero.test` | `Viewer123!` | Solo lectura |
+| Correo                      | Contraseña     | Rol          |
+| --------------------------- | -------------- | ------------ |
+| `owner@agenciahero.test`    | `Owner123!`    | Propietario  |
+| `operator@agenciahero.test` | `Operator123!` | Operador     |
+| `viewer@agenciahero.test`   | `Viewer123!`   | Solo lectura |
 
 ## Casos esperados
 

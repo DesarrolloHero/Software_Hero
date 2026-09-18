@@ -71,10 +71,7 @@ function decode(value: string): SessionPayload | null {
   }
 
   const expectedSignature = sign(encodedPayload);
-  const signaturesMatch = timingSafeEqual(
-    Buffer.from(signature),
-    Buffer.from(expectedSignature),
-  );
+  const signaturesMatch = timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature));
 
   if (!signaturesMatch) {
     return null;

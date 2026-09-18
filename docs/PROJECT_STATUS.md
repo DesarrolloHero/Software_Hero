@@ -22,7 +22,7 @@ Fecha de corte: 2026-09-17
 
 ### Fase 1 — Fundaciones
 
-- [ ] Repositorio institucional, estructura y flujo de ramas.
+- [ ] Repositorio institucional y reglas de GitHub; flujo local de ramas, commits y Pull Requests documentado en `docs/CONTRIBUTING.md`.
 - [ ] Entornos de desarrollo, staging y producción.
 - [ ] Base de datos y migraciones iniciales.
 - [x] Autenticación, roles y permisos en modo local de validación.

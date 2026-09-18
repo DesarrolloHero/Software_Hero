@@ -15,7 +15,9 @@ export default async function PhaseOneCheckPage() {
 
   return (
     <main className="app-shell narrow-shell">
-      <Link className="back-link" href="/dashboard">← Volver al panel</Link>
+      <Link className="back-link" href="/dashboard">
+        ← Volver al panel
+      </Link>
       <p className="eyebrow">PRUEBA MANUAL</p>
       <h1>Autenticación y roles</h1>
       <p className="lede">
@@ -33,7 +35,9 @@ export default async function PhaseOneCheckPage() {
                 <h2>{check.label}</h2>
                 <p>Permiso de servidor: {check.permission}</p>
               </div>
-              <Link className="button-secondary" href={check.href}>Probar ruta</Link>
+              <Link className="button-secondary" href={check.href}>
+                Probar ruta
+              </Link>
             </article>
           );
         })}

@@ -1,11 +1,21 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const protectedPaths = ["/dashboard", "/phase-one-check", "/admin", "/operations", "/audit", "/assets", "/deployments", "/users", "/alerts", "/reports", "/backups"];
+const protectedPaths = [
+  "/dashboard",
+  "/phase-one-check",
+  "/admin",
+  "/operations",
+  "/audit",
+  "/assets",
+  "/deployments",
+  "/users",
+  "/alerts",
+  "/reports",
+  "/backups",
+];
 
 export function proxy(request: NextRequest) {
-  const isProtected = protectedPaths.some((path) =>
-    request.nextUrl.pathname.startsWith(path),
-  );
+  const isProtected = protectedPaths.some((path) => request.nextUrl.pathname.startsWith(path));
   const hasSessionCookie = Boolean(request.cookies.get("hero_session"));
 
   if (isProtected && !hasSessionCookie) {
@@ -16,5 +26,17 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/phase-one-check/:path*", "/admin/:path*", "/operations/:path*", "/audit/:path*", "/assets/:path*", "/deployments/:path*", "/users/:path*", "/alerts/:path*", "/reports/:path*", "/backups/:path*"],
+  matcher: [
+    "/dashboard/:path*",
+    "/phase-one-check/:path*",
+    "/admin/:path*",
+    "/operations/:path*",
+    "/audit/:path*",
+    "/assets/:path*",
+    "/deployments/:path*",
+    "/users/:path*",
+    "/alerts/:path*",
+    "/reports/:path*",
+    "/backups/:path*",
+  ],
 };

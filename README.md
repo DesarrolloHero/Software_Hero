@@ -33,6 +33,7 @@ npm run build
 - [Inventario](docs/INVENTORY.md)
 - [Seguridad](docs/SECURITY.md)
 - [Sistema de diseño provisional](docs/DESIGN.md)
+- [Guía de contribución](docs/CONTRIBUTING.md)
 
 ## Propiedad y seguridad
 

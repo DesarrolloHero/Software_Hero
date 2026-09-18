@@ -9,7 +9,9 @@ export default async function DeploymentsPage() {
     <main className="app-shell">
       <header className="topbar">
         <div>
-          <Link className="back-link" href="/dashboard">← Volver al panel</Link>
+          <Link className="back-link" href="/dashboard">
+            ← Volver al panel
+          </Link>
           <p className="eyebrow">MÓDULO CORE / HISTORIAL</p>
           <h1>Despliegues registrados</h1>
           <p className="lede">Consulta para {user.email}. Esta vista no ejecuta despliegues.</p>
@@ -18,15 +20,37 @@ export default async function DeploymentsPage() {
       </header>
       <div className="table-wrap">
         <table>
-          <thead><tr><th>Aplicación</th><th>Entorno</th><th>Versión</th><th>Estado</th><th>Fecha</th><th>Responsable</th></tr></thead>
-          <tbody>{demoDeployments.map((deployment) => (
-            <tr key={deployment.id}>
-              <td><strong>{deployment.application}</strong><small>{deployment.id}</small></td>
-              <td>{deployment.environment}</td><td>{deployment.version}</td>
-              <td><span className={`asset-status ${deployment.status === "Fallido" ? "pendiente" : "operativo"}`}>{deployment.status}</span></td>
-              <td>{deployment.date}</td><td>{deployment.actor}</td>
+          <thead>
+            <tr>
+              <th>Aplicación</th>
+              <th>Entorno</th>
+              <th>Versión</th>
+              <th>Estado</th>
+              <th>Fecha</th>
+              <th>Responsable</th>
             </tr>
-          ))}</tbody>
+          </thead>
+          <tbody>
+            {demoDeployments.map((deployment) => (
+              <tr key={deployment.id}>
+                <td>
+                  <strong>{deployment.application}</strong>
+                  <small>{deployment.id}</small>
+                </td>
+                <td>{deployment.environment}</td>
+                <td>{deployment.version}</td>
+                <td>
+                  <span
+                    className={`asset-status ${deployment.status === "Fallido" ? "pendiente" : "operativo"}`}
+                  >
+                    {deployment.status}
+                  </span>
+                </td>
+                <td>{deployment.date}</td>
+                <td>{deployment.actor}</td>
+              </tr>
+            ))}
+          </tbody>
         </table>
       </div>
     </main>

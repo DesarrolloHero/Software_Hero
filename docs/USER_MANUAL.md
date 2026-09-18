@@ -6,11 +6,11 @@ Ejecuta `npm.cmd run dev` y abre `http://localhost:3000`.
 
 Identidades disponibles únicamente para desarrollo:
 
-| Correo | Contraseña | Alcance |
-| --- | --- | --- |
-| `owner@agenciahero.test` | `Owner123!` | Todas las vistas demo |
+| Correo                      | Contraseña     | Alcance                            |
+| --------------------------- | -------------- | ---------------------------------- |
+| `owner@agenciahero.test`    | `Owner123!`    | Todas las vistas demo              |
 | `operator@agenciahero.test` | `Operator123!` | Consulta, edición demo e historial |
-| `viewer@agenciahero.test` | `Viewer123!` | Consulta de dashboard e inventario |
+| `viewer@agenciahero.test`   | `Viewer123!`   | Consulta de dashboard e inventario |
 
 ## Navegación
 

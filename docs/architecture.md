@@ -12,18 +12,18 @@ Las aplicaciones existentes se registrarán y monitorearán; no se reescribirán
 
 ## Stack en evaluación
 
-| Área | Propuesta | Estado |
-| --- | --- | --- |
-| Frontend y backend | Next.js App Router, React y TypeScript estricto | Provisional |
-| Base de datos | PostgreSQL, posiblemente Supabase como proveedor | Provisional |
-| ORM | Drizzle | Provisional |
-| Autenticación | Supabase Auth | Provisional |
-| Autorización | RBAC, comprobaciones en servidor y RLS donde corresponda | Provisional |
-| Interfaz | Tailwind CSS y shadcn/ui | Provisional |
-| Validación | Zod | Provisional |
-| Testing | Vitest y Playwright | Provisional |
-| Hosting | Vercel como opción inicial | Provisional |
-| CI/CD | GitHub Actions | Provisional |
+| Área               | Propuesta                                                | Estado      |
+| ------------------ | -------------------------------------------------------- | ----------- |
+| Frontend y backend | Next.js App Router, React y TypeScript estricto          | Provisional |
+| Base de datos      | PostgreSQL, posiblemente Supabase como proveedor         | Provisional |
+| ORM                | Drizzle                                                  | Provisional |
+| Autenticación      | Supabase Auth                                            | Provisional |
+| Autorización       | RBAC, comprobaciones en servidor y RLS donde corresponda | Provisional |
+| Interfaz           | Tailwind CSS y shadcn/ui                                 | Provisional |
+| Validación         | Zod                                                      | Provisional |
+| Testing            | Vitest y Playwright                                      | Provisional |
+| Hosting            | Vercel como opción inicial                               | Provisional |
+| CI/CD              | GitHub Actions                                           | Provisional |
 
 No se instalarán tecnologías adicionales hasta aprobar esta propuesta y justificar cada dependencia.
 
