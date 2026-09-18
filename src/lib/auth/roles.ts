@@ -1,17 +1,6 @@
-export const roles = ["owner", "operator", "viewer"] as const;
+import { permissions, roles, type Permission, type Role } from "@/contracts/identity";
 
-export type Role = (typeof roles)[number];
-
-export const permissions = [
-  "view_dashboard",
-  "view_assets",
-  "edit_assets",
-  "delete_assets",
-  "manage_users",
-  "view_audit",
-] as const;
-
-export type Permission = (typeof permissions)[number];
+export { permissions, roles, type Permission, type Role };
 
 const rolePermissions: Record<Role, readonly Permission[]> = {
   owner: permissions,
