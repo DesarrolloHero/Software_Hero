@@ -4,10 +4,10 @@ Fecha de corte: 2026-09-17
 
 ## Estado general
 
-- Fase actual: Fase 0 — Definición.
-- Estado: en definición; no se deben implementar módulos de negocio todavía.
+- Fase actual: Fase 2 — Módulos core.
+- Estado: dashboard central e inventario de activos demo implementados; persistencia definitiva y datos institucionales siguen pendientes.
 - Desarrolladores: Nicolás Corredor y Santiago Pineda.
-- Código existente: fundación mínima de Next.js; no hay autenticación, base de datos ni integraciones.
+- Código existente: fundación Next.js con sesión local de desarrollo, RBAC, dashboard e inventario demo protegidos; todavía no hay base de datos ni integraciones.
 - Validación disponible: `npm run lint` y `npm run build` pasan.
 
 ## Checklist maestro
@@ -25,12 +25,14 @@ Fecha de corte: 2026-09-17
 - [ ] Repositorio institucional, estructura y flujo de ramas.
 - [ ] Entornos de desarrollo, staging y producción.
 - [ ] Base de datos y migraciones iniciales.
-- [ ] Autenticación, roles y permisos.
+- [x] Autenticación, roles y permisos en modo local de validación.
+- [ ] Sustituir autenticación local por proveedor aprobado y persistencia/RLS.
 - [ ] Layout, navegación y componentes compartidos.
 
 ### Fase 2 — Módulos core
 
-- [ ] Dashboard central.
+- [x] Dashboard central con métricas demo.
+- [x] Inventario de activos en modo consulta demo.
 - [ ] Dominios.
 - [ ] Hosting y servidores.
 - [ ] Aplicaciones.

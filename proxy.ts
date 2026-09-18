@@ -1,0 +1,20 @@
+import { NextResponse, type NextRequest } from "next/server";
+
+const protectedPaths = ["/dashboard", "/phase-one-check", "/admin", "/operations", "/audit", "/assets"];
+
+export function proxy(request: NextRequest) {
+  const isProtected = protectedPaths.some((path) =>
+    request.nextUrl.pathname.startsWith(path),
+  );
+  const hasSessionCookie = Boolean(request.cookies.get("hero_session"));
+
+  if (isProtected && !hasSessionCookie) {
+    return NextResponse.redirect(new URL("/", request.url));
+  }
+
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: ["/dashboard/:path*", "/phase-one-check/:path*", "/admin/:path*", "/operations/:path*", "/audit/:path*", "/assets/:path*"],
+};

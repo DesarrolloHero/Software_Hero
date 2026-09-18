@@ -16,8 +16,10 @@
 
 ## D-003 — Autorización
 
-- Estado: propuesta pendiente de matriz de permisos.
+- Estado: matriz inicial implementada para validación local; aprobación definitiva y persistencia siguen pendientes.
 - Supabase Auth para identidad, middleware para protección de navegación, comprobaciones en servidor y RLS como defensa en profundidad.
+- Matriz local: `owner` administra usuarios, activos, auditoría y acciones destructivas; `operator` consulta y edita activos y consulta auditoría; `viewer` solo consulta el dashboard y los activos.
+- La identidad local de desarrollo no debe desplegarse a staging o producción.
 
 ## D-004 — Secretos
 

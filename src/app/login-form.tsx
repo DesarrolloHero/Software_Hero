@@ -1,0 +1,38 @@
+"use client";
+
+import { useActionState } from "react";
+import { login, type LoginState } from "./actions/auth";
+
+export function LoginForm() {
+  const [state, action, pending] = useActionState<LoginState | undefined, FormData>(
+    login,
+    undefined,
+  );
+
+  return (
+    <form action={action} className="login-form">
+      <label htmlFor="email">Correo</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        defaultValue="owner@agenciahero.test"
+        required
+      />
+      <label htmlFor="password">Contraseña</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autoComplete="current-password"
+        defaultValue="Owner123!"
+        required
+      />
+      {state?.error ? <p className="form-error">{state.error}</p> : null}
+      <button type="submit" disabled={pending}>
+        {pending ? "Validando..." : "Iniciar sesión"}
+      </button>
+    </form>
+  );
+}
