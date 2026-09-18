@@ -4,10 +4,10 @@ Fecha de corte: 2026-09-17
 
 ## Estado general
 
-- Fase actual: Fase 2 — Módulos core.
-- Estado: dashboard central e inventario de activos demo implementados; persistencia definitiva y datos institucionales siguen pendientes.
+- Fase actual: Fase 3 — Operación demo.
+- Estado: módulos core y vistas operativas demo implementados para revisión local; persistencia, proveedores e integraciones reales siguen pendientes.
 - Desarrolladores: Nicolás Corredor y Santiago Pineda.
-- Código existente: fundación Next.js con sesión local de desarrollo, RBAC, dashboard e inventario demo protegidos; todavía no hay base de datos ni integraciones.
+- Código existente: fundación Next.js con sesión local de desarrollo, RBAC, dashboard, inventario, historial, auditoría y vistas operativas demo protegidas; todavía no hay base de datos ni integraciones.
 - Validación disponible: `npm run lint` y `npm run build` pasan.
 
 ## Checklist maestro
@@ -33,25 +33,23 @@ Fecha de corte: 2026-09-17
 
 - [x] Dashboard central con métricas demo.
 - [x] Inventario de activos en modo consulta demo.
-- [ ] Dominios.
-- [ ] Hosting y servidores.
-- [ ] Aplicaciones.
-- [ ] Despliegues e historial.
-- [ ] Seguridad y auditoría.
+- [x] Dominios, hosting, servidores y aplicaciones como tipos del inventario demo.
+- [x] Despliegues e historial en modo registro demo.
+- [x] Seguridad y auditoría en modo consulta demo.
 
 ### Fase 3 — Operación
 
-- [ ] Usuarios internos.
-- [ ] Alertas y notificaciones.
-- [ ] Reportes y exportación.
-- [ ] Respaldos y recuperación.
+- [x] Usuarios internos en modo demo.
+- [x] Alertas y notificaciones en modo consulta preliminar.
+- [x] Reportes en modo demo sin exportación.
+- [x] Respaldos y recuperación como control preliminar sin proveedor.
 
 ### Fase 4 — Cierre
 
 - [ ] Pruebas de flujos críticos.
-- [ ] CI/CD.
+- [x] CI de lint y build preparado; no incluye despliegue automático.
 - [ ] Producción.
-- [ ] Documentación técnica y manual de usuario.
+- [x] Manual de usuario y checklist de producción.
 - [ ] Entrega institucional de accesos y propiedad.
 
 ## Bloqueos
@@ -63,4 +61,4 @@ Fecha de corte: 2026-09-17
 
 ## Siguiente tarea única
 
-Aprobar la estructura del repositorio y el stack provisional después de revisar `docs/ARCHITECTURE.md`.
+Revisar manualmente todas las vistas demo y aprobar proveedor, base de datos, identidad, RLS, alertas, respaldos y criterios de aceptación antes de convertirlas en módulos persistentes o publicar.

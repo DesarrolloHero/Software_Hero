@@ -39,6 +39,12 @@ export default async function DashboardPage() {
           <Link className="text-link" href="/phase-one-check">Abrir verificación manual →</Link>
         </article>
         <article className="panel">
+          <span className="muted-label">Operación</span>
+          <h2>Control interno</h2>
+          <p>Accesos, alertas, reportes y continuidad permanecen en modo preliminar.</p>
+          <div className="link-stack"><Link className="text-link" href="/users">Usuarios →</Link><Link className="text-link" href="/alerts">Alertas →</Link><Link className="text-link" href="/reports">Reportes →</Link><Link className="text-link" href="/backups">Respaldos →</Link></div>
+        </article>
+        <article className="panel">
           <span className="muted-label">Inventario demo</span>
           <div className="metric-row">
             <div><strong>{summary.total}</strong><span>Activos</span></div>
@@ -46,6 +52,12 @@ export default async function DashboardPage() {
             <div><strong>{summary.needsReview + summary.pending}</strong><span>Por revisar</span></div>
           </div>
           <Link className="text-link" href="/assets">Abrir inventario →</Link>
+        </article>
+        <article className="panel">
+          <span className="muted-label">Operación controlada</span>
+          <h2>Historial y auditoría</h2>
+          <p>Los despliegues solo se registran; las acciones reales siguen deshabilitadas.</p>
+          <div className="link-stack"><Link className="text-link" href="/deployments">Ver despliegues →</Link><Link className="text-link" href="/audit">Ver auditoría →</Link></div>
         </article>
         <article className="panel">
           <span className="muted-label">Permisos de esta sesión</span>

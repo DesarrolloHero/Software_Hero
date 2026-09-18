@@ -68,4 +68,5 @@ td small { color: var(--muted); margin-top: 5px; font-size: .68rem; }
 .asset-status.operativo { color: var(--success); }
 .asset-status.revisar { color: var(--accent-dark); }
 .asset-status.pendiente { color: var(--danger); }
+.link-stack { display: grid; gap: 10px; margin-top: 20px; }
 @media (max-width: 700px) { .app-shell { width: min(100% - 28px, 1120px); padding-top: 28px; } .auth-shell { padding: 16px; } .content-grid { grid-template-columns: 1fr; } .topbar, .check-row { align-items: stretch; flex-direction: column; } .check-row .button-secondary { text-align: center; } }
