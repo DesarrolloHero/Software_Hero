@@ -1,0 +1,103 @@
+import { z } from "zod";
+
+export const roles = ["owner", "operator", "viewer"] as const;
+export const permissions = [
+  "view_dashboard",
+  "view_assets",
+  "edit_assets",
+  "delete_assets",
+  "manage_users",
+  "view_audit",
+] as const;
+
+export const roleSchema = z.enum(roles);
+export const permissionSchema = z.enum(permissions);
+export const userStatusSchema = z.enum(["active", "suspended"]);
+export const membershipStatusSchema = z.enum(["invited", "active", "suspended", "revoked"]);
+export const aalSchema = z.enum(["aal1", "aal2"]);
+
+export type Role = z.infer<typeof roleSchema>;
+export type Permission = z.infer<typeof permissionSchema>;
+export type UserStatus = z.infer<typeof userStatusSchema>;
+export type MembershipStatus = z.infer<typeof membershipStatusSchema>;
+export type AuthenticatorAssuranceLevel = z.infer<typeof aalSchema>;
+
+export const loginRequestSchema = z.object({
+  email: z.string().trim().toLowerCase().email().max(254),
+  password: z.string().min(1).max(1024),
+});
+
+export const mfaFactorRequestSchema = z.object({
+  factorId: z.string().uuid(),
+});
+
+export const mfaVerifyRequestSchema = mfaFactorRequestSchema.extend({
+  challengeId: z.string().uuid(),
+  code: z.string().regex(/^\d{6}$/),
+});
+
+export type UserDto = {
+  id: string;
+  email: string;
+  displayName: string;
+  status: UserStatus;
+};
+
+export type OrganizationSummaryDto = { id: string; name: string };
+
+export type MembershipDto = {
+  id: string;
+  organization: OrganizationSummaryDto;
+  role: Role;
+  status: MembershipStatus;
+};
+
+export type SessionDto = {
+  status: "authenticated" | "mfa_required";
+  currentAal: AuthenticatorAssuranceLevel;
+  nextAal: AuthenticatorAssuranceLevel;
+  expiresAt: string;
+};
+
+export type MeDto = {
+  user: UserDto;
+  memberships: MembershipDto[];
+  session: SessionDto;
+};
+
+export type EffectivePermissionsDto = {
+  userId: string;
+  organizationId: string;
+  membershipId: string;
+  role: Role;
+  permissions: Permission[];
+  evaluatedAt: string;
+};
+
+export type ApiSuccess<T> = { data: T; meta: { requestId: string } };
+
+export const apiErrorCodes = [
+  "VALIDATION_ERROR",
+  "INVALID_CREDENTIALS",
+  "SESSION_MISSING",
+  "SESSION_INVALID",
+  "SESSION_EXPIRED",
+  "SESSION_REFRESH_FAILED",
+  "MFA_REQUIRED",
+  "MFA_ENROLLMENT_REQUIRED",
+  "MFA_CHALLENGE_INVALID",
+  "USER_NOT_FOUND",
+  "USER_SUSPENDED",
+  "MEMBERSHIP_NOT_FOUND",
+  "MEMBERSHIP_INACTIVE",
+  "ORGANIZATION_NOT_FOUND",
+  "PERMISSION_DENIED",
+  "CSRF_VALIDATION_FAILED",
+  "RATE_LIMITED",
+  "INTERNAL_ERROR",
+] as const;
+
+export type ApiErrorCode = (typeof apiErrorCodes)[number];
+export type ApiError = {
+  error: { code: ApiErrorCode; message: string; requestId: string; details?: unknown };
+};
