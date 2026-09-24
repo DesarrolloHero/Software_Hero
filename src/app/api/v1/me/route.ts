@@ -1,12 +1,12 @@
-import { getMe } from "@/server/auth/identity";
-import { createSupabaseServerClient } from "@/server/supabase/server";
+import { currentIdentity } from "@/server/auth/current";
 import { handleApiError } from "@/server/http/handle-error";
-import { ok, requestId } from "@/server/http/api";
+import { fail, ok, requestId } from "@/server/http/api";
 
 export async function GET(request: Request) {
   const id = requestId(request);
   try {
-    return ok(await getMe(await createSupabaseServerClient()), id);
+    const identity = await currentIdentity();
+    return identity ? ok(identity, id) : fail("SESSION_MISSING", "No existe una sesión.", 401, id);
   } catch (error) {
     return handleApiError(error, id);
   }

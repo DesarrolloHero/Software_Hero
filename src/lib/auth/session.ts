@@ -7,7 +7,14 @@ import type { Role } from "./roles";
 
 const sessionCookie = "hero_session";
 const sessionDurationSeconds = 60 * 60 * 8;
-const secret = process.env.AUTH_SECRET ?? "local-development-secret-change-me";
+function sessionSecret() {
+  const configured = process.env.AUTH_SECRET;
+  if (configured) return configured;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("AUTH_SECRET is required outside the local demo environment.");
+  }
+  return "local-development-secret-change-me";
+}
 
 type SessionPayload = {
   userId: string;
@@ -55,7 +62,7 @@ function toSafeUser(user: AuthUser & { password: string }): AuthUser {
 }
 
 function sign(value: string) {
-  return createHmac("sha256", secret).update(value).digest("base64url");
+  return createHmac("sha256", sessionSecret()).update(value).digest("base64url");
 }
 
 function encode(payload: SessionPayload) {
@@ -71,7 +78,12 @@ function decode(value: string): SessionPayload | null {
   }
 
   const expectedSignature = sign(encodedPayload);
-  const signaturesMatch = timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature));
+  const suppliedBuffer = Buffer.from(signature);
+  const expectedBuffer = Buffer.from(expectedSignature);
+  if (suppliedBuffer.length !== expectedBuffer.length) {
+    return null;
+  }
+  const signaturesMatch = timingSafeEqual(suppliedBuffer, expectedBuffer);
 
   if (!signaturesMatch) {
     return null;
@@ -114,6 +126,16 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
   }
 
   return getDemoUsers().find((user) => user.id === payload.userId) ?? null;
+}
+
+export async function getCurrentDemoSession() {
+  const cookieStore = await cookies();
+  const value = cookieStore.get(sessionCookie)?.value;
+  const payload = value ? decode(value) : null;
+  if (!payload) return null;
+
+  const user = getDemoUsers().find((candidate) => candidate.id === payload.userId);
+  return user ? { user, expiresAt: payload.expiresAt } : null;
 }
 
 export async function requireUser() {

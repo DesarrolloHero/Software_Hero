@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { getRolePermissions, roleLabels, type Permission } from "@/lib/auth/roles";
-import { requireUser } from "@/lib/auth/session";
+import { roleLabels, type Permission } from "@/lib/auth/roles";
+import { requireSessionContext } from "@/server/auth/current";
 
 const checks: Array<{ label: string; permission: Permission; href: string }> = [
   { label: "Administrar usuarios y roles", permission: "manage_users", href: "/admin" },
@@ -10,8 +10,7 @@ const checks: Array<{ label: string; permission: Permission; href: string }> = [
 ];
 
 export default async function PhaseOneCheckPage() {
-  const user = await requireUser();
-  const allowed = getRolePermissions(user.role);
+  const { identity, effective, membership } = await requireSessionContext();
 
   return (
     <main className="app-shell narrow-shell">
@@ -21,11 +20,11 @@ export default async function PhaseOneCheckPage() {
       <p className="eyebrow">PRUEBA MANUAL</p>
       <h1>Autenticación y roles</h1>
       <p className="lede">
-        Usuario actual: <strong>{user.email}</strong> · {roleLabels[user.role]}
+        Usuario actual: <strong>{identity.user.email}</strong> · {roleLabels[membership.role]}
       </p>
       <div className="check-list">
         {checks.map((check) => {
-          const canAccess = allowed.includes(check.permission);
+          const canAccess = effective.permissions.includes(check.permission);
           return (
             <article className="check-row" key={check.permission}>
               <div>

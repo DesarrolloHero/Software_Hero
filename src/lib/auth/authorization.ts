@@ -1,13 +1,15 @@
 import { redirect } from "next/navigation";
-import { hasPermission, type Permission } from "./roles";
-import { requireUser } from "./session";
+import type { Permission } from "./roles";
+import { requireEffectivePermission } from "@/server/auth/current";
 
 export async function requirePermission(permission: Permission) {
-  const user = await requireUser();
-
-  if (!hasPermission(user.role, permission)) {
-    redirect("/forbidden");
-  }
-
-  return user;
+  const { identity, effective } = await requireEffectivePermission(permission);
+  const membership = identity.memberships.find((item) => item.id === effective.membershipId);
+  if (!membership) redirect("/forbidden");
+  return {
+    id: identity.user.id,
+    name: identity.user.displayName,
+    email: identity.user.email,
+    role: membership.role,
+  };
 }

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { logout } from "@/app/actions/auth";
-import { getRolePermissions, roleLabels } from "@/lib/auth/roles";
-import { requireUser } from "@/lib/auth/session";
+import { roleLabels } from "@/lib/auth/roles";
+import { requireSessionContext } from "@/server/auth/current";
 import { getAssetSummary } from "@/lib/assets/data";
 
 export default async function DashboardPage() {
-  const user = await requireUser();
+  const { identity, effective, membership } = await requireSessionContext();
   const summary = getAssetSummary();
 
   return (
@@ -24,12 +24,13 @@ export default async function DashboardPage() {
       <section className="profile-strip">
         <div>
           <span className="muted-label">Sesión activa</span>
-          <strong>{user.name}</strong>
-          <span>{user.email}</span>
+          <strong>{identity.user.displayName}</strong>
+          <span>{identity.user.email}</span>
         </div>
         <div>
           <span className="muted-label">Rol</span>
-          <strong>{roleLabels[user.role]}</strong>
+          <strong>{roleLabels[membership.role]}</strong>
+          <span>{membership.organization.name}</span>
         </div>
       </section>
       <section className="content-grid">
@@ -97,7 +98,7 @@ export default async function DashboardPage() {
         <article className="panel">
           <span className="muted-label">Permisos de esta sesión</span>
           <ul className="permission-list">
-            {getRolePermissions(user.role).map((permission) => (
+            {effective.permissions.map((permission) => (
               <li key={permission}>{permission}</li>
             ))}
           </ul>

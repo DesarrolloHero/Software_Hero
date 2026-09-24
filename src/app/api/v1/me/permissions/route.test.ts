@@ -1,14 +1,27 @@
 import { describe, expect, it, vi } from "vitest";
 
-const { getEffectivePermissions } = vi.hoisted(() => ({ getEffectivePermissions: vi.fn() }));
-vi.mock("@/server/auth/identity", () => ({ getEffectivePermissions }));
-vi.mock("@/server/supabase/server", () => ({ createSupabaseServerClient: vi.fn() }));
+const { currentIdentity, currentPermissions } = vi.hoisted(() => ({
+  currentIdentity: vi.fn(),
+  currentPermissions: vi.fn(),
+}));
+vi.mock("@/server/auth/current", () => ({ currentIdentity, currentPermissions }));
 
 import { GET } from "./route";
 
 describe("GET /api/v1/me/permissions", () => {
   it("returns permissions evaluated by the backend", async () => {
-    getEffectivePermissions.mockResolvedValue({
+    currentIdentity.mockResolvedValue({
+      user: { id: "user-1" },
+      memberships: [
+        {
+          id: "membership-1",
+          organization: { id: "46cc7304-8b15-4275-ab6a-b01300744a84", name: "Hero" },
+          role: "viewer",
+          status: "active",
+        },
+      ],
+    });
+    currentPermissions.mockResolvedValue({
       userId: "user-1",
       organizationId: "46cc7304-8b15-4275-ab6a-b01300744a84",
       membershipId: "membership-1",

@@ -1,7 +1,8 @@
 import { cookies } from "next/headers";
+import { timingSafeEqual } from "node:crypto";
 import { fail, requestId } from "./api";
 
-export const csrfCookieName = "hero_csrf";
+export const csrfCookieName = "__Host-csrf";
 export const csrfHeaderName = "x-csrf-token";
 
 export function validateSameOrigin(request: Request) {
@@ -22,7 +23,14 @@ export async function validateCsrf(request: Request) {
   const cookieToken = cookieStore.get(csrfCookieName)?.value;
   const headerToken = request.headers.get(csrfHeaderName);
 
-  if (!validateSameOrigin(request) || !cookieToken || !headerToken || cookieToken !== headerToken) {
+  const cookieBuffer = Buffer.from(cookieToken ?? "");
+  const headerBuffer = Buffer.from(headerToken ?? "");
+  const tokensMatch =
+    cookieBuffer.length > 0 &&
+    cookieBuffer.length === headerBuffer.length &&
+    timingSafeEqual(cookieBuffer, headerBuffer);
+
+  if (!validateSameOrigin(request) || !tokensMatch) {
     return fail("CSRF_VALIDATION_FAILED", "La solicitud no superó la validación CSRF.", 403, id);
   }
 
@@ -35,7 +43,7 @@ export async function issueCsrfToken() {
   cookieStore.set(csrfCookieName, token, {
     httpOnly: false,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: true,
     path: "/",
   });
   return token;

@@ -1,7 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { authenticate, clearSession, setSession } from "@/lib/auth/session";
+import { loginRequestSchema } from "@/contracts/identity";
+import { signIn, signOut } from "@/server/auth/current";
 
 export type LoginState = {
   error?: string;
@@ -11,21 +12,19 @@ export async function login(
   _state: LoginState | undefined,
   formData: FormData,
 ): Promise<LoginState> {
-  const email = String(formData.get("email") ?? "")
-    .trim()
-    .toLowerCase();
-  const password = String(formData.get("password") ?? "");
-  const user = authenticate(email, password);
+  const credentials = loginRequestSchema.safeParse({
+    email: formData.get("email"),
+    password: formData.get("password"),
+  });
 
-  if (!user) {
+  if (!credentials.success || !(await signIn(credentials.data.email, credentials.data.password))) {
     return { error: "Correo o contraseña incorrectos." };
   }
 
-  await setSession(user.id);
   redirect("/dashboard");
 }
 
 export async function logout() {
-  await clearSession();
+  await signOut();
   redirect("/");
 }

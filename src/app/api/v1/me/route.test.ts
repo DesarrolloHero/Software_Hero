@@ -1,14 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 
-const { getMe } = vi.hoisted(() => ({ getMe: vi.fn() }));
-vi.mock("@/server/auth/identity", () => ({ getMe }));
-vi.mock("@/server/supabase/server", () => ({ createSupabaseServerClient: vi.fn() }));
+const { currentIdentity } = vi.hoisted(() => ({ currentIdentity: vi.fn() }));
+vi.mock("@/server/auth/current", () => ({ currentIdentity }));
 
 import { GET } from "./route";
 
 describe("GET /api/v1/me", () => {
   it("returns user, memberships and AAL state without caching", async () => {
-    getMe.mockResolvedValue({
+    currentIdentity.mockResolvedValue({
       user: { id: "user-1", email: "owner@example.com", displayName: "Owner", status: "active" },
       memberships: [
         {

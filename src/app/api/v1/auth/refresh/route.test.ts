@@ -1,7 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 
-const { refreshSession } = vi.hoisted(() => ({ refreshSession: vi.fn() }));
+const { refreshSession, currentIdentity } = vi.hoisted(() => ({
+  refreshSession: vi.fn(),
+  currentIdentity: vi.fn(),
+}));
 vi.mock("@/server/http/security", () => ({ validateCsrf: async () => null }));
+vi.mock("@/server/auth/mode", () => ({ usesDemoAuth: () => false }));
+vi.mock("@/server/auth/current", () => ({ currentIdentity }));
 vi.mock("@/server/supabase/server", () => ({
   createSupabaseServerClient: async () => ({ auth: { refreshSession } }),
 }));
@@ -14,10 +19,18 @@ describe("POST /api/v1/auth/refresh", () => {
       data: { session: { expires_at: 1_800_000_000 } },
       error: null,
     });
+    currentIdentity.mockResolvedValue({
+      session: {
+        status: "authenticated",
+        currentAal: "aal2",
+        nextAal: "aal2",
+        expiresAt: "2027-01-15T08:00:00.000Z",
+      },
+    });
     const response = await POST(new Request("https://control.example/api/v1/auth/refresh"));
     const body = await response.json();
     expect(response.status).toBe(200);
-    expect(body.data.expiresAt).toBeDefined();
+    expect(body.data.session.expiresAt).toBeDefined();
     expect(JSON.stringify(body)).not.toMatch(/access_token|refresh_token/);
   });
 

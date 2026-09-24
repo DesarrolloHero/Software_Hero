@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
 import { LoginForm } from "./login-form";
-import { getCurrentUser } from "@/lib/auth/session";
+import { currentIdentity } from "@/server/auth/current";
 
 export default async function Home() {
-  if (await getCurrentUser()) {
+  if (await currentIdentity()) {
     redirect("/dashboard");
   }
 
@@ -12,10 +12,10 @@ export default async function Home() {
       <section className="auth-panel">
         <p className="eyebrow">HERO CONTROL / FASE 1</p>
         <h1>Acceso al control de infraestructura</h1>
-        <p className="lede">Entorno local de verificación para autenticación y permisos por rol.</p>
+        <p className="lede">Entorno local de verificación del contrato de identidad y permisos.</p>
         <LoginForm />
         <p className="dev-note">
-          Solo desarrollo: usa las identidades de prueba documentadas en la guía manual.
+          Modo demo local: no utiliza usuarios, contraseñas ni infraestructura de producción.
         </p>
       </section>
     </main>
