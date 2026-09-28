@@ -102,6 +102,7 @@ export async function currentPermissions(
 
 export async function requireEffectivePermission(permission: Permission) {
   const identity = await requireIdentity();
+  if (identity.session.currentAal !== "aal2") redirect("/mfa");
   const effective = await currentPermissions(identity);
   if (!effective?.permissions.includes(permission)) redirect("/forbidden");
   return { identity, effective };
@@ -109,6 +110,7 @@ export async function requireEffectivePermission(permission: Permission) {
 
 export async function requireSessionContext() {
   const identity = await requireIdentity();
+  if (identity.session.currentAal !== "aal2") redirect("/mfa");
   const effective = await currentPermissions(identity);
   const membership = identity.memberships.find((item) => item.id === effective?.membershipId);
   if (!effective || !membership) redirect("/forbidden");

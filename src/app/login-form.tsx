@@ -3,7 +3,11 @@
 import { useActionState } from "react";
 import { login, type LoginState } from "./actions/auth";
 
-export function LoginForm() {
+type LoginFormProps = {
+  isDemo: boolean;
+};
+
+export function LoginForm({ isDemo }: LoginFormProps) {
   const [state, action, pending] = useActionState<LoginState | undefined, FormData>(
     login,
     undefined,
@@ -17,7 +21,7 @@ export function LoginForm() {
         name="email"
         type="email"
         autoComplete="email"
-        defaultValue="owner@agenciahero.test"
+        defaultValue={isDemo ? "owner@agenciahero.test" : undefined}
         required
       />
       <label htmlFor="password">Contraseña</label>
@@ -26,7 +30,7 @@ export function LoginForm() {
         name="password"
         type="password"
         autoComplete="current-password"
-        defaultValue="Owner123!"
+        defaultValue={isDemo ? "Owner123!" : undefined}
         required
       />
       {state?.error ? <p className="form-error">{state.error}</p> : null}

@@ -11,7 +11,23 @@ export async function POST(request: Request) {
   try {
     const client = await createSupabaseServerClient();
     await requireSupabaseUser(client);
-    const { data, error } = await client.auth.mfa.enroll({ factorType: "totp" });
+
+    const { data: factors, error: factorsError } = await client.auth.mfa.listFactors();
+    if (factorsError) throw factorsError;
+
+    const staleFactors = factors.all.filter(
+      (factor) => factor.factor_type === "totp" && factor.status === "unverified",
+    );
+    const removals = await Promise.all(
+      staleFactors.map((factor) => client.auth.mfa.unenroll({ factorId: factor.id })),
+    );
+    const removalError = removals.find((result) => result.error)?.error;
+    if (removalError) throw removalError;
+
+    const { data, error } = await client.auth.mfa.enroll({
+      factorType: "totp",
+      friendlyName: "HERO CONTROL",
+    });
     if (error) throw error;
     return ok({ factorId: data.id, qrCode: data.totp.qr_code, uri: data.totp.uri }, id);
   } catch (error) {
