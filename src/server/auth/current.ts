@@ -17,17 +17,22 @@ function demoMembershipId(role: Role) {
   return `00000000-0000-4000-8000-00000000000${role === "owner" ? "2" : role === "operator" ? "3" : "4"}`;
 }
 
-export async function signIn(email: string, password: string) {
+export async function signInWithIdentity(email: string, password: string): Promise<MeDto | null> {
   if (usesDemoAuth()) {
     const user = authenticate(email, password);
-    if (!user) return false;
+    if (!user) return null;
     await setSession(user.id);
-    return true;
+    return currentIdentity();
   }
 
   const client = await createSupabaseServerClient();
   const { error } = await client.auth.signInWithPassword({ email, password });
-  return !error;
+  if (error) return null;
+
+  // Keep the authenticated client for the identity lookup. A newly-issued
+  // session lives in this client's memory before the browser can return the
+  // Set-Cookie header on a subsequent request.
+  return getMe(client);
 }
 
 export async function signOut() {

@@ -1,12 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { signIn, currentIdentity, issueCsrfToken } = vi.hoisted(() => ({
-  signIn: vi.fn(),
-  currentIdentity: vi.fn(),
+const { signInWithIdentity, issueCsrfToken } = vi.hoisted(() => ({
+  signInWithIdentity: vi.fn(),
   issueCsrfToken: vi.fn(),
 }));
 
-vi.mock("@/server/auth/current", () => ({ signIn, currentIdentity }));
+vi.mock("@/server/auth/current", () => ({ signInWithIdentity }));
 
 vi.mock("@/server/http/security", async (loadOriginal) => {
   const original = await loadOriginal<typeof import("@/server/http/security")>();
@@ -34,8 +33,7 @@ describe("POST /api/v1/auth/login", () => {
   });
 
   it("returns the complete identity contract after login", async () => {
-    signIn.mockResolvedValue(true);
-    currentIdentity.mockResolvedValue({
+    signInWithIdentity.mockResolvedValue({
       user: { id: "user-1", email: "owner@example.com", displayName: "Owner", status: "active" },
       memberships: [],
       session: {
@@ -57,7 +55,7 @@ describe("POST /api/v1/auth/login", () => {
   });
 
   it("does not disclose whether the account exists", async () => {
-    signIn.mockResolvedValue(false);
+    signInWithIdentity.mockResolvedValue(null);
     const response = await POST(loginRequest({ email: "nobody@example.com", password: "wrong" }));
     expect(response.status).toBe(401);
     expect((await response.json()).error.code).toBe("INVALID_CREDENTIALS");
@@ -67,6 +65,6 @@ describe("POST /api/v1/auth/login", () => {
     const response = await POST(loginRequest({ email: "invalid", password: "" }));
     expect(response.status).toBe(400);
     expect((await response.json()).error.code).toBe("VALIDATION_ERROR");
-    expect(signIn).not.toHaveBeenCalled();
+    expect(signInWithIdentity).not.toHaveBeenCalled();
   });
 });
