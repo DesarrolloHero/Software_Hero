@@ -5,12 +5,13 @@ export default function ForbiddenPage() {
     <main className="auth-shell">
       <section className="auth-panel">
         <p className="eyebrow">403 / ACCESO DENEGADO</p>
-        <h1>Este rol no tiene ese permiso</h1>
+        <h1>No tienes acceso a esta sección</h1>
         <p className="lede">
-          La decisión se tomó en servidor, aunque la ruta se haya escrito manualmente.
+          Tu cuenta no tiene el permiso necesario. Si lo necesitas para tu trabajo, consulta con el
+          administrador.
         </p>
-        <Link className="button-primary" href="/phase-one-check">
-          Volver a verificar
+        <Link className="button-primary" href="/dashboard">
+          Volver a mi panel
         </Link>
       </section>
     </main>

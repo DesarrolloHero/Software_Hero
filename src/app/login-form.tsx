@@ -33,7 +33,11 @@ export function LoginForm({ isDemo }: LoginFormProps) {
         defaultValue={isDemo ? "Owner123!" : undefined}
         required
       />
-      {state?.error ? <p className="form-error">{state.error}</p> : null}
+      {state?.error ? (
+        <p className="form-error" role="alert">
+          {state.error}
+        </p>
+      ) : null}
       <button type="submit" disabled={pending}>
         {pending ? "Validando..." : "Iniciar sesión"}
       </button>

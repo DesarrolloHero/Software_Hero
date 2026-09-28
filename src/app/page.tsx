@@ -14,14 +14,16 @@ export default async function Home() {
   return (
     <main className="auth-shell">
       <section className="auth-panel">
-        <p className="eyebrow">HERO CONTROL / FASE 1</p>
-        <h1>Acceso al control de infraestructura</h1>
-        <p className="lede">Entorno local de verificación del contrato de identidad y permisos.</p>
+        <p className="eyebrow">AGENCIA HERO · HERO CONTROL</p>
+        <h1>Tu equipo, en un solo lugar.</h1>
+        <p className="lede">
+          Ingresa para encontrar tus herramientas, reportar problemas y consultar tus solicitudes.
+        </p>
         <LoginForm isDemo={isDemo} />
         <p className="dev-note">
           {isDemo
             ? "Modo demo local: no utiliza usuarios, contraseñas ni infraestructura de producción."
-            : "Conectado al entorno Supabase autorizado para pruebas de Fase 1."}
+            : "Usa tu cuenta autorizada. Al ingresar, verificaremos tu identidad con un segundo factor."}
         </p>
       </section>
     </main>
