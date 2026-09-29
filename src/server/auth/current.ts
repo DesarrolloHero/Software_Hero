@@ -113,6 +113,33 @@ export async function requireEffectivePermission(permission: Permission) {
   return { identity, effective };
 }
 
+export async function requireOrganizationPermission(
+  organizationId: string,
+  permission: Permission,
+) {
+  const identity = await requireIdentity();
+  if (identity.session.currentAal !== "aal2") redirect("/mfa");
+
+  const membership = identity.memberships.find(
+    (item) => item.organization.id === organizationId && item.status === "active",
+  );
+  if (!membership) redirect("/forbidden");
+
+  const effective = usesDemoAuth()
+    ? {
+        userId: identity.user.id,
+        organizationId,
+        membershipId: membership.id,
+        role: membership.role,
+        permissions: [...getRolePermissions(membership.role)],
+        evaluatedAt: new Date().toISOString(),
+      }
+    : await getEffectivePermissions(await createSupabaseServerClient(), organizationId);
+
+  if (!effective.permissions.includes(permission)) redirect("/forbidden");
+  return { identity, effective, membership };
+}
+
 export async function requireSessionContext() {
   const identity = await requireIdentity();
   if (identity.session.currentAal !== "aal2") redirect("/mfa");

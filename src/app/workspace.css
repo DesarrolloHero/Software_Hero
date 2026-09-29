@@ -1130,6 +1130,43 @@ html .mfa-qr {
   flex-wrap: wrap;
   margin-top: 15px;
 }
+.personnel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.personnel-toolbar .filter-bar {
+  margin: 0;
+}
+.personnel-actions {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+.personnel-actions button {
+  padding: 7px 10px;
+  font-size: 11px;
+}
+html .personnel-danger {
+  background: #57252c;
+  border-color: #91404a;
+  color: #ffd9d5;
+}
+html .personnel-danger:hover {
+  background: #71313a;
+  border-color: #b95b65;
+}
+@media (max-width: 760px) {
+  .personnel-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .personnel-toolbar > button {
+    width: 100%;
+  }
+}
 .badge-row {
   display: flex;
   align-items: center;

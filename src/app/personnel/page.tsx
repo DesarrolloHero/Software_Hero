@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireEffectivePermission } from "@/server/auth/current";
+import { getEffectivePermissions } from "@/server/auth/identity";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 import { PersonnelDirectory } from "./personnel-directory";
 
@@ -23,17 +24,22 @@ export default async function PersonnelPage() {
 
   const organizations = await Promise.all(
     memberships.map(async (membership) => {
-      const { data, error } = await client
-        .from("personnel_employees")
-        .select(
-          "id,organization_id,employee_number,full_name,clothing_size,job_title,contract_type,hire_date,work_email,employment_status",
-        )
-        .eq("organization_id", membership.organization.id)
-        .order("full_name");
+      const [effective, personnelResult] = await Promise.all([
+        getEffectivePermissions(client, membership.organization.id),
+        client
+          .from("personnel_employees")
+          .select(
+            "id,organization_id,employee_number,full_name,clothing_size,job_title,contract_type,hire_date,work_email,employment_status",
+          )
+          .eq("organization_id", membership.organization.id)
+          .order("full_name"),
+      ]);
+      const { data, error } = personnelResult;
       if (error) throw error;
       return {
         organization: membership.organization,
         personnel: (data ?? []) as PersonnelDirectoryRow[],
+        canManage: effective.permissions.includes("manage_personnel"),
       };
     }),
   );
