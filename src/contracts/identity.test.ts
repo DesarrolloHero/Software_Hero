@@ -7,9 +7,18 @@ describe("identity contract", () => {
     expect(roleSchema.safeParse("admin").success).toBe(false);
   });
 
-  it("keeps the six agreed permissions", () => {
-    expect(permissions).toHaveLength(6);
-    expect(permissions).toContain("manage_users");
+  it("keeps the agreed platform and personnel permissions", () => {
+    expect(permissions).toEqual([
+      "view_dashboard",
+      "view_assets",
+      "edit_assets",
+      "delete_assets",
+      "manage_users",
+      "view_audit",
+      "view_personnel",
+      "manage_personnel",
+      "view_personnel_sensitive",
+    ]);
   });
 
   it("supports all membership lifecycle states", () => {

@@ -20,7 +20,12 @@ begin
         updated_at = now();
 
   insert into public.organizations (id, name)
-  values ('00000000-0000-4000-8000-000000000001', 'Agencia Hero — Test')
+  values ('00000000-0000-4000-8000-000000000001', 'Agencia Hero')
+  on conflict (id) do update
+    set name = excluded.name;
+
+  insert into public.organizations (id, name)
+  values ('00000000-0000-4000-8000-000000000010', 'Nimbo')
   on conflict (id) do update
     set name = excluded.name;
 
@@ -29,6 +34,19 @@ begin
     '00000000-0000-4000-8000-000000000002',
     owner_user_id,
     '00000000-0000-4000-8000-000000000001',
+    'owner',
+    'active'
+  )
+  on conflict (user_id, organization_id) do update
+    set role = excluded.role,
+        status = excluded.status,
+        updated_at = now();
+
+  insert into public.memberships (id, user_id, organization_id, role, status)
+  values (
+    '00000000-0000-4000-8000-000000000011',
+    owner_user_id,
+    '00000000-0000-4000-8000-000000000010',
     'owner',
     'active'
   )

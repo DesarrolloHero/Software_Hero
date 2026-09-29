@@ -81,6 +81,13 @@ export const modules = {
     icon: "users",
     description: "Identifica a los responsables y el alcance de sus accesos.",
   },
+  personnel: {
+    title: "Personal HERO y Nimbo",
+    group: "ADMINISTRACIÓN",
+    permission: "view_personnel",
+    icon: "users",
+    description: "Consulta el personal activo separado por organización.",
+  },
   providers: {
     title: "Proveedores",
     group: "ADMINISTRACIÓN",
@@ -130,7 +137,11 @@ export const modules = {
 export type Module = keyof typeof modules;
 export const moduleKeys = Object.keys(modules) as Module[];
 export const href = (module: Module) =>
-  module === "dashboard" ? "/dashboard" : `/workspace/${module}`;
+  module === "dashboard"
+    ? "/dashboard"
+    : module === "personnel"
+      ? "/personnel"
+      : `/workspace/${module}`;
 export function canView(module: Module, permissions: readonly Permission[]) {
   return permissions.includes(modules[module].permission);
 }

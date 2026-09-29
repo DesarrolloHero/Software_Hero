@@ -42,6 +42,9 @@ export const permissions = [
   "delete_assets",
   "manage_users",
   "view_audit",
+  "view_personnel",
+  "manage_personnel",
+  "view_personnel_sensitive",
 ] as const;
 export type Permission = (typeof permissions)[number];
 
@@ -238,6 +241,20 @@ Asignación temporal exclusiva para vistas demo:
 | Reportes    | `view_audit`   | No autorizada en Fase 1 |
 | Despliegues | `view_audit`   | No autorizada en Fase 1 |
 | Backups     | `manage_users` | No autorizada en Fase 1 |
+
+Extensión de personal aprobada por Santiago el 2026-09-28, pendiente de aprobación equivalente
+por Nicolás:
+
+| Alcance de personal                        | Permiso                    |
+| ------------------------------------------ | -------------------------- |
+| Directorio no sensible de la organización  | `view_personnel`           |
+| Altas, cambios y bajas de registros        | `manage_personnel`         |
+| Documento, salario, salud y datos de hogar | `view_personnel_sensitive` |
+
+`HERO` y `NIMBO` son organizaciones independientes dentro de la misma base multiempresa. Los
+registros de personal no son identidades de acceso y nunca se insertan automáticamente en
+`auth.users` ni en `profiles`. RLS exige organización activa, membresía activa, usuario activo,
+AAL2 y el permiso efectivo correspondiente.
 
 Esta deuda semántica no autoriza operaciones reales. Los permisos específicos se definirán antes de implementar esos módulos.
 

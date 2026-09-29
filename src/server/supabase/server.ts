@@ -21,9 +21,11 @@ export async function createSupabaseServerClient() {
       cookies: {
         getAll: () => cookieStore.getAll(),
         setAll: (values) => {
-          for (const { name, value, options } of values) {
-            cookieStore.set(name, value, options);
-          }
+          try {
+            for (const { name, value, options } of values) {
+              cookieStore.set(name, value, options);
+            }
+          } catch {}
         },
       },
     },
