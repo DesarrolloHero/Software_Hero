@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { requireEffectivePermission } from "@/server/auth/current";
 import { createSupabaseServerClient } from "@/server/supabase/server";
+import { PersonnelDirectory } from "./personnel-directory";
 
-type PersonnelDirectoryRow = {
+export type PersonnelDirectoryRow = {
   id: string;
   organization_id: string;
   employee_number: string;
@@ -53,54 +54,7 @@ export default async function PersonnelPage() {
         <span className="demo-badge">DATOS SUPABASE</span>
       </header>
 
-      <section className="content-grid">
-        {organizations.map(({ organization, personnel }) => (
-          <article className="panel" key={organization.id}>
-            <span className="muted-label">Organización</span>
-            <h2>{organization.name}</h2>
-            <p>{personnel.length} registros activos visibles</p>
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>N.º</th>
-                    <th>Nombre</th>
-                    <th>Cargo</th>
-                    <th>Contrato</th>
-                    <th>Correo</th>
-                    <th>Estado</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {personnel.map((person) => (
-                    <tr key={person.id}>
-                      <td>{person.employee_number}</td>
-                      <td>
-                        <strong>{person.full_name}</strong>
-                      </td>
-                      <td>{person.job_title}</td>
-                      <td>{person.contract_type}</td>
-                      <td>{person.work_email}</td>
-                      <td>
-                        <span className="asset-status operativo">
-                          {person.employment_status === "active" ? "Activo" : "Inactivo"}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                  {personnel.length === 0 ? (
-                    <tr>
-                      <td colSpan={6}>
-                        Todavía no hay registros importados para esta organización.
-                      </td>
-                    </tr>
-                  ) : null}
-                </tbody>
-              </table>
-            </div>
-          </article>
-        ))}
-      </section>
+      <PersonnelDirectory organizations={organizations} />
     </main>
   );
 }
