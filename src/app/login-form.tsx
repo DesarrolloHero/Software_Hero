@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { login, type LoginState } from "./actions/auth";
 
 type LoginFormProps = {
@@ -8,6 +8,7 @@ type LoginFormProps = {
 };
 
 export function LoginForm({ isDemo }: LoginFormProps) {
+  const [passwordVisible, setPasswordVisible] = useState(false);
   const [state, action, pending] = useActionState<LoginState | undefined, FormData>(
     login,
     undefined,
@@ -25,14 +26,45 @@ export function LoginForm({ isDemo }: LoginFormProps) {
         required
       />
       <label htmlFor="password">Contraseña</label>
-      <input
-        id="password"
-        name="password"
-        type="password"
-        autoComplete="current-password"
-        defaultValue={isDemo ? "Owner123!" : undefined}
-        required
-      />
+      <div className="password-field">
+        <input
+          id="password"
+          name="password"
+          type={passwordVisible ? "text" : "password"}
+          autoComplete="current-password"
+          defaultValue={isDemo ? "Owner123!" : undefined}
+          required
+        />
+        <button
+          className="password-toggle"
+          type="button"
+          aria-label={passwordVisible ? "Ocultar contraseña" : "Mostrar contraseña"}
+          aria-pressed={passwordVisible}
+          title={passwordVisible ? "Ocultar contraseña" : "Mostrar contraseña"}
+          onClick={() => setPasswordVisible((visible) => !visible)}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+            <path
+              d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="12" cy="12" r="2.75" fill="none" stroke="currentColor" strokeWidth="1.8" />
+            {!passwordVisible ? (
+              <path
+                d="m4 4 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+            ) : null}
+          </svg>
+        </button>
+      </div>
       {state?.error ? (
         <p className="form-error" role="alert">
           {state.error}
