@@ -11,6 +11,8 @@ const rolePermissions: Record<Role, readonly Permission[]> = {
     "view_audit",
     "view_personnel",
     "view_providers",
+    "view_clients",
+    "manage_clients",
   ],
   viewer: ["view_dashboard", "view_assets"],
 };

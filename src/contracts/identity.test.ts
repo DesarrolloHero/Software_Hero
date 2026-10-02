@@ -20,6 +20,8 @@ describe("identity contract", () => {
       "view_personnel_sensitive",
       "view_providers",
       "manage_providers",
+      "view_clients",
+      "manage_clients",
     ]);
   });
 

@@ -63,7 +63,7 @@ export const modules = {
   clients: {
     title: "Clientes",
     group: "ADMINISTRACIÓN",
-    permission: "manage_users",
+    permission: "view_clients",
     icon: "building",
     description: "Consulta y organiza los clientes atendidos por el equipo.",
   },
@@ -82,11 +82,11 @@ export const modules = {
     description: "Consulta versiones publicadas y sus resultados.",
   },
   users: {
-    title: "Usuarios y permisos",
+    title: "Usuarios",
     group: "ADMINISTRACIÓN",
     permission: "manage_users",
     icon: "users",
-    description: "Identifica a los responsables y el alcance de sus accesos.",
+    description: "Administra usuarios y permisos de acceso.",
   },
   personnel: {
     title: "Personal HERO y Nimbo",
@@ -151,7 +151,9 @@ export const href = (module: Module) =>
       ? "/personnel"
       : module === "providers"
         ? "/providers"
-        : `/workspace/${module}`;
+        : module === "clients"
+          ? "/workspace/clients"
+          : `/workspace/${module}`;
 export function canView(module: Module, permissions: readonly Permission[]) {
   return permissions.includes(modules[module].permission);
 }

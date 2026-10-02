@@ -12,6 +12,7 @@ const protectedPaths = [
   "/alerts",
   "/reports",
   "/backups",
+  "/clients",
 ];
 
 export function proxy(request: NextRequest) {
@@ -38,5 +39,6 @@ export const config = {
     "/alerts/:path*",
     "/reports/:path*",
     "/backups/:path*",
+    "/clients/:path*",
   ],
 };

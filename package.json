@@ -15,7 +15,9 @@
     "import:personnel": "python3 scripts/import-personnel.py",
     "import:personnel:check": "python3 scripts/import-personnel.py --dry-run",
     "import:providers": "python3 scripts/import-providers.py",
-    "import:providers:check": "python3 scripts/import-providers.py --dry-run"
+    "import:providers:check": "python3 scripts/import-providers.py --dry-run",
+    "import:clients": "python3 scripts/import-clients.py",
+    "import:clients:check": "python3 scripts/import-clients.py --dry-run"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
