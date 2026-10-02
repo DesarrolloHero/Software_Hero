@@ -13,7 +13,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "import:personnel": "python3 scripts/import-personnel.py",
-    "import:personnel:check": "python3 scripts/import-personnel.py --dry-run"
+    "import:personnel:check": "python3 scripts/import-personnel.py --dry-run",
+    "import:providers": "python3 scripts/import-providers.py",
+    "import:providers:check": "python3 scripts/import-providers.py --dry-run"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

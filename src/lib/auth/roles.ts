@@ -4,7 +4,14 @@ export { permissions, roles, type Permission, type Role };
 
 const rolePermissions: Record<Role, readonly Permission[]> = {
   owner: permissions,
-  operator: ["view_dashboard", "view_assets", "edit_assets", "view_audit", "view_personnel"],
+  operator: [
+    "view_dashboard",
+    "view_assets",
+    "edit_assets",
+    "view_audit",
+    "view_personnel",
+    "view_providers",
+  ],
   viewer: ["view_dashboard", "view_assets"],
 };
 

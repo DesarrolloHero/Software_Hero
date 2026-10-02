@@ -1149,6 +1149,18 @@ html .mfa-qr {
   padding: 7px 10px;
   font-size: 11px;
 }
+
+.search-row {
+  margin: 1rem 0;
+  max-width: 42rem;
+}
+
+.table-note {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  max-width: 26rem;
+}
 html .personnel-danger {
   background: #57252c;
   border-color: #91404a;

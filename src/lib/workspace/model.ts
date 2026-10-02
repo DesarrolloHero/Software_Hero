@@ -91,9 +91,9 @@ export const modules = {
   providers: {
     title: "Proveedores",
     group: "ADMINISTRACIÓN",
-    permission: "manage_users",
+    permission: "view_providers",
     icon: "building",
-    description: "Organiza los contactos y servicios tecnológicos.",
+    description: "Consulta y administra proveedores separados por organización.",
   },
   costs: {
     title: "Costos y renovaciones",
@@ -141,7 +141,9 @@ export const href = (module: Module) =>
     ? "/dashboard"
     : module === "personnel"
       ? "/personnel"
-      : `/workspace/${module}`;
+      : module === "providers"
+        ? "/providers"
+        : `/workspace/${module}`;
 export function canView(module: Module, permissions: readonly Permission[]) {
   return permissions.includes(modules[module].permission);
 }
