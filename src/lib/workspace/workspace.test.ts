@@ -3,6 +3,8 @@ import {
   canView,
   databaseSchema,
   emptyData,
+  resourceModule,
+  routeModuleKeys,
   safeUrl,
   ticketTransitions,
   workspaceSchema,
@@ -51,6 +53,12 @@ describe("Frontend workspace proposal", () => {
     expect(canView("approvals", ["view_dashboard", "view_assets"])).toBe(false);
     expect(canView("users", ["view_assets", "edit_assets"])).toBe(false);
     expect(canView("applications", ["view_assets"])).toBe(true);
+  });
+  it("replaces the database route with the clients module", () => {
+    const client = demoData().resources.find((resource) => resource.kind === "client")!;
+    expect(routeModuleKeys).toContain("clients");
+    expect(routeModuleKeys).not.toContain("databases");
+    expect(resourceModule(client)).toBe("clients");
   });
   it("prevents incident transitions for read-only users and terminal requests", () => {
     expect(ticketTransitions(ticket, false)).toEqual([]);

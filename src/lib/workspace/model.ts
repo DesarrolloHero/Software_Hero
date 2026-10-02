@@ -60,6 +60,13 @@ export const modules = {
     description:
       "Consulta las bases internas de Hero y Nimbo Producciones, y las fuentes externas.",
   },
+  clients: {
+    title: "Clientes",
+    group: "ADMINISTRACIÓN",
+    permission: "manage_users",
+    icon: "building",
+    description: "Consulta y organiza los clientes atendidos por el equipo.",
+  },
   backups: {
     title: "Respaldos",
     group: "INFRAESTRUCTURA",
@@ -136,6 +143,7 @@ export const modules = {
 >;
 export type Module = keyof typeof modules;
 export const moduleKeys = Object.keys(modules) as Module[];
+export const routeModuleKeys: Module[] = moduleKeys.filter((module) => module !== "databases");
 export const href = (module: Module) =>
   module === "dashboard"
     ? "/dashboard"
@@ -163,6 +171,7 @@ export const resourceSchema = z.object({
     "backup",
     "deployment",
     "user",
+    "client",
   ]),
   name: text,
   description: z.string().max(3000),
@@ -187,6 +196,7 @@ export function resourceModule(resource: Resource | Database): Module {
     backup: "backups",
     deployment: "deployments",
     user: "users",
+    client: "clients",
   };
   return map[resource.kind] ?? "assets";
 }

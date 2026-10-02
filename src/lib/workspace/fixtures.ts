@@ -57,6 +57,12 @@ export function demoData(): WorkspaceData {
           Ejecuciones: "Sin registros de sincronización",
         },
       }),
+      resource("client-demo-1", "client", "Cliente corporativo · Demo", {
+        description: "Ejemplo ficticio de un cliente gestionado por el equipo.",
+        owner: "Equipo de cuentas",
+        provider: "Agencia Hero",
+        details: { Contacto: "Sin registrar", Servicio: "Campaña de demostración" },
+      }),
     ],
     databases: [
       {

@@ -121,6 +121,7 @@ export function EntryForm({
       details["Periodicidad"] = get("frequency");
     }
     if (kind === "provider") details["Contacto"] = get("contact");
+    if (kind === "client") details["Contacto"] = get("contact");
     if (kind === "application") details["Repositorio"] = get("repository") || "Sin registrar";
     if (kind === "integration") {
       details["Dirección"] = get("direction");
@@ -330,7 +331,7 @@ export function EntryForm({
               </Field>
             </>
           ) : null}
-          {kind === "provider" ? (
+          {kind === "provider" || kind === "client" ? (
             <Field label="Contacto">
               <input
                 name="contact"

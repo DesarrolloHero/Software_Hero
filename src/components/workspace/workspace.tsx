@@ -12,6 +12,8 @@ import {
   labels,
   moduleKeys,
   modules,
+  routeModuleKeys,
+  type Database,
   type Module,
   type Resource,
   type Ticket,
@@ -33,6 +35,7 @@ const resourceKinds: Partial<Record<Module, Resource["kind"][]>> = {
   providers: ["provider"],
   costs: ["cost"],
   integrations: ["integration"],
+  clients: ["client"],
 };
 const createKinds: Partial<Record<Module, FormKind>> = {
   applications: "application",
@@ -41,6 +44,7 @@ const createKinds: Partial<Record<Module, FormKind>> = {
   providers: "provider",
   costs: "cost",
   integrations: "integration",
+  clients: "client",
   incidents: "incident",
   requests: "request",
 };
@@ -51,6 +55,7 @@ const createLabels: Partial<Record<Module, string>> = {
   providers: "Registrar proveedor",
   costs: "Registrar servicio",
   integrations: "Registrar integración",
+  clients: "Registrar cliente",
   incidents: "Reportar problema",
   requests: "Solicitar acceso",
 };
@@ -142,14 +147,14 @@ export function Workspace({
       previousFocus?.focus();
     };
   }, [menu]);
-  const visibleModules = moduleKeys.filter((m) => canView(m, permissions));
+  const visibleModules = routeModuleKeys.filter((m) => canView(m, permissions));
   const edit = demo && permissions.includes("edit_assets");
   const admin = demo && permissions.includes("manage_users");
   const canCreate =
     demo &&
     Boolean(createKinds[module]) &&
     (["incidents", "requests"].includes(module) ||
-      (["providers", "costs"].includes(module) ? admin : edit));
+      (["providers", "costs", "clients"].includes(module) ? admin : edit));
   useEffect(() => {
     let cancelled = false;
     Promise.resolve().then(() => {
@@ -255,14 +260,13 @@ export function Workspace({
   ].filter((r) => ["degraded", "offline", "failed"].includes(r.status));
   const availableResources = [
     ...data.resources.filter((r) => visibleModules.some((m) => resourceKinds[m]?.includes(r.kind))),
-    ...(canView("databases", permissions) ? data.databases : []),
   ];
   const globalResults = search.trim()
     ? availableResources.filter((r) =>
         `${r.name} ${r.owner}`.toLowerCase().includes(search.trim().toLowerCase()),
       )
     : [];
-  function resourceModule(resource: (typeof availableResources)[number]): Module {
+  function resourceModule(resource: Resource | Database): Module {
     return "type" in resource
       ? "databases"
       : (moduleKeys.find((m) => resourceKinds[m]?.includes(resource.kind)) ?? "assets");
@@ -504,11 +508,11 @@ export function Workspace({
                         query: "?status=active",
                       },
                       {
-                        module: "databases" as Module,
-                        value: data.databases.length,
-                        label: "Bases de datos",
-                        note: "Internas y externas",
-                        icon: "database",
+                        module: "clients" as Module,
+                        value: data.resources.filter((r) => r.kind === "client").length,
+                        label: "Clientes",
+                        note: "Cuentas atendidas",
+                        icon: "building",
                         query: "",
                       },
                     ]
