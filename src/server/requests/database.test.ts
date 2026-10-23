@@ -72,7 +72,7 @@ beforeAll(async () => {
     "202609250001_phase_1_authenticated_grants.sql",
     "202609280001_personnel.sql",
     "202609290001_personnel_admin_crud.sql",
-    "202610020001_requests.sql",
+    "202610020002_requests.sql",
   ]) {
     const sql = await readFile(
       new URL(`../../../supabase/migrations/${file}`, import.meta.url),

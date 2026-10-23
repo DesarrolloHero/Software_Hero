@@ -17,7 +17,9 @@
     "import:providers": "python3 scripts/import-providers.py",
     "import:providers:check": "python3 scripts/import-providers.py --dry-run",
     "import:clients": "python3 scripts/import-clients.py",
-    "import:clients:check": "python3 scripts/import-clients.py --dry-run"
+    "import:clients:check": "python3 scripts/import-clients.py --dry-run",
+    "invite:personnel:check": "python3 scripts/invite-personnel.py",
+    "invite:personnel": "python3 scripts/invite-personnel.py --execute"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -75,7 +75,7 @@ Se reemplazó únicamente la ruta de solicitudes que antes delegaba en tickets d
 
 | Ruta                                                                                          | Propósito                                                                                                        |
 | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `supabase/migrations/202610020001_requests.sql`                                               | Tablas, índices, cuatro permisos, RLS, máquina de estados, RPC transaccional, proyecciones de nombres y Mi panel |
+| `supabase/migrations/202610020002_requests.sql`                                               | Tablas, índices, cuatro permisos, RLS, máquina de estados, RPC transaccional, proyecciones de nombres y Mi panel |
 | `src/lib/requests/model.ts`                                                                   | DTO, esquemas Zod, labels, filtros y fechas; reutiliza estados/prioridades de Ticket                             |
 | `src/server/requests/service.ts`                                                              | Contexto real y lecturas scoped/paginadas                                                                        |
 | `src/server/requests/dashboard.ts`                                                            | Adaptador de una sola consulta para Mi panel                                                                     |

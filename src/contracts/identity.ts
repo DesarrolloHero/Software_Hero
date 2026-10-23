@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const roles = ["owner", "operator", "viewer"] as const;
+export const roles = ["owner", "employee", "operator", "viewer"] as const;
 export const permissions = [
   "view_dashboard",
   "view_assets",
@@ -19,6 +19,11 @@ export const permissions = [
   "manage_requests",
   "assign_requests",
   "view_all_requests",
+  "view_calendar",
+  "view_tasks",
+  "update_own_tasks",
+  "view_notifications",
+  "manage_work",
 ] as const;
 
 export const roleSchema = z.enum(roles);

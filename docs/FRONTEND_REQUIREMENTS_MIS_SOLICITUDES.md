@@ -2,7 +2,7 @@
 
 ## Implementado en este cambio
 
-Persistencia en Supabase PostgreSQL mediante `202610020001_requests.sql`. No aplicada al proyecto remoto desde esta sesión. La aplicación detecta la ausencia de tablas/RPC y presenta Integración pendiente. No persiste en sessionStorage ni usa registros demo.
+Persistencia en Supabase PostgreSQL mediante `202610020002_requests.sql`. No aplicada al proyecto remoto desde esta sesión. La aplicación detecta la ausencia de tablas/RPC y presenta Integración pendiente. No persiste en sessionStorage ni usa registros demo.
 
 Ruta canónica conservada: `/workspace/requests`; detalle por `?id=UUID`. Server Component → `src/server/requests/service.ts` → Supabase con sesión actual. Mutación: `executeRequest` Server Action → `execute_request_command(org, command_key, payload)`. No endpoints HTTP internos nuevos.
 
@@ -69,7 +69,7 @@ Sesión/AAL/membresía siguen login/MFA/forbidden existentes. RPC: 42501 autoriz
 
 ## Despliegue y configuración
 
-1. Revisar y aplicar `supabase/migrations/202610020001_requests.sql` después de las cuatro migraciones existentes, usando el proceso administrativo de Supabase del proyecto. No se requiere ni se debe copiar una service key al navegador o al repositorio.
+1. Revisar y aplicar `supabase/migrations/202610020002_requests.sql` después de las cuatro migraciones existentes, usando el proceso administrativo de Supabase del proyecto. No se requiere ni se debe copiar una service key al navegador o al repositorio.
 2. Configurar categorías reales en request_categories: org, nombre, subtipos, área, visibilidad, reglas de cancelación/reapertura y approval_required (NULL significa no confirmado). No se proporciona seed de categorías institucionales inventadas.
 3. Configurar receptores por IDs de membresía reales y liderazgo por categoría. Habilitar manage_requests/assign_requests/view_all_requests en role_permissions únicamente según el acuerdo de la agencia. Los roles actuales son compartidos; si se requieren excepciones individuales, acordar extensión del sistema de permisos existente, no crear roles por persona.
 4. Configurar default_assignee solo después de que exista receptor elegible. Confirmar que categorías privadas necesitan responsable predeterminado para que puedan atenderse: una cola de equipo no abre casos privados.

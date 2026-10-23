@@ -8,7 +8,8 @@ alter table public.role_permissions
       'view_dashboard', 'view_assets', 'edit_assets', 'delete_assets',
       'manage_users', 'view_audit', 'view_personnel', 'manage_personnel',
       'view_personnel_sensitive', 'view_providers', 'manage_providers',
-      'view_clients', 'manage_clients'
+      'view_clients', 'manage_clients',
+      'create_requests', 'manage_requests', 'assign_requests', 'view_all_requests'
     )
   );
 

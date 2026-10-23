@@ -115,7 +115,7 @@ def upsert(url: str, secret: str, rows: list[dict[str, object]]) -> None:
         if error.code == 404:
             raise RuntimeError(
                 "Supabase no encuentra la tabla clients; aplica primero "
-                "supabase/migrations/202610020002_clients.sql"
+                "supabase/migrations/202610020003_clients.sql"
             ) from error
         raise RuntimeError(f"Supabase rejected the client import with HTTP {error.code}") from error
 

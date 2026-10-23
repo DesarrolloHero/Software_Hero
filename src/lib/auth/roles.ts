@@ -4,21 +4,36 @@ export { permissions, roles, type Permission, type Role };
 
 const rolePermissions: Record<Role, readonly Permission[]> = {
   owner: permissions,
-  operator: [
+  employee: [
     "view_dashboard",
-    "view_assets",
-    "edit_assets",
-    "view_audit",
-    "view_personnel",
     "view_providers",
     "view_clients",
-    "manage_clients",
     "create_requests",
-    "manage_requests",
-    "assign_requests",
-    "view_all_requests",
+    "view_calendar",
+    "view_tasks",
+    "update_own_tasks",
+    "view_notifications",
   ],
-  viewer: ["view_dashboard", "view_assets"],
+  operator: [
+    "view_dashboard",
+    "view_providers",
+    "view_clients",
+    "create_requests",
+    "view_calendar",
+    "view_tasks",
+    "update_own_tasks",
+    "view_notifications",
+  ],
+  viewer: [
+    "view_dashboard",
+    "view_providers",
+    "view_clients",
+    "create_requests",
+    "view_calendar",
+    "view_tasks",
+    "update_own_tasks",
+    "view_notifications",
+  ],
 };
 
 export function hasPermission(role: Role, permission: Permission) {
@@ -31,6 +46,7 @@ export function getRolePermissions(role: Role) {
 
 export const roleLabels: Record<Role, string> = {
   owner: "Propietario",
+  employee: "Empleado",
   operator: "Operador",
   viewer: "Solo lectura",
 };

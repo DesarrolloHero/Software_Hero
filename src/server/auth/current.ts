@@ -14,7 +14,9 @@ const demoOrganization = {
 };
 
 function demoMembershipId(role: Role) {
-  return `00000000-0000-4000-8000-00000000000${role === "owner" ? "2" : role === "operator" ? "3" : "4"}`;
+  const suffix =
+    role === "owner" ? "2" : role === "employee" ? "5" : role === "operator" ? "3" : "4";
+  return `00000000-0000-4000-8000-00000000000${suffix}`;
 }
 
 export async function signInWithIdentity(email: string, password: string): Promise<MeDto | null> {

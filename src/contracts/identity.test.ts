@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { loginRequestSchema, membershipStatusSchema, permissions, roleSchema } from "./identity";
 
 describe("identity contract", () => {
-  it("accepts only the three agreed roles", () => {
-    expect(roleSchema.options).toEqual(["owner", "operator", "viewer"]);
+  it("accepts the owner and employee-compatible roles", () => {
+    expect(roleSchema.options).toEqual(["owner", "employee", "operator", "viewer"]);
     expect(roleSchema.safeParse("admin").success).toBe(false);
   });
 
@@ -26,6 +26,11 @@ describe("identity contract", () => {
       "manage_requests",
       "assign_requests",
       "view_all_requests",
+      "view_calendar",
+      "view_tasks",
+      "update_own_tasks",
+      "view_notifications",
+      "manage_work",
     ]);
   });
 
