@@ -29,7 +29,7 @@ export const modules = {
     group: "MI TRABAJO",
     permission: "view_dashboard",
     icon: "inbox",
-    description: "Consulta el avance de tus solicitudes de acceso.",
+    description: "Crea, consulta y realiza seguimiento a tus solicitudes internas.",
   },
   approvals: {
     title: "Aprobaciones",
@@ -233,6 +233,8 @@ export const ticketSchema = z.object({
   priority: z.enum(["low", "medium", "high", "critical"]),
   status: z.enum([
     "open",
+    "draft",
+    "under_review",
     "in_progress",
     "resolved",
     "closed",

@@ -236,12 +236,27 @@ export function PersonnelDirectory({ organizations }: { organizations: Organizat
   const router = useRouter();
   const [selectedId, setSelectedId] = useState(organizations[0]?.organization.id ?? "");
   const [form, setForm] = useState<FormMode>(null);
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState("");
   const [feedback, setFeedback] = useState<{ tone: "success" | "error"; message: string } | null>(
     null,
   );
   const [pending, startTransition] = useTransition();
   const selected =
     organizations.find(({ organization }) => organization.id === selectedId) ?? organizations[0];
+  const normalizedQuery = query
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("es");
+  const visiblePeople = (selected?.personnel ?? []).filter((person) => {
+    const searchText =
+      `${person.employee_number} ${person.full_name} ${person.job_title} ${person.work_email}`
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("es");
+    return (!status || person.employment_status === status) && searchText.includes(normalizedQuery);
+  });
 
   if (!selected) {
     return (
@@ -278,7 +293,7 @@ export function PersonnelDirectory({ organizations }: { organizations: Organizat
   return (
     <section aria-label="Directorio de personal">
       <div className="personnel-toolbar">
-        <div className="filter-bar" role="tablist" aria-label="Seleccionar organización">
+        <div className="filter-bar" role="group" aria-label="Seleccionar organización">
           {organizations.map(({ organization, personnel }) => {
             const isSelected = organization.id === selected.organization.id;
             return (
@@ -286,12 +301,14 @@ export function PersonnelDirectory({ organizations }: { organizations: Organizat
                 className={isSelected ? "button-primary" : "button-secondary"}
                 key={organization.id}
                 type="button"
-                role="tab"
-                aria-selected={isSelected}
+                aria-pressed={isSelected}
                 aria-controls="personnel-directory-table"
                 onClick={() => {
                   setSelectedId(organization.id);
                   setFeedback(null);
+                  setQuery("");
+                  setStatus("");
+                  setForm(null);
                 }}
               >
                 {organization.name} · {personnel.length}
@@ -319,10 +336,45 @@ export function PersonnelDirectory({ organizations }: { organizations: Organizat
         </p>
       ) : null}
 
-      <article className="panel" id="personnel-directory-table" role="tabpanel">
+      <article
+        className="surface"
+        id="personnel-directory-table"
+        aria-label={`Personal de ${selected.organization.name}`}
+      >
         <span className="muted-label">Organización seleccionada</span>
         <h2>{selected.organization.name}</h2>
-        <p>{selected.personnel.length} registros visibles</p>
+        <div className="filter-bar">
+          <Field label="Buscar en el directorio">
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Nombre, cargo, correo o número"
+            />
+          </Field>
+          <Field label="Estado laboral">
+            <select value={status} onChange={(event) => setStatus(event.target.value)}>
+              <option value="">Todos los estados</option>
+              <option value="active">Activo</option>
+              <option value="inactive">Inactivo</option>
+            </select>
+          </Field>
+          {query || status ? (
+            <button
+              type="button"
+              className="button-secondary"
+              onClick={() => {
+                setQuery("");
+                setStatus("");
+              }}
+            >
+              Limpiar filtros
+            </button>
+          ) : null}
+        </div>
+        <p role="status">
+          {visiblePeople.length} de {selected.personnel.length} registros disponibles
+        </p>
         <div className="table-wrap">
           <table>
             <thead>
@@ -337,7 +389,7 @@ export function PersonnelDirectory({ organizations }: { organizations: Organizat
               </tr>
             </thead>
             <tbody>
-              {selected.personnel.map((person) => (
+              {visiblePeople.map((person) => (
                 <tr key={person.id}>
                   <td>{person.employee_number}</td>
                   <td>
@@ -345,9 +397,18 @@ export function PersonnelDirectory({ organizations }: { organizations: Organizat
                   </td>
                   <td>{person.job_title}</td>
                   <td>{person.contract_type}</td>
-                  <td>{person.work_email}</td>
                   <td>
-                    <span className="asset-status operativo">
+                    <a
+                      className="text-link"
+                      href={`mailto:${encodeURIComponent(person.work_email)}`}
+                    >
+                      {person.work_email}
+                    </a>
+                  </td>
+                  <td>
+                    <span
+                      className={`status-badge ${person.employment_status === "active" ? "status-healthy" : "status-unknown"}`}
+                    >
                       {person.employment_status === "active" ? "Activo" : "Inactivo"}
                     </span>
                   </td>
@@ -374,10 +435,12 @@ export function PersonnelDirectory({ organizations }: { organizations: Organizat
                   ) : null}
                 </tr>
               ))}
-              {selected.personnel.length === 0 ? (
+              {visiblePeople.length === 0 ? (
                 <tr>
                   <td colSpan={selected.canManage ? 7 : 6}>
-                    Todavía no hay registros para esta organización.
+                    {selected.personnel.length === 0
+                      ? "Todavía no hay registros para esta organización."
+                      : "No encontramos personas con esos filtros."}
                   </td>
                 </tr>
               ) : null}

@@ -22,6 +22,10 @@ describe("identity contract", () => {
       "manage_providers",
       "view_clients",
       "manage_clients",
+      "create_requests",
+      "manage_requests",
+      "assign_requests",
+      "view_all_requests",
     ]);
   });
 
