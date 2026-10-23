@@ -11,6 +11,10 @@ export const permissions = [
   "view_personnel",
   "manage_personnel",
   "view_personnel_sensitive",
+  "create_requests",
+  "manage_requests",
+  "assign_requests",
+  "view_all_requests",
 ] as const;
 
 export const roleSchema = z.enum(roles);

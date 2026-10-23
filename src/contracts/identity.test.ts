@@ -7,7 +7,7 @@ describe("identity contract", () => {
     expect(roleSchema.safeParse("admin").success).toBe(false);
   });
 
-  it("keeps the agreed platform and personnel permissions", () => {
+  it("keeps platform/personnel permissions and the four scoped request capabilities", () => {
     expect(permissions).toEqual([
       "view_dashboard",
       "view_assets",
@@ -18,6 +18,10 @@ describe("identity contract", () => {
       "view_personnel",
       "manage_personnel",
       "view_personnel_sensitive",
+      "create_requests",
+      "manage_requests",
+      "assign_requests",
+      "view_all_requests",
     ]);
   });
 

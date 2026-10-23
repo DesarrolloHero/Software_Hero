@@ -16,9 +16,12 @@ export default function PersonnelError({
   return (
     <main className="app-shell">
       <section className="panel">
-        <p className="eyebrow">CONEXIÓN TEMPORALMENTE INTERRUMPIDA</p>
+        <p className="eyebrow">DIRECTORIO NO DISPONIBLE</p>
         <h1>No pudimos cargar el personal</h1>
-        <p>Supabase no respondió a tiempo. Tus datos no fueron modificados; vuelve a intentarlo.</p>
+        <p>
+          No pudimos consultar el directorio. Vuelve a intentarlo; si el problema continúa, consulta
+          con el administrador.
+        </p>
         <button className="button-primary" type="button" onClick={reset}>
           Reintentar conexión
         </button>

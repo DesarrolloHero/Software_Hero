@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { WorkspaceShell } from "@/components/workspace/shell";
+import { roleLabels } from "@/lib/auth/roles";
 import { requireEffectivePermission } from "@/server/auth/current";
 import { getEffectivePermissions } from "@/server/auth/identity";
 import { createSupabaseServerClient } from "@/server/supabase/server";
@@ -75,7 +76,7 @@ async function loadOrganization(
 }
 
 export default async function PersonnelPage() {
-  const { identity } = await requireEffectivePermission("view_personnel");
+  const { identity, effective } = await requireEffectivePermission("view_personnel");
   const client = await createSupabaseServerClient();
   const memberships = identity.memberships.filter((membership) => membership.status === "active");
 
@@ -84,22 +85,24 @@ export default async function PersonnelPage() {
   );
 
   return (
-    <main className="app-shell">
-      <header className="topbar">
+    <WorkspaceShell
+      module="personnel"
+      name={identity.user.displayName}
+      roleLabel={roleLabels[effective.role]}
+      permissions={effective.permissions}
+      organizationName="Directorio por organización"
+    >
+      <header className="page-heading">
         <div>
-          <Link className="back-link" href="/dashboard">
-            ← Volver al panel
-          </Link>
-          <p className="eyebrow">PERSONAL / MULTIEMPRESA</p>
-          <h1>Personal activo</h1>
-          <p className="lede">
-            HERO y Nimbo permanecen separados por organización y políticas RLS.
-          </p>
+          <p className="section-kicker">PERSONAL HERO Y NIMBO</p>
+          <h1>
+            Directorio de personas<span className="heading-dot">.</span>
+          </h1>
+          <p>Encuentra a tu equipo y consulta su información laboral por empresa.</p>
         </div>
-        <span className="demo-badge">DATOS SUPABASE</span>
       </header>
 
       <PersonnelDirectory organizations={organizations} />
-    </main>
+    </WorkspaceShell>
   );
 }

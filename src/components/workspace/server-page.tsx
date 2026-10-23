@@ -15,6 +15,7 @@ export async function WorkspacePage({ module }: { module: Module }) {
         key={`${membership.id}:${module}`}
         module={module}
         name={identity.user.displayName}
+        organizationName={membership.organization.name}
         roleLabel={roleLabels[membership.role]}
         permissions={effective.permissions}
         demo={usesDemoAuth()}
