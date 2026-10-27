@@ -43,6 +43,23 @@ export const loginRequestSchema = z.object({
   password: z.string().min(1).max(1024),
 });
 
+export const invitePasswordSchema = z
+  .object({
+    password: z
+      .string()
+      .min(12, "La contraseña debe tener al menos 12 caracteres.")
+      .max(128, "La contraseña es demasiado larga.")
+      .regex(/[a-z]/, "La contraseña debe incluir una letra minúscula.")
+      .regex(/[A-Z]/, "La contraseña debe incluir una letra mayúscula.")
+      .regex(/[0-9]/, "La contraseña debe incluir un número.")
+      .regex(/[^A-Za-z0-9]/, "La contraseña debe incluir un símbolo."),
+    confirmation: z.string(),
+  })
+  .refine(({ password, confirmation }) => password === confirmation, {
+    message: "Las contraseñas no coinciden.",
+    path: ["confirmation"],
+  });
+
 export const mfaFactorRequestSchema = z.object({
   factorId: z.string().uuid(),
 });

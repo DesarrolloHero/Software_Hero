@@ -3,8 +3,9 @@ alter table public.role_permissions drop constraint if exists role_permissions_p
 alter table public.role_permissions add constraint role_permissions_permission_check check (permission in (
  'view_dashboard','view_assets','edit_assets','delete_assets','manage_users','view_audit',
  'view_personnel','manage_personnel','view_personnel_sensitive',
- 'view_providers','manage_providers',
- 'create_requests','manage_requests','assign_requests','view_all_requests'));
+ 'view_providers','manage_providers','view_clients','manage_clients',
+ 'create_requests','manage_requests','assign_requests','view_all_requests',
+ 'view_calendar','view_tasks','update_own_tasks','view_notifications','manage_work'));
 insert into public.role_permissions(role,permission) select role,'create_requests'
 from (values ('owner'),('operator'),('viewer')) r(role) on conflict do nothing;
 

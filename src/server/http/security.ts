@@ -2,7 +2,9 @@ import { cookies } from "next/headers";
 import { timingSafeEqual } from "node:crypto";
 import { fail, requestId } from "./api";
 
-export const csrfCookieName = "__Host-csrf";
+const production = process.env.NODE_ENV === "production";
+
+export const csrfCookieName = production ? "__Host-csrf" : "csrf";
 export const csrfHeaderName = "x-csrf-token";
 
 export function validateSameOrigin(request: Request) {
@@ -43,7 +45,7 @@ export async function issueCsrfToken() {
   cookieStore.set(csrfCookieName, token, {
     httpOnly: false,
     sameSite: "lax",
-    secure: true,
+    secure: production,
     path: "/",
   });
   return token;

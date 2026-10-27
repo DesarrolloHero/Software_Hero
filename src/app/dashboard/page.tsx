@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getDashboardContext, getDashboardData } from "@/server/dashboard/data";
 import type { DashboardContext } from "@/lib/dashboard/model";
@@ -12,7 +11,11 @@ async function DashboardContent({ context }: { context: DashboardContext }) {
   return (
     <>
       <div className="owner-work-link">
-        <Link href="/admin/work">Administrar tareas y calendario</Link>
+        <Link href={context.role === "owner" ? "/admin/work" : "/my-work"}>
+          {context.role === "owner"
+            ? "Administrar tareas y calendario"
+            : "Ver mis tareas y calendario"}
+        </Link>
       </div>
       <DashboardScreen key={context.scopeKey} data={data} />
     </>
@@ -20,7 +23,6 @@ async function DashboardContent({ context }: { context: DashboardContext }) {
 }
 export default async function Page() {
   const context = await getDashboardContext();
-  if (context.role !== "owner") redirect("/my-work");
   return (
     <Suspense fallback={<DashboardSkeleton />}>
       <DashboardContent context={context} />

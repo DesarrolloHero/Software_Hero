@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { LoginForm } from "./login-form";
+import { InviteRedirect } from "./invite-redirect";
 import { currentIdentity } from "@/server/auth/current";
 import { usesDemoAuth } from "@/server/auth/mode";
 
@@ -13,6 +14,7 @@ export default async function Home() {
 
   return (
     <main className="auth-shell">
+      <InviteRedirect />
       <section className="auth-panel">
         <p className="eyebrow">AGENCIA HERO · HERO CONTROL</p>
         <h1>Tu equipo, en un solo lugar.</h1>

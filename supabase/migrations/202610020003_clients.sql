@@ -9,7 +9,9 @@ alter table public.role_permissions
       'manage_users', 'view_audit', 'view_personnel', 'manage_personnel',
       'view_personnel_sensitive', 'view_providers', 'manage_providers',
       'view_clients', 'manage_clients',
-      'create_requests', 'manage_requests', 'assign_requests', 'view_all_requests'
+      'create_requests', 'manage_requests', 'assign_requests', 'view_all_requests',
+      'view_calendar', 'view_tasks', 'update_own_tasks',
+      'view_notifications', 'manage_work'
     )
   );
 
@@ -42,19 +44,23 @@ create index if not exists clients_organization_status_name_idx
 
 alter table public.clients enable row level security;
 
+drop policy if exists "read organization clients" on public.clients;
 create policy "read organization clients" on public.clients
 for select to authenticated
 using (public.has_organization_permission(organization_id, 'view_clients'));
 
+drop policy if exists "insert organization clients" on public.clients;
 create policy "insert organization clients" on public.clients
 for insert to authenticated
 with check (public.has_organization_permission(organization_id, 'manage_clients'));
 
+drop policy if exists "update organization clients" on public.clients;
 create policy "update organization clients" on public.clients
 for update to authenticated
 using (public.has_organization_permission(organization_id, 'manage_clients'))
 with check (public.has_organization_permission(organization_id, 'manage_clients'));
 
+drop policy if exists "delete organization clients" on public.clients;
 create policy "delete organization clients" on public.clients
 for delete to authenticated
 using (public.has_organization_permission(organization_id, 'manage_clients'));

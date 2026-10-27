@@ -73,6 +73,8 @@ beforeAll(async () => {
     "202609280001_personnel.sql",
     "202609290001_personnel_admin_crud.sql",
     "202610020002_requests.sql",
+    "202610230002_owner_request_visibility.sql",
+    "202610230003_request_catalog.sql",
   ]) {
     const sql = await readFile(
       new URL(`../../../supabase/migrations/${file}`, import.meta.url),
@@ -99,7 +101,7 @@ beforeAll(async () => {
     );
   }
   await db.exec(
-    "insert into role_permissions values('operator','manage_requests'),('owner','manage_requests'),('owner','assign_requests'),('owner','view_all_requests')",
+    "insert into role_permissions values('operator','manage_requests'),('owner','manage_requests'),('owner','assign_requests'),('owner','view_all_requests') on conflict do nothing",
   );
   await db.query(
     "insert into request_categories(id,organization_id,name,subtypes,team_visible,cancellation_allowed,reopen_days) values($1,$2,'Catálogo solo de test',array['Subtipo de prueba'],true,true,2)",
@@ -153,7 +155,7 @@ describe("PostgreSQL request workflow and real row authorization", () => {
       "REQUEST_TRANSITION_DENIED",
     );
   });
-  it("keeps Mi panel limited to the requesting user's records even for a global reader", async () => {
+  it("shows submitted organization requests on a global reader's panel", async () => {
     const r = await create();
     const own = await actor(A, (tx) =>
       tx.query<{ data: { recent: { id: string }[]; summary: { open: number } } }>(
@@ -166,7 +168,7 @@ describe("PostgreSQL request workflow and real row authorization", () => {
     const global = await actor(G, (tx) =>
       tx.query<{ data: { recent: unknown[] } }>("select request_dashboard($1) data", [org]),
     );
-    expect(global.rows[0].data.recent).toHaveLength(0);
+    expect(global.rows[0].data.recent).toHaveLength(1);
   });
   it("uses configuration to withhold cancellation and reopening", async () => {
     const r = await create();
@@ -341,7 +343,7 @@ describe("PostgreSQL request workflow and real row authorization", () => {
     r = await command(L, { operation: "assign", ...r, assignee_id: W2 });
     expect((await row(r.id)).assignee_id).toBe(W2);
   });
-  it("global and team readers cannot access private requests or other organizations", async () => {
+  it("keeps drafts private but lets global readers see submitted requests", async () => {
     await db.query("update request_categories set team_visible=false where id=$1", [category]);
     const r = await create();
     for (const person of [L, G])
@@ -351,7 +353,11 @@ describe("PostgreSQL request workflow and real row authorization", () => {
             tx.query("select * from internal_requests where id=$1", [r.id]),
           )
         ).rows,
-      ).toHaveLength(0);
+      ).toHaveLength(1);
+    expect(
+      (await actor(B, (tx) => tx.query("select id from internal_requests where id=$1", [r.id])))
+        .rows,
+    ).toHaveLength(0);
     await expect(command(A, submitted(), randomUUID(), otherOrg)).rejects.toThrow(
       "REQUEST_FORBIDDEN",
     );

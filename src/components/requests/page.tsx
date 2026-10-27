@@ -15,12 +15,16 @@ export function RequestsLoading() {
 }
 async function Content({ params }: { params: Record<string, string | undefined> }) {
   const context = await requestContext();
-  const data = await loadRequests(context, params);
+  const resolvedParams =
+    !params.tab && context.effective.permissions.includes("view_all_requests")
+      ? { ...params, tab: "all" }
+      : params;
+  const data = await loadRequests(context, resolvedParams);
   return (
     <RequestsScreen
       key={`${context.identity.user.id}:${context.membership.id}`}
       data={data}
-      params={params}
+      params={resolvedParams}
       user={{
         id: context.identity.user.id,
         name: context.identity.user.displayName,

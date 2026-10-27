@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { loginRequestSchema, membershipStatusSchema, permissions, roleSchema } from "./identity";
+import {
+  invitePasswordSchema,
+  loginRequestSchema,
+  membershipStatusSchema,
+  permissions,
+  roleSchema,
+} from "./identity";
 
 describe("identity contract", () => {
   it("accepts the owner and employee-compatible roles", () => {
@@ -46,5 +52,17 @@ describe("identity contract", () => {
       password: "secret",
     });
     expect(loginRequestSchema.safeParse({ email: "bad", password: "" }).success).toBe(false);
+  });
+
+  it("requires a strong matching password when accepting an invitation", () => {
+    expect(
+      invitePasswordSchema.safeParse({
+        password: "StrongInvite1!",
+        confirmation: "StrongInvite1!",
+      }).success,
+    ).toBe(true);
+    expect(
+      invitePasswordSchema.safeParse({ password: "weak", confirmation: "different" }).success,
+    ).toBe(false);
   });
 });

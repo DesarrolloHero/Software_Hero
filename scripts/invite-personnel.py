@@ -42,6 +42,10 @@ def request(url: str, secret: str, *, method: str = "GET", payload: object | Non
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument(
+        "--email",
+        help="Limit the dry run or invitation to one active personnel email.",
+    )
     arguments = parser.parse_args()
     load_environment()
     base = os.environ.get("NEXT_PUBLIC_SUPABASE_URL", "").rstrip("/")
@@ -55,6 +59,15 @@ def main() -> int:
         secret,
     )
     emails = sorted({str(row["work_email"]).strip().casefold() for row in personnel if row.get("work_email")})
+    if arguments.email:
+        requested_email = arguments.email.strip().casefold()
+        if requested_email not in emails:
+            print(
+                f"The requested email is not an active personnel record: {requested_email}",
+                file=sys.stderr,
+            )
+            return 3
+        emails = [requested_email]
     users_payload = request(base + "/auth/v1/admin/users?per_page=1000", secret)
     users = users_payload.get("users", users_payload if isinstance(users_payload, list) else [])
     existing = {str(user.get("email", "")).strip().casefold() for user in users}

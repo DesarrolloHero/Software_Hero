@@ -127,6 +127,23 @@
   display: grid;
   gap: 18px;
 }
+.requests-form-intro {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--muted);
+  line-height: 1.5;
+}
+.requests-form > .requests-toolbar {
+  position: sticky;
+  bottom: -28px;
+  z-index: 2;
+  margin: 0 -28px -28px;
+  padding: 16px 28px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
 .requests-form small[role="alert"] {
   color: #ffb5a5;
 }
@@ -284,5 +301,10 @@
   }
   .requests-form .requests-toolbar button {
     flex: 1 1 auto;
+  }
+  .requests-form > .requests-toolbar {
+    bottom: -18px;
+    margin: 0 -16px -18px;
+    padding: 14px 16px;
   }
 }

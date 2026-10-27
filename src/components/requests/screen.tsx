@@ -485,7 +485,7 @@ function Wizard({
     >
       {step === 0 ? (
         <>
-          <p>Elige una categoría para dirigir tu solicitud.</p>
+          <p>Primero selecciona el tipo de ayuda que necesitas. La solicitud llegará al owner.</p>
           <div className="requests-categories">
             {categories
               .filter((c) => c.active)
@@ -505,12 +505,15 @@ function Wizard({
           </div>
           {!categories.some((c) => c.active) ? (
             <Missing>
-              Categorías oficiales y áreas receptoras. No se han configurado todavía.
+              No hay categorías activas. El owner debe instalar el catálogo de solicitudes antes de
+              que puedas enviar una.
             </Missing>
           ) : null}
-          <button className="text-button" onClick={() => setStep(1)}>
-            Preparar un borrador sin categoría
-          </button>
+          {categories.some((c) => c.active) ? (
+            <button className="text-button" onClick={() => setStep(1)}>
+              Guardar un borrador para terminar después
+            </button>
+          ) : null}
         </>
       ) : (
         <form
@@ -523,15 +526,19 @@ function Wizard({
           }}
           className="requests-form"
         >
+          <p className="requests-form-intro">
+            Completa los campos obligatorios. Al enviarla podrás seguir su estado en “Creadas por
+            mí”.
+          </p>
           <label className="field">
-            <span>Categoría</span>
+            <span>Categoría obligatoria</span>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               aria-invalid={!!errors.category_id}
               aria-describedby="request-error-category_id"
             >
-              <option value="">Por definir</option>
+              <option value="">Selecciona una categoría</option>
               {categories
                 .filter((c) => c.active)
                 .map((c) => (
