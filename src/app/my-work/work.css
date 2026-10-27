@@ -51,6 +51,165 @@
 .work-message {
   grid-column: 1/-1;
 }
+.work-calendar {
+  max-width: 1200px;
+  margin: 2rem auto;
+  background: #102844;
+  border: 1px solid #285174;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.work-calendar-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.25rem;
+  border-bottom: 1px solid #285174;
+}
+.work-calendar-header h2,
+.work-calendar-header p,
+.work-calendar-day-heading h3,
+.work-calendar-day-heading p {
+  margin: 0;
+}
+.work-calendar-header > div > p,
+.work-calendar-day-heading p,
+.work-calendar-agenda p,
+.work-calendar-agenda small,
+.work-calendar-empty {
+  color: #b8cce0;
+}
+.work-calendar-controls,
+.work-calendar-nav,
+.work-calendar-view {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.work-calendar-nav strong {
+  min-width: 10rem;
+  text-align: center;
+  text-transform: capitalize;
+}
+.work-calendar button {
+  color: #edf6ff;
+  background: #173857;
+  border: 1px solid #285174;
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.7rem;
+  cursor: pointer;
+}
+.work-calendar button:hover,
+.work-calendar button:focus-visible,
+.work-calendar-view button[aria-pressed="true"] {
+  background: #287fed;
+  border-color: #54dcf5;
+}
+.work-calendar-month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.work-calendar-weekday {
+  padding: 0.65rem;
+  color: #8fabca;
+  border-bottom: 1px solid #285174;
+  font-size: 0.78rem;
+  text-align: center;
+}
+.work-calendar-day {
+  min-height: 8.75rem;
+  padding: 0.55rem !important;
+  border: 0 !important;
+  border-right: 1px solid #285174 !important;
+  border-bottom: 1px solid #285174 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  text-align: left;
+  vertical-align: top;
+}
+.work-calendar-day:nth-child(7n) {
+  border-right: 0 !important;
+}
+.work-calendar-day.outside {
+  opacity: 0.45;
+}
+.work-calendar-day.selected {
+  outline: 2px solid #54dcf5;
+  outline-offset: -2px;
+}
+.work-calendar-day.today .work-calendar-date {
+  display: inline-grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: #ee9b5b;
+  color: #071a33;
+}
+.work-calendar-entries {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+}
+.work-calendar-entry {
+  display: block;
+  overflow: hidden;
+  padding: 0.2rem 0.35rem;
+  border-radius: 0.25rem;
+  color: #dcecff;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.work-calendar-entry.task {
+  background: #185b72;
+}
+.work-calendar-entry.event {
+  background: #544a8d;
+}
+.work-calendar-day-view {
+  padding: 1.25rem;
+}
+.work-calendar-day-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+.work-calendar-day-heading h3 {
+  text-transform: capitalize;
+}
+.work-calendar-agenda {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.work-calendar-agenda li {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border-left: 3px solid #54dcf5;
+  background: #173857;
+  border-radius: 0.4rem;
+}
+.work-calendar-agenda li.event {
+  border-left-color: #a99aff;
+}
+.work-calendar-agenda strong,
+.work-calendar-agenda p,
+.work-calendar-agenda small {
+  display: block;
+}
+.work-calendar-agenda p {
+  margin: 0.25rem 0;
+}
+.work-calendar-empty {
+  margin: 1.25rem 0 0;
+}
 .work-item {
   display: flex;
   justify-content: space-between;
@@ -101,5 +260,20 @@
   }
   .work-actions {
     margin-top: 0.75rem;
+  }
+  .work-calendar-header,
+  .work-calendar-day-heading {
+    display: grid;
+  }
+  .work-calendar-controls {
+    justify-content: space-between;
+  }
+  .work-calendar-month {
+    overflow-x: auto;
+    grid-template-columns: repeat(7, minmax(7.5rem, 1fr));
+  }
+  .work-calendar-weekday,
+  .work-calendar-day {
+    min-width: 7.5rem;
   }
 }

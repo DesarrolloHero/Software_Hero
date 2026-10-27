@@ -2,7 +2,20 @@ import Link from "next/link";
 import { requireEffectivePermission } from "@/server/auth/current";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 import { createEventAction, createTaskAction } from "./actions";
+import { TeamCalendar, type TeamCalendarItem } from "@/components/work/team-calendar";
 import "../../my-work/work.css";
+
+type TaskRow = {
+  id: string;
+  title: string;
+  status: string;
+  priority: "low" | "medium" | "high";
+  starts_at: string | null;
+  due_at: string | null;
+};
+type EventRow = { id: string; title: string; status: string; starts_at: string; ends_at: string };
+type TaskAssigneeRow = { task_id: string; user_id: string };
+type EventAssigneeRow = { event_id: string; user_id: string };
 
 export default async function WorkAdministrationPage() {
   const { identity, effective } = await requireEffectivePermission("manage_work");
@@ -13,6 +26,76 @@ export default async function WorkAdministrationPage() {
     org: membership.organization.id,
   });
   if (error) throw new Error("Employee directory unavailable");
+  const [tasksResult, eventsResult, taskAssigneesResult, eventAssigneesResult] = await Promise.all([
+    client
+      .from("work_tasks")
+      .select("id,title,status,priority,starts_at,due_at")
+      .eq("organization_id", membership.organization.id)
+      .neq("status", "cancelled")
+      .order("due_at", { ascending: true, nullsFirst: false }),
+    client
+      .from("calendar_events")
+      .select("id,title,status,starts_at,ends_at")
+      .eq("organization_id", membership.organization.id)
+      .neq("status", "cancelled")
+      .order("starts_at"),
+    client
+      .from("work_task_assignees")
+      .select("task_id,user_id")
+      .eq("organization_id", membership.organization.id),
+    client
+      .from("calendar_event_assignees")
+      .select("event_id,user_id")
+      .eq("organization_id", membership.organization.id),
+  ]);
+  if (
+    [tasksResult, eventsResult, taskAssigneesResult, eventAssigneesResult].some(
+      (result) => result.error,
+    )
+  )
+    throw new Error("Team calendar unavailable");
+  const peopleById = new Map<string, string>(
+    (people ?? []).map(
+      (person: { user_id: string; full_name: string }) =>
+        [person.user_id, person.full_name] as [string, string],
+    ),
+  );
+  const taskAssignees = new Map<string, string[]>();
+  for (const row of (taskAssigneesResult.data ?? []) as TaskAssigneeRow[]) {
+    taskAssignees.set(row.task_id, [
+      ...(taskAssignees.get(row.task_id) ?? []),
+      peopleById.get(row.user_id) ?? "Usuario activo",
+    ]);
+  }
+  const eventAssignees = new Map<string, string[]>();
+  for (const row of (eventAssigneesResult.data ?? []) as EventAssigneeRow[]) {
+    eventAssignees.set(row.event_id, [
+      ...(eventAssignees.get(row.event_id) ?? []),
+      peopleById.get(row.user_id) ?? "Usuario activo",
+    ]);
+  }
+  const calendarItems: TeamCalendarItem[] = [
+    ...((tasksResult.data ?? []) as TaskRow[])
+      .filter((task) => task.due_at ?? task.starts_at)
+      .map((task) => ({
+        id: task.id,
+        kind: "task" as const,
+        title: task.title,
+        startsAt: task.due_at ?? task.starts_at!,
+        assignees: taskAssignees.get(task.id) ?? [],
+        status: task.status,
+        priority: task.priority,
+      })),
+    ...((eventsResult.data ?? []) as EventRow[]).map((event) => ({
+      id: event.id,
+      kind: "event" as const,
+      title: event.title,
+      startsAt: event.starts_at,
+      endsAt: event.ends_at,
+      assignees: eventAssignees.get(event.id) ?? [],
+      status: event.status,
+    })),
+  ];
   return (
     <main className="work-shell">
       <header className="work-header">
@@ -23,7 +106,8 @@ export default async function WorkAdministrationPage() {
         </div>
         <Link href="/dashboard">Volver al panel</Link>
       </header>
-      <div className="work-grid">
+      <TeamCalendar items={calendarItems} />
+      <div className="work-grid work-admin-forms">
         <section className="work-card">
           <h2>Asignar tarea</h2>
           <form action={createTaskAction} className="entry-form">
