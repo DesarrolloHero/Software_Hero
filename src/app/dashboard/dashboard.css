@@ -344,14 +344,17 @@
   place-items: center;
   width: 3.25rem;
   height: 3.25rem;
-  border-radius: .5rem;
+  border-radius: 0.5rem;
   background: #183452;
   color: #8cc3ff;
   text-decoration: none;
   box-shadow: 0 8px 24px #00152f66;
 }
 .owner-overview-link a:hover,
-.owner-overview-link a:focus-visible { background: #23466d; color: #fff; }
+.owner-overview-link a:focus-visible {
+  background: #23466d;
+  color: #fff;
+}
 .owner-work-link a {
   display: grid;
   place-items: center;

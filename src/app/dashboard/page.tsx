@@ -35,7 +35,11 @@ async function DashboardContent({ context }: { context: DashboardContext }) {
       </div>
       {context.role === "owner" ? (
         <div className="owner-overview-link">
-          <Link href="/admin/overview" aria-label="Ver resultados de la empresa" title="Ver resultados de la empresa">
+          <Link
+            href="/admin/overview"
+            aria-label="Ver resultados de la empresa"
+            title="Ver resultados de la empresa"
+          >
             <Icon name="grid" size={22} />
             <span className="sr-only">Ver resultados de la empresa</span>
           </Link>

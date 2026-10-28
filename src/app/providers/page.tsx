@@ -54,22 +54,28 @@ export default async function ProvidersPage() {
   const membership = identity.memberships.find((item) => item.id === effective.membershipId);
   if (!membership) throw new Error("Active membership not found");
   return (
-    <WorkspaceShell module="providers" name={identity.user.displayName} roleLabel={roleLabels[effective.role]} permissions={effective.permissions} organizationName={membership.organization.name}>
+    <WorkspaceShell
+      module="providers"
+      name={identity.user.displayName}
+      roleLabel={roleLabels[effective.role]}
+      permissions={effective.permissions}
+      organizationName={membership.organization.name}
+    >
       <div className="app-shell">
-      <header className="topbar">
-        <div>
-          <Link className="back-link" href="/dashboard">
-            ← Volver al panel
-          </Link>
-          <p className="eyebrow">ADMINISTRACIÓN / PROVEEDORES</p>
-          <h1>Directorio de proveedores</h1>
-          <p className="lede">
-            Contactos y servicios separados por organización y protegidos con RLS.
-          </p>
-        </div>
-        <span className="demo-badge">DATOS SUPABASE</span>
-      </header>
-      <ProviderDirectory organizations={organizations} />
+        <header className="topbar">
+          <div>
+            <Link className="back-link" href="/dashboard">
+              ← Volver al panel
+            </Link>
+            <p className="eyebrow">ADMINISTRACIÓN / PROVEEDORES</p>
+            <h1>Directorio de proveedores</h1>
+            <p className="lede">
+              Contactos y servicios separados por organización y protegidos con RLS.
+            </p>
+          </div>
+          <span className="demo-badge">DATOS SUPABASE</span>
+        </header>
+        <ProviderDirectory organizations={organizations} />
       </div>
     </WorkspaceShell>
   );

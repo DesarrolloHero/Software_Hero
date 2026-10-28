@@ -96,7 +96,8 @@ export function RequestsScreen({
           <div>
             <p className="section-kicker">{view === "approvals" ? "OPERACIÓN" : "MI TRABAJO"}</p>
             <h1>
-              {view === "approvals" ? "Aprobaciones" : "Mis solicitudes"}<span className="heading-dot">.</span>
+              {view === "approvals" ? "Aprobaciones" : "Mis solicitudes"}
+              <span className="heading-dot">.</span>
             </h1>
             <p>
               {view === "approvals"

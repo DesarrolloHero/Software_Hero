@@ -3,7 +3,13 @@ import { z } from "zod";
 export const deploymentCreateSchema = z.object({
   organizationId: z.uuid(),
   name: z.string().trim().min(1).max(160),
-  domain: z.string().trim().toLowerCase().min(3).max(253).regex(/^[a-z0-9.-]+$/),
+  domain: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .min(3)
+    .max(253)
+    .regex(/^[a-z0-9.-]+$/),
   hostingProvider: z.string().trim().min(1).max(120).default("Hostinger"),
   environment: z.enum(["production", "staging", "development"]),
   hostingUrl: z.string().trim().url().max(500).optional().or(z.literal("")),

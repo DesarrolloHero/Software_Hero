@@ -30,20 +30,27 @@ export function NotificationsScreen({
   const [pending, startTransition] = useTransition();
   const unread = notifications.filter((item) => !item.read_at).length;
   function markRead(notificationId: string) {
-    startTransition(() =>
-      void markNotificationReadAction({ notificationId }).then(() => router.refresh()),
+    startTransition(
+      () => void markNotificationReadAction({ notificationId }).then(() => router.refresh()),
     );
   }
   return (
     <section className="notifications-list" aria-label="Notificaciones recibidas">
       <div className="notifications-summary">
-        <span>{notifications.length} {notifications.length === 1 ? itemLabel : itemLabelPlural}</span>
+        <span>
+          {notifications.length} {notifications.length === 1 ? itemLabel : itemLabelPlural}
+        </span>
         <strong>{unread} sin leer</strong>
       </div>
       {notifications.length ? (
         notifications.map((item) => (
-          <article className={`notification-card ${item.read_at ? "is-read" : "is-unread"}`} key={item.id}>
-            <div className="notification-card-icon" aria-hidden="true">{item.read_at ? "✓" : "!"}</div>
+          <article
+            className={`notification-card ${item.read_at ? "is-read" : "is-unread"}`}
+            key={item.id}
+          >
+            <div className="notification-card-icon" aria-hidden="true">
+              {item.read_at ? "✓" : "!"}
+            </div>
             <div className="notification-card-body">
               <div className="notification-card-heading">
                 <h2>{item.title}</h2>
@@ -56,7 +63,9 @@ export function NotificationsScreen({
                   <button type="button" disabled={pending} onClick={() => markRead(item.id)}>
                     Marcar como leída
                   </button>
-                ) : <span className="notification-read-label">Leída</span>}
+                ) : (
+                  <span className="notification-read-label">Leída</span>
+                )}
               </div>
             </div>
           </article>

@@ -70,22 +70,28 @@ export default async function ClientsPage() {
   const membership = identity.memberships.find((item) => item.id === effective.membershipId);
   if (!membership) throw new Error("Active membership not found");
   return (
-    <WorkspaceShell module="clients" name={identity.user.displayName} roleLabel={roleLabels[effective.role]} permissions={effective.permissions} organizationName={membership.organization.name}>
+    <WorkspaceShell
+      module="clients"
+      name={identity.user.displayName}
+      roleLabel={roleLabels[effective.role]}
+      permissions={effective.permissions}
+      organizationName={membership.organization.name}
+    >
       <div className="app-shell">
-      <header className="topbar">
-        <div>
-          <Link className="back-link" href="/dashboard">
-            ← Volver al panel
-          </Link>
-          <p className="eyebrow">COMERCIAL / CLIENTES</p>
-          <h1>Directorio de clientes</h1>
-          <p className="lede">
-            Registro centralizado por organización, protegido por permisos y RLS.
-          </p>
-        </div>
-        <span className="demo-badge">DATOS SUPABASE</span>
-      </header>
-      <ClientDirectory organizations={organizations} />
+        <header className="topbar">
+          <div>
+            <Link className="back-link" href="/dashboard">
+              ← Volver al panel
+            </Link>
+            <p className="eyebrow">COMERCIAL / CLIENTES</p>
+            <h1>Directorio de clientes</h1>
+            <p className="lede">
+              Registro centralizado por organización, protegido por permisos y RLS.
+            </p>
+          </div>
+          <span className="demo-badge">DATOS SUPABASE</span>
+        </header>
+        <ClientDirectory organizations={organizations} />
       </div>
     </WorkspaceShell>
   );
