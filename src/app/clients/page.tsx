@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { WorkspaceShell } from "@/components/workspace/shell";
+import { roleLabels } from "@/lib/auth/roles";
 import { requireEffectivePermission } from "@/server/auth/current";
 import { getEffectivePermissions } from "@/server/auth/identity";
 import { createSupabaseServerClient } from "@/server/supabase/server";
@@ -58,15 +60,18 @@ async function loadOrganization(
 }
 
 export default async function ClientsPage() {
-  const { identity } = await requireEffectivePermission("view_clients");
+  const { identity, effective } = await requireEffectivePermission("view_clients");
   const client = await createSupabaseServerClient();
   const memberships = identity.memberships.filter((membership) => membership.status === "active");
   const organizations = await Promise.all(
     memberships.map((membership) => loadOrganization(client, membership)),
   );
 
+  const membership = identity.memberships.find((item) => item.id === effective.membershipId);
+  if (!membership) throw new Error("Active membership not found");
   return (
-    <main className="app-shell">
+    <WorkspaceShell module="clients" name={identity.user.displayName} roleLabel={roleLabels[effective.role]} permissions={effective.permissions} organizationName={membership.organization.name}>
+      <div className="app-shell">
       <header className="topbar">
         <div>
           <Link className="back-link" href="/dashboard">
@@ -81,6 +86,7 @@ export default async function ClientsPage() {
         <span className="demo-badge">DATOS SUPABASE</span>
       </header>
       <ClientDirectory organizations={organizations} />
-    </main>
+      </div>
+    </WorkspaceShell>
   );
 }

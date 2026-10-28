@@ -24,6 +24,7 @@ export type EmployeeEvent = {
 };
 export type EmployeeNotification = {
   id: string;
+  type: string;
   title: string;
   body: string;
   href: string | null;
@@ -58,7 +59,7 @@ export async function getEmployeeWorkspace() {
       .eq("user_id", userId),
     client
       .from("notifications")
-      .select("id,title,body,href,read_at,created_at")
+      .select("id,type,title,body,href,read_at,created_at")
       .eq("organization_id", organizationId)
       .eq("user_id", userId)
       .order("created_at", { ascending: false })

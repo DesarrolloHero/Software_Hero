@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { WorkspaceShell } from "@/components/workspace/shell";
+import { roleLabels } from "@/lib/auth/roles";
 import { requireEffectivePermission } from "@/server/auth/current";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 import { createEventAction, createTaskAction } from "./actions";
@@ -97,7 +99,8 @@ export default async function WorkAdministrationPage() {
     })),
   ];
   return (
-    <main className="work-shell">
+    <WorkspaceShell module="dashboard" name={identity.user.displayName} roleLabel={roleLabels[effective.role]} permissions={effective.permissions} organizationName={membership.organization.name}>
+      <div className="work-page">
       <header className="work-header">
         <div>
           <p className="eyebrow">OWNER / ASIGNACIONES</p>
@@ -183,6 +186,7 @@ export default async function WorkAdministrationPage() {
           </form>
         </section>
       </div>
-    </main>
+      </div>
+    </WorkspaceShell>
   );
 }

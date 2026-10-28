@@ -13,7 +13,7 @@ export function RequestsLoading() {
     </div>
   );
 }
-async function Content({ params }: { params: Record<string, string | undefined> }) {
+async function Content({ params, view }: { params: Record<string, string | undefined>; view: "requests" | "approvals" }) {
   const context = await requestContext();
   const resolvedParams =
     !params.tab && context.effective.permissions.includes("view_all_requests")
@@ -32,13 +32,14 @@ async function Content({ params }: { params: Record<string, string | undefined> 
         permissions: context.effective.permissions,
         organization: context.membership.organization.name,
       }}
+      view={view}
     />
   );
 }
-export function RequestsPage({ params }: { params: Record<string, string | undefined> }) {
+export function RequestsPage({ params, view = "requests" }: { params: Record<string, string | undefined>; view?: "requests" | "approvals" }) {
   return (
     <Suspense fallback={<RequestsLoading />}>
-      <Content params={params} />
+      <Content params={params} view={view} />
     </Suspense>
   );
 }

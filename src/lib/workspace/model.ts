@@ -77,7 +77,7 @@ export const modules = {
   deployments: {
     title: "Despliegues",
     group: "INFRAESTRUCTURA",
-    permission: "view_audit",
+    permission: "view_deployments",
     icon: "layers",
     description: "Consulta versiones publicadas y sus resultados.",
   },

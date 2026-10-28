@@ -24,6 +24,8 @@ export const permissions = [
   "update_own_tasks",
   "view_notifications",
   "manage_work",
+  "view_deployments",
+  "manage_deployments",
 ] as const;
 
 export const roleSchema = z.enum(roles);

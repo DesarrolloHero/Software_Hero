@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { WorkspaceShell } from "@/components/workspace/shell";
+import { roleLabels } from "@/lib/auth/roles";
 import { getEmployeeWorkspace } from "@/server/work/data";
 import { MyWorkScreen } from "./screen";
 import "./work.css";
@@ -6,7 +8,8 @@ import "./work.css";
 export default async function MyWorkPage() {
   const data = await getEmployeeWorkspace();
   return (
-    <main className="work-shell">
+    <WorkspaceShell module="dashboard" name={data.identity.user.displayName} roleLabel={roleLabels[data.membership.role]} permissions={data.permissions} organizationName={data.membership.organization.name} unreadCount={data.notifications.filter((notification) => !notification.read_at).length}>
+      <div className="work-page">
       <header className="work-header">
         <div>
           <p className="eyebrow">MI ESPACIO DE TRABAJO</p>
@@ -26,6 +29,7 @@ export default async function MyWorkPage() {
         notifications={data.notifications}
         requests={data.requests}
       />
-    </main>
+      </div>
+    </WorkspaceShell>
   );
 }

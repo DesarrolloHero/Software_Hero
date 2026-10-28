@@ -37,6 +37,8 @@ describe("identity contract", () => {
       "update_own_tasks",
       "view_notifications",
       "manage_work",
+      "view_deployments",
+      "manage_deployments",
     ]);
   });
 

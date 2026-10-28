@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { WorkspaceShell } from "@/components/workspace/shell";
+import { roleLabels } from "@/lib/auth/roles";
 import { requireEffectivePermission } from "@/server/auth/current";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 import "./overview.css";
@@ -92,7 +94,8 @@ export default async function OwnerOverviewPage() {
   };
 
   return (
-    <main className="overview-shell">
+    <WorkspaceShell module="dashboard" name={identity.user.displayName} roleLabel={roleLabels[effective.role]} permissions={effective.permissions} organizationName={membership.organization.name}>
+      <div className="overview-shell">
       <header className="overview-header">
         <div>
           <p className="eyebrow">OWNER / RESULTADOS</p>
@@ -144,6 +147,7 @@ export default async function OwnerOverviewPage() {
           {recentResult.data?.length ? <div className="overview-request-list">{(recentResult.data as RecentRequest[]).map((request) => <div key={request.code ?? request.title}><span>{request.code ?? "Sin código"}</span><strong>{request.title}</strong><em>{statusLabel[request.status] ?? request.status} · {request.priority}</em></div>)}</div> : <p className="overview-empty">No hay solicitudes enviadas todavía.</p>}
         </section>
       </div>
-    </main>
+      </div>
+    </WorkspaceShell>
   );
 }

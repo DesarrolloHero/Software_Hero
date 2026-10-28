@@ -1,6 +1,10 @@
 import { notFound, redirect } from "next/navigation";
 import { WorkspacePage } from "@/components/workspace/server-page";
 import { RequestsPage } from "@/components/requests/page";
+import NotificationsPage from "@/app/notifications/page";
+import AlertsPage from "@/app/alerts/page";
+import { DeploymentsPage } from "@/app/deployments/deployments-page";
+import { BackupsPage } from "@/app/backups/backups-page";
 import { routeModuleKeys, type Module } from "@/lib/workspace/model";
 
 export default async function Page({
@@ -26,6 +30,13 @@ export default async function Page({
         )}
       />
     );
+  }
+  if (module === "notifications") return <NotificationsPage />;
+  if (module === "alerts") return <AlertsPage />;
+  if (module === "deployments") return <DeploymentsPage />;
+  if (module === "backups") return <BackupsPage />;
+  if (module === "approvals") {
+    return <RequestsPage params={{ tab: "all", status: "pending" }} view="approvals" />;
   }
   return <WorkspacePage module={module as Module} />;
 }

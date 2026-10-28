@@ -63,10 +63,12 @@ export function RequestsScreen({
   data,
   params,
   user,
+  view = "requests",
 }: {
   data: RequestsData;
   params: Params;
   user: { id: string; name: string; role: Role; permissions: Permission[]; organization: string };
+  view?: "requests" | "approvals";
 }) {
   const router = useRouter();
   const [wizard, setWizard] = useState<RequestRow | "new" | null>(
@@ -92,11 +94,15 @@ export function RequestsScreen({
       <div className="requests-screen">
         <header className="requests-heading">
           <div>
-            <p className="section-kicker">MI TRABAJO</p>
+            <p className="section-kicker">{view === "approvals" ? "OPERACIÓN" : "MI TRABAJO"}</p>
             <h1>
-              Mis solicitudes<span className="heading-dot">.</span>
+              {view === "approvals" ? "Aprobaciones" : "Mis solicitudes"}<span className="heading-dot">.</span>
             </h1>
-            <p>Crea, consulta y realiza seguimiento a tus solicitudes internas.</p>
+            <p>
+              {view === "approvals"
+                ? "Revisa las solicitudes pendientes antes de autorizar su avance."
+                : "Crea, consulta y realiza seguimiento a tus solicitudes internas."}
+            </p>
           </div>
           {data.canCreate ? (
             <button className="button-primary" onClick={create}>

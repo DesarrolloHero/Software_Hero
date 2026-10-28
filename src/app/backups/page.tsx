@@ -1,5 +1,5 @@
-﻿import { WorkspacePage } from "@/components/workspace/server-page";
+﻿import { BackupsPage } from "./backups-page";
 
 export default function Page() {
-  return <WorkspacePage module="backups" />;
+  return <BackupsPage />;
 }
