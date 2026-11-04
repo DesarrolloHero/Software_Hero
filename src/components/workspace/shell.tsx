@@ -5,6 +5,7 @@ import type { Permission } from "@/contracts/identity";
 import { logout } from "@/app/actions/auth";
 import { canView, href, moduleKeys, modules, type Module } from "@/lib/workspace/model";
 import { Icon } from "./ui";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 export function WorkspaceShell({
   module,
   name,
@@ -14,6 +15,7 @@ export function WorkspaceShell({
   pendingRequestCount = 0,
   unreadCount,
   headerActions,
+  compactSidebar = true,
   children,
 }: {
   module: Module;
@@ -24,6 +26,7 @@ export function WorkspaceShell({
   pendingRequestCount?: number;
   unreadCount?: number;
   headerActions?: ReactNode;
+  compactSidebar?: boolean;
   children: ReactNode;
 }) {
   const [menu, setMenu] = useState(false);
@@ -65,7 +68,7 @@ export function WorkspaceShell({
   const visibleModules = moduleKeys.filter((m) => canView(m, permissions));
   const config = modules[module];
   return (
-    <div className="workspace-shell">
+    <div className={`workspace-shell ${compactSidebar ? "workspace-shell-compact" : ""}`}>
       <a className="skip-link" href="#main-content">
         Saltar al contenido
       </a>
@@ -163,6 +166,7 @@ export function WorkspaceShell({
           </span>
           {headerActions ?? (
             <>
+              <ThemeToggle />
               <Link
                 className="notification-link"
                 href={href("notifications")}

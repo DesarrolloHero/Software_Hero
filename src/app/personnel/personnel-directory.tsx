@@ -291,7 +291,7 @@ export function PersonnelDirectory({ organizations }: { organizations: Organizat
   }
 
   return (
-    <section aria-label="Directorio de personal">
+    <section className="personnel-directory" aria-label="Directorio de personal">
       <div className="personnel-toolbar">
         <div className="filter-bar" role="group" aria-label="Seleccionar organización">
           {organizations.map(({ organization, personnel }) => {

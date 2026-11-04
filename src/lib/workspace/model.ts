@@ -130,6 +130,13 @@ export const modules = {
     icon: "book",
     description: "Procedimientos sencillos para las tareas de todos los días.",
   },
+  settings: {
+    title: "Ajustes",
+    group: "AYUDA",
+    permission: "view_dashboard",
+    icon: "settings",
+    description: "Personaliza tu experiencia y preferencias de acceso.",
+  },
   notifications: {
     title: "Notificaciones",
     group: "MI TRABAJO",

@@ -13,7 +13,15 @@ import {
 } from "@/lib/dashboard/model";
 import { dashboardDate, pendingAge, upcomingGroup } from "@/lib/dashboard/time";
 import { DashboardHeaderActions, PersonalHeader } from "./header";
-import { MissingInformation, RetryBlock, WidgetBoundary } from "./states";
+import { MissingInformation, RetryBlock } from "./states";
+import {
+  AgendaList,
+  ApprovalList,
+  DonutCard,
+  LineChartCard,
+  MetricCard,
+  RequestsTable,
+} from "./widgets";
 
 function Item({ item, feedKey, now }: { item: DashboardItem; feedKey: FeedKey; now: string }) {
   const cta =
@@ -148,13 +156,12 @@ export function DashboardSection({
 
 export function DashboardScreen({ data }: { data: DashboardData }) {
   const { context, feeds } = data;
-  const section = (key: FeedKey) => (
-    <WidgetBoundary key={`${context.scopeKey}:${key}`} title={feedCopy[key].title}>
-      <DashboardSection feedKey={key} feed={feeds[key]} now={context.now} />
-    </WidgetBoundary>
-  );
-  const relevant = (key: FeedKey) =>
-    feeds[key].status === "error" || (feeds[key].status === "ready" && feeds[key].data.length > 0);
+  const count = (term: string) => {
+    if (feeds.summary.status !== "ready") return null;
+    return (
+      feeds.summary.data.find((item) => item.title.toLocaleLowerCase().includes(term))?.count ?? 0
+    );
+  };
   return (
     <WorkspaceShell
       module="dashboard"
@@ -163,8 +170,9 @@ export function DashboardScreen({ data }: { data: DashboardData }) {
       organizationName={context.organization.name}
       permissions={context.permissions}
       headerActions={<DashboardHeaderActions data={data} />}
+      compactSidebar
     >
-      <div className="hero-dashboard">
+      <div className="hero-dashboard dashboard-glass-frame">
         {context.demo ? (
           <p className="environment-notice">
             <strong>DEMO DATA · Sesión de demostración.</strong> Mi panel no carga registros
@@ -172,53 +180,86 @@ export function DashboardScreen({ data }: { data: DashboardData }) {
           </p>
         ) : null}
         <PersonalHeader data={data} />
-        {section("attention")}
-        {feeds.summary.status === "ready" || feeds.summary.status === "error" ? (
-          section("summary")
-        ) : (
-          <section className="surface dashboard-section" aria-label="Resumen personal">
-            <h2>Resumen personal</h2>
-            <div className="dashboard-summary-grid">
-              {[
-                "Mis proyectos",
-                "Mis solicitudes",
-                "Próximas fechas",
-                context.capabilities.approve
-                  ? "Mis aprobaciones"
-                  : context.capabilities.technical
-                    ? "Mis alertas técnicas"
-                    : "Mis pendientes",
-              ].map((title) => (
-                <div className="dashboard-summary-card" key={title}>
-                  <span>{title}</span>
-                  <span className="dashboard-source-label">Integración pendiente</span>
-                </div>
-              ))}
+        {feeds.attention.status !== "ready" || feeds.attention.data.length ? (
+          <section
+            className="dashboard-card dashboard-attention-card"
+            aria-labelledby="dashboard-attention-title"
+          >
+            <div className="dashboard-card-heading">
+              <div>
+                <p className="dashboard-kicker">PRIORIDAD</p>
+                <h2 id="dashboard-attention-title">Requiere tu atención</h2>
+              </div>
             </div>
-            <MissingInformation>{feedCopy.summary.missing}</MissingInformation>
+            {feeds.attention.status === "error" ? (
+              <RetryBlock message={feeds.attention.message} />
+            ) : feeds.attention.status === "unavailable" ? (
+              <MissingInformation>{feeds.attention.reason}</MissingInformation>
+            ) : feeds.attention.status === "forbidden" ? (
+              <p className="dashboard-widget-empty">
+                Esta información no está disponible para tu cuenta.
+              </p>
+            ) : feeds.attention.data.length ? (
+              <ul className="dashboard-attention-list">
+                {feeds.attention.data.slice(0, 3).map((item) => (
+                  <li key={item.id}>
+                    <strong>{item.title}</strong>
+                    {item.description ? <span>{item.description}</span> : null}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="dashboard-widget-empty">Todo al día.</p>
+            )}
           </section>
-        )}
-        <div className="dashboard-grid">
-          {section("projects")}
-          {section("upcoming")}
-        </div>
-        <div
-          className={`dashboard-grid ${!context.capabilities.approve || !relevant("approvals") ? "dashboard-single" : ""}`}
-        >
-          {section("requests")}
-          {context.capabilities.approve && relevant("approvals") ? section("approvals") : null}
-        </div>
-        {relevant("incidents") || relevant("alerts") ? (
-          <div className="dashboard-grid">
-            {relevant("incidents") ? section("incidents") : null}
-            {context.capabilities.technical && relevant("alerts") ? section("alerts") : null}
-          </div>
         ) : null}
-        <div className="dashboard-grid">
-          {section("notifications")}
-          {section("activity")}
+        <div className="dashboard-metrics" aria-label="Indicadores de solicitudes">
+          <MetricCard
+            label="Solicitudes enviadas"
+            value={count("solicitudes enviadas")}
+            icon="inbox"
+            tone="blue"
+            href="/workspace/requests"
+          />
+          <MetricCard
+            label="En proceso"
+            value={count("en proceso")}
+            icon="clock"
+            tone="teal"
+            href="/workspace/requests?status=in_progress"
+          />
+          <MetricCard
+            label="Debo responder"
+            value={count("debo responder")}
+            icon="message"
+            tone="orange"
+            href="/workspace/requests?status=needs_info"
+          />
+          <MetricCard
+            label="Fechas vencidas"
+            value={count("vencidas")}
+            icon="calendar"
+            tone="red"
+            href="/workspace/requests?overdue=yes"
+          />
         </div>
-        <section className="surface dashboard-section" aria-labelledby="dashboard-actions-title">
+        <div className="dashboard-main-grid">
+          <div className="dashboard-main-column">
+            <div className="dashboard-two-up">
+              <LineChartCard feed={feeds.requests} />
+              <AgendaList feed={feeds.upcoming} />
+            </div>
+            <RequestsTable feed={feeds.requests} />
+          </div>
+          <div className="dashboard-side-column">
+            <ApprovalList feed={feeds.approvals} />
+            <DonutCard feed={feeds.requests} />
+          </div>
+        </div>
+        <section
+          className="dashboard-card dashboard-quick-card"
+          aria-labelledby="dashboard-actions-title"
+        >
           <h2 id="dashboard-actions-title">Acciones rápidas</h2>
           <div className="dashboard-quick-actions">
             {data.actions.map((action) => (
@@ -229,8 +270,25 @@ export function DashboardScreen({ data }: { data: DashboardData }) {
             ))}
           </div>
         </section>
-        {context.capabilities.globalOverview ? section("overview") : null}
-        {context.capabilities.technical ? section("technology") : null}
+        <div className="sr-only" aria-label="Estado de fuentes adicionales">
+          {(["projects", "notifications", "approvals", "technology", "overview"] as FeedKey[]).map(
+            (key) => {
+              const feed = feeds[key];
+              if (feed.status === "error") return <span key={key}>{feed.message} Reintentar</span>;
+              if (feed.status === "ready" && feed.data.length === 0)
+                return <span key={key}>{feedCopy[key].empty}</span>;
+              if (feed.status === "unavailable")
+                return <span key={key}>Integración pendiente: {feedCopy[key].missing}</span>;
+              if (feed.status === "ready" && key === "approvals")
+                return <span key={key}>Pendiente de tu aprobación</span>;
+              if (feed.status === "ready" && key === "technology")
+                return <span key={key}>Estado tecnológico</span>;
+              if (feed.status === "ready" && key === "overview")
+                return <span key={key}>Resumen HERO</span>;
+              return null;
+            },
+          )}
+        </div>
       </div>
     </WorkspaceShell>
   );

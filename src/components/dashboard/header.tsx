@@ -6,6 +6,7 @@ import { unreadNotifications } from "@/lib/dashboard/aggregate";
 import { dashboardDate, personalGreeting } from "@/lib/dashboard/time";
 import { roleLabels } from "@/lib/auth/roles";
 import { Dialog, Icon } from "@/components/workspace/ui";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { MissingInformation, RetryBlock } from "./states";
 
 export function PersonalHeader({ data }: { data: DashboardData }) {
@@ -45,6 +46,10 @@ export function PersonalHeader({ data }: { data: DashboardData }) {
         <time dateTime={now}>{dashboardDate(now)}</time>
         <small>Hora de Colombia</small>
       </div>
+      <div className="dashboard-user-meta">
+        <span>{data.context.user.displayName}</span>
+        <small>{roleLabels[data.context.role]}</small>
+      </div>
     </header>
   );
 }
@@ -80,6 +85,7 @@ export function DashboardHeaderActions({ data }: { data: DashboardData }) {
   const createActions = data.actions.filter((action) => action.create);
   return (
     <div className="dashboard-header-actions" ref={controls}>
+      <ThemeToggle />
       <button
         className="button-secondary dashboard-search-trigger"
         type="button"
