@@ -3,6 +3,7 @@ import { WorkspaceShell } from "@/components/workspace/shell";
 import { roleLabels } from "@/lib/auth/roles";
 import { requireEffectivePermission } from "@/server/auth/current";
 import { createSupabaseServerClient } from "@/server/supabase/server";
+import { unstable_cache } from "next/cache";
 import { createDeploymentFormAction } from "./actions";
 import { DeploymentRefresh } from "./deployment-refresh";
 import "./deployments.css";
@@ -48,6 +49,10 @@ async function checkSite(domain: string): Promise<Health> {
     return { status: "offline", httpStatus: null, responseMs: Date.now() - started };
   }
 }
+const checkSiteCached = (domain: string) =>
+  unstable_cache(() => checkSite(domain), ["deployment-health", domain], {
+    revalidate: 60,
+  })();
 export async function DeploymentsPage() {
   const { identity, effective } = await requireEffectivePermission("view_deployments");
   const membership = identity.memberships.find((item) => item.id === effective.membershipId);
@@ -68,7 +73,7 @@ export async function DeploymentsPage() {
     .order("name");
   if (result.error) throw new Error("Websites inventory unavailable");
   const rows = (result.data ?? []) as DeploymentRow[];
-  const health = await Promise.all(rows.map((row) => checkSite(row.domain)));
+  const health = await Promise.all(rows.map((row) => checkSiteCached(row.domain)));
   const canManage = effective.permissions.includes("manage_deployments");
   return (
     <WorkspaceShell

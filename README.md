@@ -4,7 +4,9 @@ Plataforma interna de Agencia Hero BTL para centralizar el inventario y la gesti
 
 ## Estado
 
-El proyecto está en **Fase 0 — Definición**. La aplicación Next.js existente es una fundación técnica; el stack, la arquitectura de repositorio, los requisitos funcionales y el inventario todavía deben aprobarse formalmente.
+El proyecto cuenta con un workspace funcional en Next.js: autenticación Supabase con MFA,
+permisos por organización, dashboard, solicitudes, personal, clientes, proveedores, despliegues,
+respaldos temporales, notificaciones y preferencia de tema claro/oscuro.
 
 ## Desarrollo local
 
@@ -21,6 +23,9 @@ Validaciones disponibles:
 
 ```powershell
 npm run lint
+npm run typecheck
+npm test
+npm run format:check
 npm run build
 ```
 

@@ -9,13 +9,16 @@ export async function BackupsPage() {
   const { identity, effective } = await requireEffectivePermission("view_deployments");
   const membership = identity.memberships.find((item) => item.id === effective.membershipId);
   if (!membership) throw new Error("Active membership not found");
+  const memberships = identity.memberships.filter((item) => item.status === "active");
+  const scopedMemberships = effective.role === "owner" ? memberships : [membership];
+  const organizationIds = scopedMemberships.map((item) => item.organization.id);
   const client = await createSupabaseServerClient();
   const { data, error } = await client
     .from("deployment_backups")
     .select(
       "id,file_name,status,size_bytes,expires_at,created_at,object_path,web_deployments(name,domain)",
     )
-    .eq("organization_id", membership.organization.id)
+    .in("organization_id", organizationIds)
     .order("created_at", { ascending: false })
     .limit(50);
   if (error) throw new Error("Backups unavailable");
