@@ -19,6 +19,17 @@ npm run dev
 
 Abrir `http://localhost:3000`.
 
+Al clonar el repositorio por primera vez, copia `.env.example` como `.env.local`:
+
+```powershell
+cp .env.example .env.local
+```
+
+El ejemplo ya incluye la URL y la clave pública del proyecto Supabase compartido.
+La variable `SUPABASE_SECRET_KEY` es opcional para la aplicación y solo debe configurarse
+en un equipo autorizado para ejecutar scripts administrativos; nunca debe subirse a Git ni
+enviarse por chat.
+
 Validaciones disponibles:
 
 ```powershell
