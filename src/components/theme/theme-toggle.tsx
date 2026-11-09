@@ -21,11 +21,25 @@ export function readTheme(): Theme {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(readTheme);
+  // Keep the first server and client render identical. The saved preference is
+  // loaded immediately after hydration, while the layout script handles the
+  // initial CSS theme before the page is painted.
+  const [theme, setTheme] = useState<Theme>("system");
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    applyTheme(theme);
-  }, [theme]);
+    const frame = window.requestAnimationFrame(() => {
+      const savedTheme = readTheme();
+      setTheme(savedTheme);
+      applyTheme(savedTheme);
+      setHydrated(true);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    if (hydrated) applyTheme(theme);
+  }, [hydrated, theme]);
 
   useEffect(() => {
     if (theme !== "system") return;

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { WorkspaceShell } from "@/components/workspace/shell";
 import { roleLabels } from "@/lib/auth/roles";
 import { getEmployeeWorkspace } from "@/server/work/data";
@@ -23,14 +22,9 @@ export default async function MyWorkPage() {
             <h1>Hola, {data.identity.user.displayName}</h1>
             <p>{data.membership.organization.name}</p>
           </div>
-          <Link href="/dashboard">Panel principal</Link>
         </header>
-        <nav className="work-links" aria-label="Directorios">
-          <Link href="/clients">Clientes</Link>
-          <Link href="/providers">Proveedores</Link>
-          <Link href="/workspace/requests">Mis solicitudes</Link>
-        </nav>
         <MyWorkScreen
+          userName={data.identity.user.displayName}
           tasks={data.tasks}
           events={data.events}
           notifications={data.notifications}

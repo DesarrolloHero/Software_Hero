@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import "./workspace.css";
 
@@ -11,12 +12,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="es" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(() => { try { const t = localStorage.getItem('hero-control-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (_) {} })();",
-          }}
-        />
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`(() => { try { const t = localStorage.getItem('hero-control-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (_) {} })();`}
+        </Script>
       </head>
       <body>{children}</body>
     </html>
