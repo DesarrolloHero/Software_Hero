@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { MfaForm } from "./mfa-form";
 import { requireIdentity } from "@/server/auth/current";
 import { createSupabaseServerClient } from "@/server/supabase/server";
+import { AuthExperience } from "@/components/auth/auth-experience";
 
 export default async function MfaPage() {
   const identity = await requireIdentity();
@@ -14,16 +15,11 @@ export default async function MfaPage() {
   const verifiedFactor = data.totp.find((factor) => factor.status === "verified");
 
   return (
-    <main className="auth-shell">
-      <section className="auth-panel">
-        <p className="eyebrow">HERO CONTROL / SEGURIDAD</p>
-        <h1>Autenticación multifactor</h1>
-        <p className="lede">
-          Protege la cuenta de {identity.user.email} con un código temporal de tu aplicación
-          autenticadora.
-        </p>
-        <MfaForm existingFactorId={verifiedFactor?.id ?? null} />
-      </section>
-    </main>
+    <AuthExperience
+      title="Verificación en dos pasos."
+      description={`Confirma la cuenta ${identity.user.email} con el código temporal de tu aplicación autenticadora.`}
+    >
+      <MfaForm existingFactorId={verifiedFactor?.id ?? null} />
+    </AuthExperience>
   );
 }

@@ -82,7 +82,11 @@ export function MfaForm({ existingFactorId }: { existingFactorId: string | null 
         <p className="lede">
           Usa Google Authenticator, Microsoft Authenticator, 1Password u otra aplicación TOTP.
         </p>
-        {error ? <p className="form-error">{error}</p> : null}
+        {error ? (
+          <p className="form-error" role="alert">
+            {error}
+          </p>
+        ) : null}
         <button type="button" onClick={enroll} disabled={pending}>
           {pending ? "Preparando..." : "Configurar MFA"}
         </button>
@@ -122,7 +126,11 @@ export function MfaForm({ existingFactorId }: { existingFactorId: string | null 
           onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
           required
         />
-        {error ? <p className="form-error">{error}</p> : null}
+        {error ? (
+          <p className="form-error" role="alert">
+            {error}
+          </p>
+        ) : null}
         <button type="submit" disabled={pending}>
           {pending ? "Verificando..." : "Verificar y continuar"}
         </button>

@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import "./workspace.css";
 import "@/styles/components.css";
+import "@/components/auth/auth.css";
 
 export const metadata: Metadata = {
   title: "HERO CONTROL",

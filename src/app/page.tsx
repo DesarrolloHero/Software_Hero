@@ -3,6 +3,7 @@ import { LoginForm } from "./login-form";
 import { InviteRedirect } from "./invite-redirect";
 import { currentIdentity } from "@/server/auth/current";
 import { usesDemoAuth } from "@/server/auth/mode";
+import { AuthExperience } from "@/components/auth/auth-experience";
 
 export default async function Home() {
   const identity = await currentIdentity();
@@ -13,21 +14,27 @@ export default async function Home() {
   const isDemo = usesDemoAuth();
 
   return (
-    <main className="auth-shell">
+    <AuthExperience
+      title="Bienvenido de nuevo."
+      description="Accede a tu espacio de trabajo y continúa donde lo dejaste."
+    >
       <InviteRedirect />
-      <section className="auth-panel">
-        <p className="eyebrow">AGENCIA HERO · HERO CONTROL</p>
-        <h1>Tu equipo, en un solo lugar.</h1>
-        <p className="lede">
-          Ingresa para encontrar tus herramientas, reportar problemas y consultar tus solicitudes.
-        </p>
-        <LoginForm isDemo={isDemo} />
-        <p className="dev-note">
-          {isDemo
-            ? "Modo demo local: no utiliza usuarios, contraseñas ni infraestructura de producción."
-            : "Usa tu cuenta autorizada. Al ingresar, verificaremos tu identidad con un segundo factor."}
-        </p>
-      </section>
-    </main>
+      <LoginForm isDemo={isDemo} />
+      <div className="auth-security-note" role="note">
+        <span className="auth-security-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z M9 12l2 2 4-5" />
+          </svg>
+        </span>
+        <span>
+          <strong>Verificación en dos pasos</strong>
+          <small>
+            {isDemo
+              ? "La demostración no valida cuentas de producción."
+              : "Al ingresar, el flujo puede solicitar un segundo factor para verificar tu identidad."}
+          </small>
+        </span>
+      </div>
+    </AuthExperience>
   );
 }

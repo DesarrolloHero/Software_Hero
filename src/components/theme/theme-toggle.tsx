@@ -52,7 +52,11 @@ export function ThemeToggle() {
   function cycleTheme() {
     const next: Theme = theme === "system" ? "light" : theme === "light" ? "dark" : "system";
     setTheme(next);
-    window.localStorage.setItem(storageKey, next);
+    try {
+      window.localStorage.setItem(storageKey, next);
+    } catch {
+      // Keep the selected appearance active for this page if storage is unavailable.
+    }
     applyTheme(next);
   }
 
