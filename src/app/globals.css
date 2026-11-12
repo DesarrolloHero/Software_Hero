@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "../styles/design-tokens.css";
 
 :root {
   --deep-blue: #071b33;
