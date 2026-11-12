@@ -1,19 +1,20 @@
 @import "tailwindcss";
+@import "../styles/design-tokens.css";
 
 :root {
   --deep-blue: #071b33;
   --deep-blue-soft: #0b2948;
-  --electric-blue: #2f80ed;
+  --electric-blue: var(--primary);
   --cyan: #4ed9e8;
   --violet: #8374f4;
   --orange: #f28c45;
   --white: #f4f8ff;
-  --muted: #9fb3c8;
-  --line: rgba(189, 202, 255, 0.18);
-  --panel: rgba(13, 36, 70, 0.82);
-  --panel-hover: rgba(23, 48, 88, 0.94);
-  --success: #58d6b0;
-  --danger: #ff8c83;
+  --muted: var(--text-secondary);
+  --line: var(--border);
+  --panel: var(--surface);
+  --panel-hover: var(--surface-hover);
+  --success: #16a36a;
+  --danger: #e05252;
 }
 
 * {
@@ -21,21 +22,18 @@
 }
 
 ::selection {
-  background: var(--cyan);
-  color: var(--deep-blue);
+  background: var(--primary);
+  color: #ffffff;
 }
 
 body {
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
-  background-color: var(--deep-blue);
-  background-image:
-    linear-gradient(116deg, #06162d 0%, #0a2344 42%, #1c1744 100%),
-    linear-gradient(28deg, transparent 0 58%, rgba(242, 140, 69, 0.08) 100%);
-  background-attachment: fixed;
-  color: var(--white);
-  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-family-sans);
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 button,
@@ -367,17 +365,19 @@ a:focus-visible {
 
 .panel,
 .check-row {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
   padding: 24px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
 }
 
 .panel:hover,
 .check-row:hover {
-  background: var(--panel-hover);
-  border-color: rgba(78, 217, 232, 0.48);
+  background: var(--surface);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .panel p,

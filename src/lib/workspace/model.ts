@@ -109,6 +109,13 @@ export const modules = {
     icon: "calendar",
     description: "Consulta compromisos, monedas y próximas renovaciones.",
   },
+  pricing: {
+    title: "Tarifario y cotización",
+    group: "ADMINISTRACIÓN",
+    permission: "manage_users",
+    icon: "receipt",
+    description: "Organiza tarifas y prepara cotizaciones de servicios.",
+  },
   integrations: {
     title: "Integraciones",
     group: "INFRAESTRUCTURA",
@@ -150,17 +157,31 @@ export const modules = {
 >;
 export type Module = keyof typeof modules;
 export const moduleKeys = Object.keys(modules) as Module[];
-export const routeModuleKeys: Module[] = moduleKeys.filter((module) => module !== "databases");
-export const href = (module: Module) =>
-  module === "dashboard"
-    ? "/dashboard"
-    : module === "personnel"
-      ? "/personnel"
-      : module === "providers"
-        ? "/providers"
-        : module === "clients"
-          ? "/workspace/clients"
-          : `/workspace/${module}`;
+export const modulePaths: Record<Module, string> = {
+  dashboard: "/dashboard",
+  applications: "/workspace/applications",
+  incidents: "/workspace/incidents",
+  requests: "/workspace/requests",
+  approvals: "/workspace/approvals",
+  alerts: "/alerts",
+  assets: "/assets",
+  databases: "/workspace/databases",
+  clients: "/clients",
+  backups: "/workspace/backups",
+  deployments: "/workspace/deployments",
+  users: "/users",
+  personnel: "/personnel",
+  providers: "/providers",
+  costs: "/workspace/costs",
+  pricing: "/workspace/pricing",
+  integrations: "/workspace/integrations",
+  audit: "/workspace/audit",
+  documents: "/workspace/documents",
+  settings: "/workspace/settings",
+  notifications: "/workspace/notifications",
+};
+export const routeModuleKeys: Module[] = moduleKeys;
+export const href = (module: Module) => modulePaths[module];
 export function canView(module: Module, permissions: readonly Permission[]) {
   return permissions.includes(modules[module].permission);
 }
@@ -230,6 +251,40 @@ export const databaseSchema = z.discriminatedUnion("type", [
   }),
 ]);
 export type Database = z.infer<typeof databaseSchema>;
+export const currencySchema = z.enum(["COP", "USD", "EUR"]);
+export const tariffSchema = z.object({
+  id: text,
+  name: z.string().trim().min(1).max(120),
+  description: z.string().trim().max(500),
+  unit: z.string().trim().min(1).max(60),
+  currency: currencySchema,
+  rate: z.number().positive().max(1_000_000_000_000),
+  active: z.boolean(),
+  updatedAt: text,
+});
+export type Tariff = z.infer<typeof tariffSchema>;
+export const quoteSchema = z.object({
+  id: text,
+  client: z.string().trim().min(1).max(160),
+  createdAt: text,
+  validUntil: z.string().trim().min(1).max(30),
+  currency: currencySchema,
+  status: z.enum(["draft", "sent", "accepted", "rejected"]),
+  notes: z.string().max(2000),
+  lines: z
+    .array(
+      z.object({
+        tariffId: text,
+        description: z.string().trim().min(1).max(160),
+        unit: z.string().trim().min(1).max(60),
+        quantity: z.number().positive().max(1_000_000),
+        unitPrice: z.number().positive().max(1_000_000_000_000),
+      }),
+    )
+    .min(1)
+    .max(100),
+});
+export type Quote = z.infer<typeof quoteSchema>;
 export const ticketSchema = z.object({
   id: text,
   type: z.enum(["incident", "request"]),
@@ -274,6 +329,8 @@ export const workspaceSchema = z.object({
   databases: z.array(databaseSchema).max(1000),
   tickets: z.array(ticketSchema).max(1000),
   events: z.array(eventSchema).max(1000),
+  tariffs: z.array(tariffSchema).max(1000).default([]),
+  quotes: z.array(quoteSchema).max(1000).default([]),
 });
 export type WorkspaceData = z.infer<typeof workspaceSchema>;
 export const emptyData = (): WorkspaceData => ({
@@ -282,6 +339,8 @@ export const emptyData = (): WorkspaceData => ({
   databases: [],
   tickets: [],
   events: [],
+  tariffs: [],
+  quotes: [],
 });
 export const labels: Record<string, string> = {
   unknown: "Sin verificar",

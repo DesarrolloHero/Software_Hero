@@ -3,8 +3,11 @@ import {
   canView,
   databaseSchema,
   emptyData,
+  href,
   resourceModule,
   routeModuleKeys,
+  tariffSchema,
+  quoteSchema,
   safeUrl,
   ticketTransitions,
   workspaceSchema,
@@ -54,11 +57,52 @@ describe("Frontend workspace proposal", () => {
     expect(canView("users", ["view_assets", "edit_assets"])).toBe(false);
     expect(canView("applications", ["view_assets"])).toBe(true);
   });
-  it("replaces the database route with the clients module", () => {
+  it("keeps every module routable and maps navigation to its real route", () => {
     const client = demoData().resources.find((resource) => resource.kind === "client")!;
     expect(routeModuleKeys).toContain("clients");
-    expect(routeModuleKeys).not.toContain("databases");
+    expect(routeModuleKeys).toContain("databases");
+    expect(href("clients")).toBe("/clients");
+    expect(href("users")).toBe("/users");
+    expect(href("assets")).toBe("/assets");
+    expect(href("alerts")).toBe("/alerts");
+    expect(href("pricing")).toBe("/workspace/pricing");
+    expect(canView("pricing", ["manage_users"])).toBe(true);
+    expect(canView("pricing", ["view_assets"])).toBe(false);
     expect(resourceModule(client)).toBe("clients");
+  });
+  it("validates tariff and quote drafts without mixing currencies", () => {
+    const tariff = {
+      id: "tariff-1",
+      name: "Servicio definido por el usuario",
+      description: "",
+      unit: "hora",
+      currency: "COP",
+      rate: 125000,
+      active: true,
+      updatedAt: "2026-11-12T12:00:00.000Z",
+    } as const;
+    expect(tariffSchema.safeParse(tariff).success).toBe(true);
+    expect(tariffSchema.safeParse({ ...tariff, rate: 0 }).success).toBe(false);
+    expect(
+      quoteSchema.safeParse({
+        id: "COT-1",
+        client: "Cliente de prueba",
+        createdAt: "2026-11-12T12:00:00.000Z",
+        validUntil: "2026-11-30",
+        currency: "COP",
+        status: "draft",
+        notes: "",
+        lines: [
+          {
+            tariffId: tariff.id,
+            description: tariff.name,
+            unit: tariff.unit,
+            quantity: 2,
+            unitPrice: tariff.rate,
+          },
+        ],
+      }).success,
+    ).toBe(true);
   });
   it("prevents incident transitions for read-only users and terminal requests", () => {
     expect(ticketTransitions(ticket, false)).toEqual([]);
@@ -86,6 +130,19 @@ describe("Frontend workspace proposal", () => {
     first.save({ ...emptyData(), tickets: [ticket] });
     expect(first.load().tickets).toEqual([ticket]);
     expect(createDemoService("org:second", storage).load().tickets).toEqual([]);
+  });
+  it("loads older demo storage without tariff and quote fields", () => {
+    const oldData = { ...emptyData() } as Record<string, unknown>;
+    delete oldData.tariffs;
+    delete oldData.quotes;
+    const storage = {
+      getItem: () => JSON.stringify(oldData),
+      setItem: () => {},
+    };
+    expect(createDemoService("org:legacy", storage).load()).toMatchObject({
+      tariffs: [],
+      quotes: [],
+    });
   });
   it("does not silently overwrite corrupt or incompatible persisted data", () => {
     const storage = {

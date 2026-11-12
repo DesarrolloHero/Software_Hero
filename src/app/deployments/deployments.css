@@ -1,8 +1,9 @@
 .deployments-shell {
   min-height: 100vh;
   padding: 3.5rem clamp(1.25rem, 4vw, 5rem);
-  background: #081526;
-  color: #e9f1fb;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  transition: background-color var(--transition-base), color var(--transition-base);
 }
 .deployments-header,
 .deployments-card,
@@ -18,34 +19,44 @@
   margin-bottom: 2rem;
 }
 .deployments-back {
-  color: #79baff;
-  font-weight: 700;
+  color: var(--primary);
+  font-weight: 600;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color var(--transition-fast);
+}
+.deployments-back:hover {
+  text-decoration: underline;
 }
 .deployments-header h1 {
   margin: 0.75rem 0 0.5rem;
-  font-size: clamp(2.3rem, 5vw, 4.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.06em;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
 }
 .deployments-header p:not(.eyebrow) {
-  color: #9eb2ca;
+  color: var(--text-secondary);
   margin: 0;
+  font-size: 0.95rem;
 }
 .deployments-badge {
-  padding: 0.65rem 0.9rem;
-  border-radius: 999px;
-  background: #1b4269;
-  color: #bfe0ff;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-full);
+  background: var(--primary-subtle);
+  color: var(--primary);
+  border: 1px solid rgba(20, 92, 255, 0.2);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 .deployments-card {
-  background: #142741;
-  border: 1px solid #294363;
-  border-radius: 1rem;
-  box-shadow: 0 16px 38px #0004;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 .deployments-card-heading {
@@ -54,14 +65,16 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1.35rem 1.5rem;
-  border-bottom: 1px solid #294363;
+  border-bottom: 1px solid var(--border);
 }
 .deployments-card-heading h2 {
-  margin: 0.3rem 0 0;
-  font-size: 1.35rem;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 .deployments-card-heading > span {
-  color: #9eb2ca;
+  color: var(--text-secondary);
   font-size: 0.82rem;
 }
 .deployments-table-wrap {
@@ -75,29 +88,38 @@
 .deployments-table th,
 .deployments-table td {
   text-align: left;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid #294363;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
+.deployments-table tr:hover td {
+  background: var(--surface-hover);
+}
 .deployments-table th {
-  color: #84baf0;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
   font-size: 0.74rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  font-weight: 700;
   text-transform: uppercase;
 }
 .deployments-table td {
-  color: #c5d3e2;
-  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-size: 0.88rem;
 }
 .deployments-table td:first-child {
   min-width: 190px;
 }
-.deployments-table td strong,
+.deployments-table td strong {
+  display: block;
+  color: var(--text-primary);
+  font-weight: 600;
+}
 .deployments-table td span {
   display: block;
 }
 .deployments-table td:first-child span {
-  color: #91a7c0;
+  color: var(--text-secondary);
   font-size: 0.8rem;
   margin-top: 0.25rem;
 }
@@ -105,48 +127,52 @@
   display: inline-flex !important;
   align-items: center;
   gap: 0.45rem;
-  font-weight: 700;
+  font-weight: 600;
+  font-size: 0.82rem;
   white-space: nowrap;
 }
 .deployment-status i {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: #9eb2ca;
+  background: var(--text-secondary);
 }
 .deployment-online {
-  color: #77d6c2;
+  color: var(--success-text);
 }
 .deployment-online i {
-  background: #55d1ac;
+  background: var(--success);
 }
 .deployment-offline {
-  color: #ff9e9e;
+  color: var(--danger-text);
 }
 .deployment-offline i {
-  background: #ef6f6f;
+  background: var(--danger);
 }
 .deployment-degraded {
-  color: #ffc878;
+  color: var(--warning-text);
 }
 .deployment-degraded i {
-  background: #f5b654;
+  background: var(--warning);
 }
 .deployments-table td small {
   display: block;
-  color: #91a7c0;
+  color: var(--text-tertiary);
   font-size: 0.75rem;
   margin-top: 0.3rem;
 }
 .deployment-actions {
   display: flex;
-  gap: 0.55rem;
+  gap: 0.65rem;
   flex-wrap: wrap;
 }
 .deployment-actions a {
-  color: #8cc3ff;
-  font-weight: 700;
+  color: var(--primary);
+  font-weight: 600;
   text-decoration: none;
+}
+.deployment-actions a:hover {
+  text-decoration: underline;
 }
 .deployments-empty {
   padding: 4rem 1.5rem;
@@ -154,10 +180,11 @@
 }
 .deployments-empty h2 {
   margin: 0;
+  color: var(--text-primary);
 }
 .deployments-empty p,
 .deployments-note {
-  color: #9eb2ca;
+  color: var(--text-secondary);
 }
 .deployments-note {
   margin-top: 1rem;

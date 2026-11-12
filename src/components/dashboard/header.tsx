@@ -72,7 +72,7 @@ export function DashboardHeaderActions({ data }: { data: DashboardData }) {
       document.removeEventListener("pointerdown", close);
     };
   }, []);
-  const [dialog, setDialog] = useState<"profile" | "search" | null>(null);
+  const [dialog, setDialog] = useState<"profile" | null>(null);
   const unread = unreadNotifications(data.feeds.notifications);
   const initials = data.context.user.displayName
     .trim()
@@ -86,38 +86,21 @@ export function DashboardHeaderActions({ data }: { data: DashboardData }) {
   return (
     <div className="dashboard-header-actions" ref={controls}>
       <ThemeToggle />
-      <button
-        className="button-secondary dashboard-search-trigger"
-        type="button"
-        aria-label="Buscar en HERO CONTROL"
-        onClick={() => setDialog("search")}
-      >
-        <Icon name="search" size={17} />
-        <span>Buscar</span>
-      </button>
-      <details className="dashboard-popover">
-        <summary className="button-secondary">+ Crear</summary>
-        <div className="dashboard-popover-content">
-          {createActions.length ? (
-            createActions.map((action) => (
+      {createActions.length > 0 ? (
+        <details className="dashboard-popover">
+          <summary className="button-secondary">+ Crear</summary>
+          <div className="dashboard-popover-content">
+            {createActions.map((action) => (
               <a key={action.id} href={action.href}>
                 {action.label}
               </a>
-            ))
-          ) : (
-            <>
-              <strong>Integración pendiente</strong>
-              <p>Las acciones de creación aún no están disponibles en Mi panel.</p>
-              <MissingInformation>
-                Acciones autorizadas para tu cuenta y sus formularios de destino.
-              </MissingInformation>
-            </>
-          )}
-        </div>
-      </details>
+            ))}
+          </div>
+        </details>
+      ) : null}
       <a
         className="notification-link"
-        href="#dashboard-notifications"
+        href="/notifications"
         aria-label={unread ? `Notificaciones, ${unread} sin leer` : "Notificaciones"}
       >
         <Icon name="bell" />
@@ -139,25 +122,6 @@ export function DashboardHeaderActions({ data }: { data: DashboardData }) {
           </form>
         </div>
       </details>
-      {dialog === "search" ? (
-        <Dialog title="Buscar en HERO CONTROL" close={() => setDialog(null)}>
-          <label className="field">
-            <span>Búsqueda global</span>
-            <input
-              type="search"
-              disabled
-              placeholder="Personas, proyectos, solicitudes…"
-              aria-describedby="dashboard-search-status"
-            />
-          </label>
-          <p id="dashboard-search-status">
-            Integración pendiente. Todavía no hay una búsqueda global conectada.
-          </p>
-          <MissingInformation>
-            Fuentes autorizadas, alcance de búsqueda y destinos disponibles.
-          </MissingInformation>
-        </Dialog>
-      ) : null}
       {dialog === "profile" ? (
         <Dialog title="Mi perfil" close={() => setDialog(null)}>
           <dl className="detail-grid">

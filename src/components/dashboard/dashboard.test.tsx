@@ -15,6 +15,10 @@ describe("Mi panel presentation", () => {
     expect(html).toContain("INFORMACIÓN NECESARIA");
     expect(html).toContain("Área oficial");
     expect(html).toContain("Integración pendiente");
+    expect(html).not.toContain("Buscar en HERO CONTROL");
+    expect(html).not.toContain(">+ Crear</summary>");
+    expect(html).toContain('href="/notifications"');
+    expect(html).not.toContain('href="#dashboard-notifications"');
     expect(html).not.toContain("Todo al día");
     expect(html).not.toContain("dashboard-notification-count");
     expect(html).not.toContain("Pendiente de tu aprobación");

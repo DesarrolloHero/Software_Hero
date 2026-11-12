@@ -188,11 +188,6 @@
 .dashboard-header-actions summary {
   font-size: 0.8rem;
 }
-.dashboard-search-trigger {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-}
 .dashboard-popover {
   position: relative;
 }
@@ -292,12 +287,6 @@
   .dashboard-header-actions {
     gap: 8px;
   }
-  .dashboard-search-trigger span {
-    display: none;
-  }
-  .dashboard-header-actions .dashboard-search-trigger {
-    padding: 8px;
-  }
   .dashboard-personal-header {
     gap: 4px;
   }
@@ -374,82 +363,88 @@
 
 /* Mi panel: glass dashboard tokens and reusable widgets. */
 .hero-dashboard {
-  --dash-bg: #f4f7fb;
-  --dash-frame: rgb(255 255 255 / 55%);
-  --dash-card: rgb(255 255 255 / 86%);
-  --dash-text: #1f2a44;
-  --dash-muted: #5f6e85;
-  --dash-border: #dce6f2;
-  --dash-hover: #f3f7fb;
-  --dash-active: #eaf2ff;
-  --dash-blue: #2563eb;
-  --dash-teal: #2563eb;
-  --dash-gray: #c5cdd6;
-  --dash-orange: #f47f3d;
-  --dash-link: #1d4ed8;
-  --dash-approved: #f47f3d;
-  font-family: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --dash-bg: var(--bg-app);
+  --dash-frame: rgb(255 255 255 / 75%);
+  --dash-card: var(--surface);
+  --dash-text: var(--text-primary);
+  --dash-muted: var(--text-secondary);
+  --dash-border: var(--border);
+  --dash-hover: var(--surface-hover);
+  --dash-active: var(--surface-active);
+  --dash-blue: var(--primary);
+  --dash-teal: var(--primary);
+  --dash-gray: var(--border-strong);
+  --dash-orange: var(--warning);
+  --dash-link: var(--primary);
+  --dash-approved: var(--success);
+  font-family: var(--font-family-sans);
   color: var(--dash-text);
 }
 html[data-theme="dark"] .hero-dashboard {
-  --dash-bg: #0b1220;
-  --dash-frame: rgb(15 23 42 / 60%);
-  --dash-card: #0f172a;
-  --dash-text: #e2e8f0;
-  --dash-muted: #94a3b8;
-  --dash-border: #1e293b;
-  --dash-hover: #111c33;
-  --dash-active: #1c2a4a;
-  --dash-blue: #4da8f5;
-  --dash-teal: #2dd4bf;
-  --dash-gray: #475569;
-  --dash-orange: #f0894f;
-  --dash-link: #7aa2f7;
-  --dash-approved: #2dd4bf;
+  --dash-bg: var(--bg-app);
+  --dash-frame: rgb(16 31 56 / 80%);
+  --dash-card: var(--surface);
+  --dash-text: var(--text-primary);
+  --dash-muted: var(--text-secondary);
+  --dash-border: var(--border);
+  --dash-hover: var(--surface-hover);
+  --dash-active: var(--surface-active);
+  --dash-blue: var(--primary);
+  --dash-teal: var(--primary);
+  --dash-gray: var(--border-strong);
+  --dash-orange: var(--warning);
+  --dash-link: var(--primary);
+  --dash-approved: var(--success);
 }
 html[data-theme="dark"] .dashboard-glass-frame .dashboard-personal-header {
   border-color: var(--dash-border);
-  background: linear-gradient(115deg, #152746 0%, #111c33 52%, #2a1d25 100%);
+  background: linear-gradient(135deg, rgba(20, 39, 70, 0.9) 0%, rgba(16, 31, 56, 0.95) 100%);
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) .hero-dashboard {
-    --dash-bg: #0b1220;
-    --dash-frame: rgb(15 23 42 / 60%);
-    --dash-card: #0f172a;
-    --dash-text: #e2e8f0;
-    --dash-muted: #94a3b8;
-    --dash-border: #1e293b;
-    --dash-hover: #111c33;
-    --dash-active: #1c2a4a;
-    --dash-blue: #4da8f5;
-    --dash-teal: #2dd4bf;
-    --dash-gray: #475569;
-    --dash-orange: #f0894f;
-    --dash-link: #7aa2f7;
-    --dash-approved: #2dd4bf;
+    --dash-bg: var(--bg-app);
+    --dash-frame: rgb(16 31 56 / 80%);
+    --dash-card: var(--surface);
+    --dash-text: var(--text-primary);
+    --dash-muted: var(--text-secondary);
+    --dash-border: var(--border);
+    --dash-hover: var(--surface-hover);
+    --dash-active: var(--surface-active);
+    --dash-blue: var(--primary);
+    --dash-teal: var(--primary);
+    --dash-gray: var(--border-strong);
+    --dash-orange: var(--warning);
+    --dash-link: var(--primary);
+    --dash-approved: var(--success);
   }
   html:not([data-theme="light"]) .dashboard-glass-frame .dashboard-personal-header {
-    border-color: var(--dash-border);
-    background: linear-gradient(115deg, #152746 0%, #111c33 52%, #2a1d25 100%);
+    border-color: var(--border);
+    background: linear-gradient(135deg, rgba(20, 39, 70, 0.95) 0%, rgba(16, 31, 56, 0.95) 100%);
   }
 }
 .dashboard-glass-frame {
   max-width: 1440px;
   margin: 0 auto;
-  padding: clamp(18px, 3vw, 36px);
+  padding: clamp(18px, 3vw, 32px);
   border: 1px solid var(--dash-border);
-  border-radius: 28px;
+  border-radius: var(--radius-2xl);
   background: var(--dash-bg);
-  box-shadow: 0 24px 80px rgb(31 42 68 / 9%);
+  box-shadow: var(--shadow-sm);
   transition:
-    background 200ms ease,
-    border-color 200ms ease;
+    background var(--transition-base),
+    border-color var(--transition-base);
 }
 .dashboard-glass-frame .dashboard-personal-header {
   padding: 28px 32px 30px;
-  border: 1px solid #d8e5f4;
-  border-radius: 22px;
-  background: linear-gradient(115deg, #e8f2ff 0%, #f4f7fc 52%, #fff0e6 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    135deg,
+    rgba(20, 92, 255, 0.08) 0%,
+    rgba(120, 169, 255, 0.04) 50%,
+    var(--surface) 100%
+  );
+  box-shadow: var(--shadow-sm);
 }
 .dashboard-attention-card {
   border-left: 3px solid var(--dash-orange);
@@ -548,32 +543,40 @@ html[data-theme="dark"] .dashboard-glass-frame .dashboard-personal-header {
   display: grid;
   grid-row: span 3;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--dash-blue) 15%, transparent);
-  color: var(--dash-blue);
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  background: var(--primary-subtle);
+  color: var(--primary);
+  transition: all var(--transition-fast);
 }
 .dashboard-metric-icon.is-teal {
-  background: color-mix(in srgb, var(--dash-blue) 15%, transparent);
-  color: var(--dash-blue);
+  background: rgba(20, 92, 255, 0.1);
+  color: var(--primary);
 }
 .dashboard-metric-icon.is-orange {
-  background: color-mix(in srgb, var(--dash-orange) 15%, transparent);
-  color: var(--dash-orange);
+  background: var(--warning-bg);
+  color: var(--warning);
 }
 .dashboard-metric-icon.is-red {
-  background: color-mix(in srgb, var(--dash-orange) 16%, transparent);
-  color: var(--dash-orange);
+  background: var(--danger-bg);
+  color: var(--danger);
 }
 .dashboard-metric strong {
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 800;
   line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
 }
 .dashboard-metric > span:not(.dashboard-metric-icon) {
-  color: var(--dash-muted);
-  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.dashboard-metric small {
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
 }
 .dashboard-metric small {
   color: var(--dash-muted);

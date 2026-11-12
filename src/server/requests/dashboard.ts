@@ -19,6 +19,7 @@ const response = z.object({
   recent: z.array(row),
   attention: z.array(row),
   summary: z.object({
+    submitted: z.number().int().optional(),
     open: z.number().int(),
     progress: z.number().int(),
     information: z.number().int(),
@@ -72,12 +73,16 @@ export function requestsDashboardSources(context: DashboardContext): DashboardSo
     },
     summary: async () => {
       const data = await once();
-      return data
-        ? {
+      if (!data) return unavailable;
+      const submitted =
+        data.summary.submitted ??
+        data.summary.open + data.summary.progress + data.summary.information;
+      const counts = { ...data.summary, submitted };
+      return {
             status: "ready",
             data: (
               [
-                ["open", "Mis solicitudes enviadas", "status=open"],
+                ["submitted", "Mis solicitudes enviadas", ""],
                 ["progress", "Mis solicitudes en proceso", "status=in_progress"],
                 ["information", "Solicitudes que debo responder", "status=needs_info"],
                 ["overdue", "Mis fechas comprometidas vencidas", "overdue=yes"],
@@ -85,13 +90,12 @@ export function requestsDashboardSources(context: DashboardContext): DashboardSo
             ).map(([key, title, query]) => ({
               id: `requests-${key}`,
               title,
-              count: data.summary[key],
+              count: counts[key],
               organizationId: context.organization.id,
               userIds: [context.user.id],
-              href: `/workspace/requests?${query}`,
+              href: `/workspace/requests${query ? `?${query}` : ""}`,
             })),
-          }
-        : unavailable;
+          };
     },
   };
 }

@@ -19,6 +19,7 @@ export async function WorkspacePage({ module }: { module: Module }) {
         permissions={effective.permissions}
         demo={usesDemoAuth()}
         scope={`${membership.organization.id}:${identity.user.id}`}
+        organizationName={membership.organization.name}
       />
     </Suspense>
   );

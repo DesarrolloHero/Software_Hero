@@ -5,7 +5,7 @@ import { useMemo, useState, useTransition, type FormEvent } from "react";
 import { Dialog, Field } from "@/components/workspace/ui";
 import type { ClientCreateInput, ClientUpdateInput } from "@/contracts/client";
 import type { ClientRow } from "./page";
-import { createClientAction, deleteClientAction, updateClientAction } from "./actions";
+import { archiveClientAction, createClientAction, updateClientAction } from "./actions";
 
 type Directory = {
   organization: { id: string; name: string };
@@ -145,13 +145,13 @@ export function ClientDirectory({ organizations }: { organizations: Directory[] 
     setFeedback("El cliente se guardó correctamente.");
     router.refresh();
   }
-  function remove(item: ClientRow) {
-    if (!window.confirm(`¿Eliminar definitivamente a ${item.name}?`)) return;
+  function archive(item: ClientRow) {
+    if (!window.confirm(`¿Archivar a ${item.name}? Podrás reactivarlo editando su estado.`)) return;
     startTransition(
       () =>
-        void deleteClientAction({ id: item.id, organizationId: selected.organization.id }).then(
+        void archiveClientAction({ id: item.id, organizationId: selected.organization.id }).then(
           (result) => {
-            setFeedback(result.ok ? "El cliente fue eliminado." : result.error);
+            setFeedback(result.ok ? "El cliente fue archivado." : result.error);
             if (result.ok) router.refresh();
           },
         ),
@@ -254,10 +254,10 @@ export function ClientDirectory({ organizations }: { organizations: Directory[] 
                         <button
                           className="personnel-danger"
                           type="button"
-                          disabled={pending}
-                          onClick={() => remove(item)}
+                          disabled={pending || item.status === "inactive"}
+                          onClick={() => archive(item)}
                         >
-                          Eliminar
+                          Archivar
                         </button>
                       </div>
                     </td>

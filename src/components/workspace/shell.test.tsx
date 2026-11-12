@@ -19,15 +19,129 @@ describe("shared workspace navigation", () => {
         roleLabel="Solo lectura"
         organizationName="Organización de prueba"
         permissions={["view_dashboard"]}
+        compactSidebar={false}
       >
         <h1>Contenido de prueba</h1>
       </WorkspaceShell>,
     );
     expect(html).toContain("Organización de prueba");
     expect(html).toContain("Contenido de prueba");
+    expect(html).toContain('aria-label="MI TRABAJO"');
+    expect(html).toContain('id="nav-group-mi-trabajo"');
+    expect(html).toContain('href="/dashboard"');
     expect(html).not.toContain('href="/personnel"');
     expect(html).not.toContain('href="/workspace/users"');
+    expect(html).not.toContain('href="/admin"');
+    expect(html).not.toContain('href="/mfa"');
+    expect(html).not.toContain('href="/accept-invite"');
     expect(html).not.toContain("0 sin leer");
+  });
+
+  it("keeps category controls understandable in compact mode", () => {
+    const html = renderToStaticMarkup(
+      <WorkspaceShell
+        module="dashboard"
+        name="Usuario de prueba"
+        roleLabel="Solo lectura"
+        organizationName="Organización de prueba"
+        permissions={["view_dashboard"]}
+        compactSidebar
+      >
+        <h1>Panel</h1>
+      </WorkspaceShell>,
+    );
+    expect(html).toContain('aria-label="MI TRABAJO"');
+    expect(html).toContain('title="MI TRABAJO"');
+    expect(html).toContain('data-active="true"');
+    expect(html).toContain('aria-label="Cerrar sesión"');
+    expect(html).not.toContain('aria-controls="compact-popover-nav-group-mi-trabajo"');
+  });
+
+  it("starts icon-only and offers a permission-filtered section search", () => {
+    const html = renderToStaticMarkup(
+      <WorkspaceShell
+        module="dashboard"
+        name="Usuario de prueba"
+        roleLabel="Solo lectura"
+        organizationName="Organización de prueba"
+        permissions={["view_dashboard"]}
+      >
+        <h1>Panel</h1>
+      </WorkspaceShell>,
+    );
+    expect(html).toContain("workspace-shell-compact");
+    expect(html).not.toContain('class="sidebar-collapse-toggle desktop-only"');
+    expect(html).toContain('aria-label="Buscar secciones disponibles"');
+    expect(html).toContain('id="global-nav-search-results"');
+    expect(html).not.toContain('href="/admin"');
+  });
+
+  it("renders every official workspace destination at its canonical route", () => {
+    const html = renderToStaticMarkup(
+      <WorkspaceShell
+        module="dashboard"
+        name="Propietaria"
+        roleLabel="Owner"
+        organizationName="Agencia Hero"
+        permissions={[
+          "view_dashboard",
+          "view_assets",
+          "manage_users",
+          "view_audit",
+          "view_personnel",
+          "view_providers",
+          "view_clients",
+          "view_deployments",
+        ]}
+        compactSidebar={false}
+      >
+        <h1>Panel</h1>
+      </WorkspaceShell>,
+    );
+    for (const route of [
+      "/dashboard",
+      "/workspace/requests",
+      "/workspace/notifications",
+      "/workspace/applications",
+      "/workspace/incidents",
+      "/workspace/approvals",
+      "/alerts",
+      "/assets",
+      "/workspace/databases",
+      "/workspace/backups",
+      "/workspace/deployments",
+      "/workspace/integrations",
+      "/clients",
+      "/users",
+      "/personnel",
+      "/providers",
+      "/workspace/costs",
+      "/workspace/pricing",
+      "/workspace/audit",
+      "/workspace/documents",
+      "/workspace/settings",
+    ]) {
+      expect(html).toContain(`href="${route}"`);
+    }
+    expect(html).toContain("Mis solicitudes");
+    expect(html).toContain("Notificaciones");
+    expect(html).toContain("Tarifario y cotización");
+  });
+
+  it("shows the administrative panel only with its existing permission", () => {
+    const html = renderToStaticMarkup(
+      <WorkspaceShell
+        module="dashboard"
+        name="Administración autorizada"
+        roleLabel="Propietario"
+        organizationName="Organización de prueba"
+        permissions={["view_dashboard", "manage_users"]}
+      >
+        <h1>Panel</h1>
+      </WorkspaceShell>,
+    );
+    expect(html).toContain('href="/admin"');
+    expect(html).not.toContain('href="/phase-one-check"');
   });
 
   it("makes the directory available only when personnel access is granted", () => {

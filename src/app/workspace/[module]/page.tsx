@@ -6,7 +6,7 @@ import AlertsPage from "@/app/alerts/page";
 import { DeploymentsPage } from "@/app/deployments/deployments-page";
 import { BackupsPage } from "@/app/backups/backups-page";
 import SettingsPage from "@/app/settings/page";
-import { routeModuleKeys, type Module } from "@/lib/workspace/model";
+import { modulePaths, routeModuleKeys, type Module } from "@/lib/workspace/model";
 
 export default async function Page({
   params,
@@ -17,8 +17,9 @@ export default async function Page({
 }) {
   const { module } = await params;
   if (!routeModuleKeys.includes(module as Module)) notFound();
-  if (module === "clients") redirect("/clients");
-  if (module === "dashboard") redirect("/dashboard");
+  if (modulePaths[module as Module] !== `/workspace/${module}`) {
+    redirect(modulePaths[module as Module]);
+  }
   if (module === "requests") {
     const query = await searchParams;
     return (

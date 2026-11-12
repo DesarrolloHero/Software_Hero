@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import {
   clientCreateSchema,
-  clientDeleteSchema,
+  clientArchiveSchema,
   clientUpdateSchema,
   type ClientActionResult,
   type ClientCreateInput,
@@ -74,21 +74,21 @@ export async function updateClientAction(input: unknown): Promise<ClientActionRe
   return { ok: true };
 }
 
-export async function deleteClientAction(input: unknown): Promise<ClientActionResult> {
-  const parsed = clientDeleteSchema.safeParse(input);
+export async function archiveClientAction(input: unknown): Promise<ClientActionResult> {
+  const parsed = clientArchiveSchema.safeParse(input);
   if (!parsed.success) return failure();
   const value = parsed.data;
   await requireOrganizationPermission(value.organizationId, "manage_clients");
   const client = await createSupabaseServerClient();
   const { data, error } = await client
     .from("clients")
-    .delete()
+    .update({ status: "inactive", updated_at: new Date().toISOString() })
     .eq("id", value.id)
     .eq("organization_id", value.organizationId)
     .select("id")
     .maybeSingle();
   if (error || !data) return failure();
-  await audit("client.deleted", value.organizationId, value.id);
+  await audit("client.archived", value.organizationId, value.id);
   revalidatePath("/clients");
   return { ok: true };
 }

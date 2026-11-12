@@ -170,7 +170,6 @@ export function DashboardScreen({ data }: { data: DashboardData }) {
       organizationName={context.organization.name}
       permissions={context.permissions}
       headerActions={<DashboardHeaderActions data={data} />}
-      compactSidebar
     >
       <div className="hero-dashboard dashboard-glass-frame">
         {context.demo ? (

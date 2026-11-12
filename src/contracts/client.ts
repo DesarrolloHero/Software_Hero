@@ -15,7 +15,7 @@ export const clientCreateSchema = z.object({
 });
 
 export const clientUpdateSchema = clientCreateSchema.extend({ id: z.uuid() });
-export const clientDeleteSchema = z.object({ id: z.uuid(), organizationId: z.uuid() });
+export const clientArchiveSchema = z.object({ id: z.uuid(), organizationId: z.uuid() });
 
 export type ClientCreateInput = z.infer<typeof clientCreateSchema>;
 export type ClientUpdateInput = z.infer<typeof clientUpdateSchema>;
