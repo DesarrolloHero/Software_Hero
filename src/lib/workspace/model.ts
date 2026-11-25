@@ -110,11 +110,11 @@ export const modules = {
     description: "Consulta compromisos, monedas y próximas renovaciones.",
   },
   pricing: {
-    title: "Tarifario y cotización",
-    group: "ADMINISTRACIÓN",
-    permission: "manage_users",
+    title: "Cotizaciones",
+    group: "OPERACIÓN",
+    permission: "view_quotes",
     icon: "receipt",
-    description: "Organiza tarifas y prepara cotizaciones de servicios.",
+    description: "Consulta cotizaciones, márgenes, alertas y tablero comercial.",
   },
   integrations: {
     title: "Integraciones",
@@ -151,12 +151,33 @@ export const modules = {
     icon: "bell",
     description: "Novedades de tus solicitudes y reportes.",
   },
+  admin: {
+    title: "Administración",
+    group: "GESTIÓN INTERNA",
+    permission: "manage_users",
+    icon: "shield",
+    description: "Accesos administrativos y personal por organización.",
+  },
 } as const satisfies Record<
   string,
   { title: string; group: string; permission: Permission; icon: string; description: string }
 >;
 export type Module = keyof typeof modules;
 export const moduleKeys = Object.keys(modules) as Module[];
+export const navigationModuleKeys = moduleKeys.filter(
+  (module) =>
+    ![
+      "incidents",
+      "alerts",
+      "assets",
+      "databases",
+      "integrations",
+      "users",
+      "costs",
+      "audit",
+      "admin",
+    ].includes(module),
+);
 export const modulePaths: Record<Module, string> = {
   dashboard: "/dashboard",
   applications: "/workspace/applications",
@@ -173,12 +194,13 @@ export const modulePaths: Record<Module, string> = {
   personnel: "/personnel",
   providers: "/providers",
   costs: "/workspace/costs",
-  pricing: "/workspace/pricing",
+  pricing: "/quotes",
   integrations: "/workspace/integrations",
   audit: "/workspace/audit",
   documents: "/workspace/documents",
   settings: "/workspace/settings",
   notifications: "/workspace/notifications",
+  admin: "/admin",
 };
 export const routeModuleKeys: Module[] = moduleKeys;
 export const href = (module: Module) => modulePaths[module];

@@ -232,9 +232,19 @@ function PersonnelForm({
   );
 }
 
-export function PersonnelDirectory({ organizations }: { organizations: OrganizationDirectory[] }) {
+export function PersonnelDirectory({
+  organizations,
+  initialOrganizationId,
+}: {
+  organizations: OrganizationDirectory[];
+  initialOrganizationId?: string;
+}) {
   const router = useRouter();
-  const [selectedId, setSelectedId] = useState(organizations[0]?.organization.id ?? "");
+  const [selectedId, setSelectedId] = useState(
+    organizations.some(({ organization }) => organization.id === initialOrganizationId)
+      ? initialOrganizationId!
+      : (organizations[0]?.organization.id ?? ""),
+  );
   const [form, setForm] = useState<FormMode>(null);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");

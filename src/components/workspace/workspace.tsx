@@ -11,7 +11,7 @@ import {
   labels,
   moduleKeys,
   modules,
-  routeModuleKeys,
+  navigationModuleKeys,
   type Database,
   type Module,
   type Resource,
@@ -114,7 +114,7 @@ export function Workspace({
   const [ticketStatus, setTicketStatus] = useState(params.get("status") ?? "");
   const [search, setSearch] = useState(params.get("q") ?? "");
   const config = modules[module];
-  const visibleModules = routeModuleKeys.filter((m) => canView(m, permissions));
+  const visibleModules = navigationModuleKeys.filter((m) => canView(m, permissions));
   const edit = demo && permissions.includes("edit_assets");
   const admin = demo && permissions.includes("manage_users");
   const canCreate =
@@ -213,9 +213,6 @@ export function Workspace({
   }
   const report = (resourceId?: string) => setForm({ kind: "incident", resourceId });
   const request = (resourceId?: string) => setForm({ kind: "request", resourceId });
-  const openTickets = data.tickets.filter(
-    (t) => t.type === "incident" && ["open", "in_progress"].includes(t.status),
-  );
   const pendingRequests = data.tickets.filter(
     (t) => t.type === "request" && ["pending", "needs_info"].includes(t.status),
   );
@@ -355,14 +352,6 @@ export function Workspace({
                     note: "Herramientas del equipo",
                     icon: "grid",
                     query: "",
-                  },
-                  {
-                    module: "incidents" as Module,
-                    value: openTickets.length,
-                    label: "Incidencias abiertas",
-                    note: "Consulta el seguimiento",
-                    icon: "flag",
-                    query: "?status=active",
                   },
                   {
                     module: "requests" as Module,

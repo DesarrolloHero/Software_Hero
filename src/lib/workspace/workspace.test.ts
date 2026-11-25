@@ -65,8 +65,8 @@ describe("Frontend workspace proposal", () => {
     expect(href("users")).toBe("/users");
     expect(href("assets")).toBe("/assets");
     expect(href("alerts")).toBe("/alerts");
-    expect(href("pricing")).toBe("/workspace/pricing");
-    expect(canView("pricing", ["manage_users"])).toBe(true);
+    expect(href("pricing")).toBe("/quotes");
+    expect(canView("pricing", ["view_quotes"])).toBe(true);
     expect(canView("pricing", ["view_assets"])).toBe(false);
     expect(resourceModule(client)).toBe("clients");
   });

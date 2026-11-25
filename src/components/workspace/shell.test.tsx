@@ -84,6 +84,7 @@ describe("shared workspace navigation", () => {
         roleLabel="Owner"
         organizationName="Agencia Hero"
         permissions={[
+          "view_quotes",
           "view_dashboard",
           "view_assets",
           "manage_users",
@@ -116,7 +117,7 @@ describe("shared workspace navigation", () => {
       "/personnel",
       "/providers",
       "/workspace/costs",
-      "/workspace/pricing",
+      "/quotes",
       "/workspace/audit",
       "/workspace/documents",
       "/workspace/settings",
@@ -125,7 +126,7 @@ describe("shared workspace navigation", () => {
     }
     expect(html).toContain("Mis solicitudes");
     expect(html).toContain("Notificaciones");
-    expect(html).toContain("Tarifario y cotización");
+    expect(html).toContain("Cotizaciones");
   });
 
   it("shows the administrative panel only with its existing permission", () => {

@@ -75,7 +75,12 @@ async function loadOrganization(
   }
 }
 
-export default async function PersonnelPage() {
+export default async function PersonnelPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ organization?: string }>;
+}) {
+  const { organization } = await searchParams;
   const { identity, effective } = await requireEffectivePermission("view_personnel");
   const client = await createSupabaseServerClient();
   const memberships = identity.memberships.filter((membership) => membership.status === "active");
@@ -102,7 +107,7 @@ export default async function PersonnelPage() {
         </div>
       </header>
 
-      <PersonnelDirectory organizations={organizations} />
+      <PersonnelDirectory organizations={organizations} initialOrganizationId={organization} />
     </WorkspaceShell>
   );
 }

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { Permission } from "@/contracts/identity";
 import { logout } from "@/app/actions/auth";
-import { canView, href, moduleKeys, modules, type Module } from "@/lib/workspace/model";
+import { canView, href, navigationModuleKeys, modules, type Module } from "@/lib/workspace/model";
 import { Icon } from "./ui";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 
@@ -212,7 +212,7 @@ export function WorkspaceShell({
     toggleGroup(group);
   };
 
-  const visibleModules = moduleKeys.filter((m) => canView(m, permissions));
+  const visibleModules = navigationModuleKeys.filter((m) => canView(m, permissions));
   const config = modules[module] ?? {
     title: "Espacio de trabajo",
     group: "MI TRABAJO",

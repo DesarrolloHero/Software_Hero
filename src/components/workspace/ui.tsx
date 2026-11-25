@@ -33,6 +33,15 @@ const paths: Record<string, string> = {
   menu: "M3 6h18 M3 12h18 M3 18h18",
   logout: "M9 3H3v18h6 M9 12h12 m-5-5 5 5-5 5",
   download: "M12 3v12 m-5-5 5 5 5-5 M4 16v5h16v-5",
+  file: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h8",
+  briefcase: "M3 7h18v14H3z M8 7V4h8v3 M3 12h18 M10 12v2h4v-2",
+  filter: "M4 5h16 M7 12h10 M10 19h4 M6 5l5 7v7h2v-7l5-7",
+  chart: "M4 19V9h4v10 M10 19V5h4v14 M16 19v-7h4v7",
+  coins: "M12 8c4 0 7-1 7-3s-3-3-7-3-7 1-7 3 3 3 7 3Z M5 5v5c0 2 3 3 7 3s7-1 7-3V5 M5 10v5c0 2 3 3 7 3 2 0 4-.4 5.3-1.1 M5 15v4c0 2 3 3 7 3 1.3 0 2.5-.1 3.5-.4",
+  trend: "m3 17 6-6 4 4 8-9 M15 6h6v6",
+  percent: "M19 5 5 19 M7 7h.01 M17 17h.01 M9 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M19 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0",
+  truck: "M3 6h12v12H3z M15 10h4l3 3v5h-7z M7 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4 M18 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4",
+  cloud: "M7 18a4.5 4.5 0 1 1 .9-8.9A5.5 5.5 0 0 1 18.7 11 3.5 3.5 0 1 1 18 18Z",
 };
 export function Icon({ name, size = 20 }: { name: string; size?: number }) {
   return (

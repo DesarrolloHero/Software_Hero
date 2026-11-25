@@ -3,6 +3,8 @@ import { roleLabels } from "@/lib/auth/roles";
 import { canView } from "@/lib/workspace/model";
 import { WorkspaceShell } from "@/components/workspace/shell";
 import { ThemeSettings } from "@/components/theme/theme-settings";
+import { usesDemoAuth } from "@/server/auth/mode";
+import { AccountSettings } from "./account-settings";
 
 export default async function SettingsPage() {
   const { identity, effective, membership } = await requireSessionContext();
@@ -26,6 +28,11 @@ export default async function SettingsPage() {
         </div>
         <div className="settings-grid">
           <ThemeSettings />
+          <AccountSettings
+            displayName={identity.user.displayName}
+            email={identity.user.email}
+            connected={!usesDemoAuth()}
+          />
         </div>
       </section>
     </WorkspaceShell>

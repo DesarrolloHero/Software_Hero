@@ -5,7 +5,16 @@ import { getEmployeeWorkspace } from "@/server/work/data";
 import { NotificationsScreen } from "@/app/notifications/notifications-screen";
 import "../my-work/work.css";
 
-const alertTypes = new Set(["task_due", "deployment_down", "system_alert", "security_alert"]);
+const alertTypes = new Set([
+  "task_due",
+  "deployment_down",
+  "system_alert",
+  "security_alert",
+  "request_submitted",
+  "request_needs_info",
+  "request_assigned",
+  "request_due",
+]);
 
 export default async function AlertsPage() {
   const data = await getEmployeeWorkspace();
@@ -37,7 +46,7 @@ export default async function AlertsPage() {
           itemLabel="alerta"
           itemLabelPlural="alertas"
           emptyTitle="Sin alertas activas"
-          emptyDescription="Las tareas próximas a vencer y los incidentes operativos aparecerán aquí."
+          emptyDescription="Las tareas y solicitudes próximas a vencer, las solicitudes que requieren atención y los incidentes operativos aparecerán aquí."
         />
       </div>
     </WorkspaceShell>

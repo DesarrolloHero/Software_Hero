@@ -39,6 +39,9 @@ describe("identity contract", () => {
       "manage_work",
       "view_deployments",
       "manage_deployments",
+      "view_quotes",
+      "manage_quotes",
+      "approve_quote_margin",
     ]);
   });
 

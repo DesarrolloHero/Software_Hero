@@ -637,6 +637,25 @@
   opacity: 0.7;
 }
 
+.auth-form-content .mfa-cancel-form {
+  margin: 0;
+}
+
+.auth-form-content .mfa-cancel-form > button {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.auth-form-content .mfa-cancel-form > button:hover {
+  background: var(--surface-secondary);
+}
+
 .auth-form-content .mfa-qr {
   margin-bottom: 20px;
   padding: 16px;

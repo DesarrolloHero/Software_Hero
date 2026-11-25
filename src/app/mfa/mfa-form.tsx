@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { prepareMfa } from "./actions";
+import { cancelMfaAction, prepareMfa } from "./actions";
 import { normalizeMfaQrCode } from "@/lib/auth/mfa-qr";
 
 type ApiEnvelope<T> =
@@ -90,6 +90,11 @@ export function MfaForm({ existingFactorId }: { existingFactorId: string | null 
         <button type="button" onClick={enroll} disabled={pending}>
           {pending ? "Preparando..." : "Configurar MFA"}
         </button>
+        <form action={cancelMfaAction} className="mfa-cancel-form">
+          <button type="submit" className="button-secondary">
+            Cancelar y volver al inicio
+          </button>
+        </form>
       </div>
     );
   }
@@ -133,6 +138,11 @@ export function MfaForm({ existingFactorId }: { existingFactorId: string | null 
         ) : null}
         <button type="submit" disabled={pending}>
           {pending ? "Verificando..." : "Verificar y continuar"}
+        </button>
+      </form>
+      <form action={cancelMfaAction} className="mfa-cancel-form">
+        <button type="submit" className="button-secondary">
+          Cancelar y volver al inicio
         </button>
       </form>
     </div>

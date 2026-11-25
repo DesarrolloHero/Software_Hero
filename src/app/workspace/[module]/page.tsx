@@ -6,6 +6,8 @@ import AlertsPage from "@/app/alerts/page";
 import { DeploymentsPage } from "@/app/deployments/deployments-page";
 import { BackupsPage } from "@/app/backups/backups-page";
 import SettingsPage from "@/app/settings/page";
+import { ApplicationsPage } from "@/components/applications/server-page";
+import { usesDemoAuth } from "@/server/auth/mode";
 import { modulePaths, routeModuleKeys, type Module } from "@/lib/workspace/model";
 
 export default async function Page({
@@ -38,6 +40,7 @@ export default async function Page({
   if (module === "deployments") return <DeploymentsPage />;
   if (module === "backups") return <BackupsPage />;
   if (module === "settings") return <SettingsPage />;
+  if (module === "applications" && !usesDemoAuth()) return <ApplicationsPage />;
   if (module === "approvals") {
     return <RequestsPage params={{ tab: "all", status: "pending" }} view="approvals" />;
   }

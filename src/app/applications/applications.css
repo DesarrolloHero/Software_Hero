@@ -1,0 +1,108 @@
+.applications-page {
+  --applications-surface: var(--surface);
+  --applications-soft: var(--surface-secondary);
+  --applications-border: var(--border);
+  --applications-text: var(--text-primary);
+  --applications-muted: var(--text-secondary);
+  display: grid;
+  gap: 1.25rem;
+  color: var(--applications-text);
+}
+.applications-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.applications-header h1 { margin: 0.15rem 0 0.4rem; color: var(--applications-text); }
+.applications-header p:not(.applications-eyebrow) { margin: 0; color: var(--applications-muted); }
+.applications-eyebrow { margin: 0; color: var(--primary); font-size: 0.75rem; font-weight: 750; letter-spacing: 0.08em; }
+.applications-source { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.7rem; border: 1px solid var(--applications-border); border-radius: 999px; color: var(--applications-muted); font-size: 0.7rem; font-weight: 700; white-space: nowrap; }
+.applications-source i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--success); }
+.applications-scope-note { margin: 0; padding: 0.75rem 0.9rem; border: 1px solid var(--primary-subtle); border-radius: var(--radius-md); background: var(--primary-subtle); color: var(--applications-muted); font-size: 0.83rem; }
+.applications-directory { display: grid; gap: 12px; min-width: 0; }
+.applications-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.applications-summary > div { display: grid; gap: 0.2rem; padding: 0.9rem 1rem; border: 1px solid var(--applications-border); border-radius: var(--radius-lg); background: var(--applications-surface); }
+.applications-summary span { color: var(--applications-muted); font-size: 0.76rem; }
+.applications-summary strong { color: var(--applications-text); font-size: 1.35rem; }
+.applications-controls { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+.applications-controls .search-field { flex: 1 1 16rem; }
+.applications-controls select,
+.applications-form input,
+.applications-form select,
+.applications-form textarea { min-width: 0; min-height: 2.7rem; padding: 0.6rem 0.7rem; border: 1px solid var(--applications-border); border-radius: var(--radius-sm); background: var(--applications-surface); color: var(--applications-text); font: inherit; }
+.applications-controls select { min-width: 10rem; }
+.applications-controls > button,
+.applications-form-actions > button,
+.applications-suggestions > button { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.7rem; padding: 0.55rem 0.9rem; border: 1px solid var(--primary); border-radius: var(--radius-sm); background: var(--primary); color: var(--text-on-primary); font: inherit; font-size: 0.85rem; font-weight: 650; cursor: pointer; }
+.applications-controls > button:hover,
+.applications-form-actions > button:hover,
+.applications-suggestions > button:hover { background: var(--primary-hover); }
+.applications-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 12px; }
+.applications-quick-add { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; border: 1px solid var(--applications-border); border-radius: var(--radius-lg); background: var(--applications-surface); }
+.applications-quick-add h2 { margin: 0; color: var(--applications-text); font-size: 0.9rem; }
+.applications-quick-add p { margin: 0.2rem 0 0; color: var(--applications-muted); font-size: 0.76rem; }
+.applications-quick-add .applications-suggestions { width: auto; margin: 0; }
+.applications-card { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; padding: 1rem; border: 1px solid var(--applications-border); border-radius: var(--radius-lg); background: var(--applications-surface); box-shadow: var(--shadow-sm); }
+.applications-card > header { display: flex; align-items: center; gap: 0.65rem; }
+.applications-mark { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; flex: 0 0 auto; border-radius: var(--radius-md); background: var(--primary-subtle); color: var(--primary); }
+.applications-card > header > div { display: grid; justify-items: start; gap: 0.3rem; }
+.applications-card > header small { color: var(--applications-muted); font-size: 0.72rem; }
+.applications-status { display: inline-flex; padding: 0.22rem 0.5rem; border: 1px solid var(--applications-border); border-radius: 999px; background: var(--applications-soft); color: var(--applications-muted); font-size: 0.68rem; font-weight: 650; }
+.applications-status-healthy { border-color: var(--success-border); background: var(--success-bg); color: var(--success-text); }
+.applications-status-degraded,.applications-status-maintenance { border-color: var(--warning-border); background: var(--warning-bg); color: var(--warning-text); }
+.applications-status-offline { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger-text); }
+.applications-card h2 { margin: 0; color: var(--applications-text); font-size: 1.15rem; }
+.applications-description { min-height: 2.5rem; margin: 0; color: var(--applications-muted); font-size: 0.83rem; line-height: 1.5; }
+.applications-card dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; margin: 0; }
+.applications-card dl div { min-width: 0; }
+.applications-card dt { color: var(--applications-muted); font-size: 0.68rem; }
+.applications-card dd { overflow-wrap: anywhere; margin: 0.15rem 0 0; color: var(--applications-text); font-size: 0.78rem; font-weight: 600; }
+.applications-note { margin: 0; padding: 0.6rem 0.7rem; border-radius: var(--radius-sm); background: var(--applications-soft); color: var(--applications-muted); font-size: 0.76rem; line-height: 1.45; }
+.applications-card > footer { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; padding-top: 0.2rem; }
+.applications-card > footer a { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--primary); font-size: 0.76rem; font-weight: 650; text-decoration: none; }
+.applications-card > footer a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.applications-no-link { color: var(--applications-muted); font-size: 0.76rem; }
+.applications-related { padding-top: 0.65rem; border-top: 1px solid var(--applications-border); color: var(--applications-muted); font-size: 0.76rem; }
+.applications-related summary { color: var(--applications-text); font-weight: 650; cursor: pointer; }
+.applications-related p { margin: 0.55rem 0 0; overflow-wrap: anywhere; }
+.applications-related strong { color: var(--applications-text); }
+.applications-actions { display: flex; gap: 0.5rem; margin-top: auto; padding-top: 0.3rem; }
+.applications-actions button,
+.applications-empty > button { min-height: 2.3rem; padding: 0.45rem 0.75rem; border-radius: var(--radius-sm); font: inherit; font-size: 0.78rem; font-weight: 650; cursor: pointer; }
+.applications-archive { border: 1px solid var(--danger-border); background: transparent; color: var(--danger-text); }
+.applications-empty { display: grid; justify-items: center; gap: 0.6rem; padding: 2.2rem 1rem; border: 1px dashed var(--applications-border); border-radius: var(--radius-lg); background: var(--applications-surface); text-align: center; }
+.applications-empty > svg { color: var(--primary); }
+.applications-empty h2 { margin: 0; color: var(--applications-text); font-size: 1.1rem; }
+.applications-empty p { max-width: 42rem; margin: 0; color: var(--applications-muted); font-size: 0.84rem; line-height: 1.55; }
+.applications-empty .applications-muted { margin-top: 0.4rem; }
+.applications-suggestions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: min(100%, 42rem); margin: 0.6rem 0; }
+.applications-suggestions > button { display: grid; grid-template-columns: 1fr auto; justify-items: start; gap: 0.15rem 0.5rem; min-height: 4rem; padding: 0.65rem 0.75rem; text-align: left; }
+.applications-suggestions > button span { font-size: 0.9rem; }
+.applications-suggestions > button small { color: color-mix(in srgb, white, transparent 18%); font-size: 0.7rem; font-weight: 450; }
+.applications-suggestions > button svg { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.applications-suggestions > button:disabled { opacity: 0.6; cursor: wait; }
+.applications-error { margin: 0; padding: 0.7rem 0.8rem; border-radius: var(--radius-sm); background: var(--danger-bg); color: var(--danger-text); font-size: 0.82rem; }
+.applications-progress { margin: 0; color: var(--applications-muted); font-size: 0.8rem; }
+.applications-form { display: grid; gap: 0.8rem; max-height: min(75vh, 52rem); overflow: auto; padding: 0.2rem; }
+.applications-form > label,
+.applications-form-grid > label { display: grid; gap: 0.35rem; min-width: 0; color: var(--applications-text); font-size: 0.8rem; font-weight: 650; }
+.applications-form textarea { min-height: 5rem; resize: vertical; }
+.applications-form-note { margin: 0; padding: 0.6rem 0.7rem; border-radius: var(--radius-sm); background: var(--warning-bg); color: var(--warning-text); font-size: 0.77rem; }
+.applications-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.applications-form-actions { display: flex; justify-content: flex-end; gap: 0.6rem; padding-top: 0.35rem; }
+.applications-form-actions > button:disabled { opacity: 0.65; cursor: wait; }
+.applications-form-actions > .button-secondary { border: 1px solid var(--applications-border); background: var(--applications-surface); color: var(--applications-text); }
+
+@media (max-width: 720px) {
+  .applications-header { flex-direction: column; }
+  .applications-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .applications-summary > div:first-child { grid-column: 1 / -1; }
+  .applications-controls > * { flex: 1 1 calc(50% - 0.65rem); }
+  .applications-controls .search-field { flex-basis: 100%; }
+  .applications-controls > button { flex-basis: 100%; }
+  .applications-form-grid { grid-template-columns: 1fr; }
+  .applications-suggestions { grid-template-columns: 1fr; }
+  .applications-quick-add { align-items: stretch; flex-direction: column; }
+  .applications-quick-add .applications-suggestions { width: 100%; }
+}
