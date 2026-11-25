@@ -21,7 +21,7 @@ El módulo tiene base de datos, consultas, alta, edición, anulación, duplicaci
 - Filas en el Excel: 3 591 con contenido (870 vacías, 1 encabezado repetido).
 - Cotizaciones listas: 457. Líneas listas: 3 066. Grupos rechazados: 95 (524 filas).
 - Explicación completa de filas: sin filas sin explicar.
-- Carga en base de prueba: 457 cotizaciones y 3 066 líneas. Conciliación con el archivo: 0 diferencias.
+- Carga en base de prueba: 457 cotizaciones y 3 066 líneas. Conciliación con la fórmula: 0 diferencias. Con los totales del archivo: no conciliada.
 - Segunda carga: 0 creadas, 457 omitidas (idempotencia).
 
 ## Pruebas
@@ -33,7 +33,8 @@ El módulo tiene base de datos, consultas, alta, edición, anulación, duplicaci
 | Permisos y RLS (base de prueba) | PASS |
 | Escritura, bloqueos, consecutivo, bitácora (base de prueba) | PASS |
 | Importación del Excel en base de prueba | PASS |
-| Conciliación base contra Excel | PASS |
+| Conciliación base contra fórmula | PASS |
+| Conciliación base contra totales del archivo | FAIL (ver IMPORT-AUDIT-2026-11-25.md) |
 | Idempotencia de reimportación | PASS |
 | Exportación CSV (formato y escape) | PASS |
 | Importación del Excel en Supabase remoto | NOT TESTED |

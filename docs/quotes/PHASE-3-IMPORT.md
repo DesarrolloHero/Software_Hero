@@ -20,7 +20,8 @@ Archivo: `Copia de TODAS las cotizaciones de ejecutados.xlsx` (no se incluye en 
 ## Pruebas (base de prueba PGlite con todas las migraciones)
 - Carga completa: 457 cotizaciones y 3 066 líneas. PASS.
 - Segunda carga del mismo archivo: 0 creadas, 457 omitidas. PASS (idempotencia).
-- Conciliación base contra archivo: mismos códigos, clientes, ejecutivos, fechas, importes de línea y totales de venta y costo. Diferencias: 0. PASS (`/private/tmp/claude-501/-Users-santiagopinedamora-Documents-Software-hero/e1160a5c-bb4e-4136-b782-2bf0216c9ab6/scratchpad/import-out/conciliacion.json`).
+- Conciliación base contra fórmula (días × cantidad × valor unitario): 0 diferencias. PASS.
+- Conciliación base contra las columnas VALOR TOTAL y COSTO TOTAL del archivo: **FAIL**. 48 valores y 264 costos distintos; 154 valores y 1 293 costos vacíos en el archivo. Ver `docs/quotes/IMPORT-AUDIT-2026-11-25.md`.
 - Registro en `quote_imports`: PASS.
 - Carga en la base remota de Supabase: **NOT TESTED**. Requiere autorización explícita, la clave de servicio local y aplicar `202611270001_quote_imports.sql` primero.
 - Pantalla `/quotes/import` (cargar archivo desde el navegador, mapeo de columnas, vista previa): **NOT TESTED / no implementada**. La carga se hace por script.
