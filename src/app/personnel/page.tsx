@@ -45,6 +45,7 @@ async function loadOrganization(
   organization: ActiveMembership["organization"];
   personnel: PersonnelDirectoryRow[];
   canManage: boolean;
+  canManageUsers: boolean;
 }> {
   try {
     const [effective, personnelResult] = await Promise.all([
@@ -62,6 +63,7 @@ async function loadOrganization(
       organization: membership.organization,
       personnel: (personnelResult.data ?? []) as PersonnelDirectoryRow[],
       canManage: effective.permissions.includes("manage_personnel"),
+      canManageUsers: effective.permissions.includes("manage_users"),
     };
   } catch (error) {
     if (attempt === 0 && isTemporaryConnectionError(error)) {

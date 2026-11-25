@@ -957,7 +957,10 @@ html .mfa-qr {
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .workspace-main table {
   min-width: 650px;
@@ -1136,6 +1139,11 @@ html .mfa-qr {
   background: #eaf5ed;
   border: 1px solid #cee5d6;
 }
+.warning-banner {
+  color: #795316;
+  background: #fff6df;
+  border: 1px solid #efdda9;
+}
 .loading-state {
   display: grid;
   place-items: center;
@@ -1234,6 +1242,93 @@ html .mfa-qr {
 }
 .personnel-toolbar .filter-bar {
   margin: 0;
+}
+.personnel-access-settings {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-secondary);
+}
+.personnel-access-settings > strong {
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.personnel-inline-permissions {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.personnel-inline-permissions > div:first-child p {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.personnel-inline-permissions .admin-permission-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+}
+.personnel-inline-permissions fieldset {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.personnel-inline-permissions legend {
+  padding: 0 4px;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+.personnel-inline-permissions label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 40px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+.personnel-inline-permissions label.permission-option {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+}
+.personnel-inline-permissions label.permission-option-selected {
+  border-color: var(--primary);
+  background: var(--primary-subtle);
+  color: var(--text-primary);
+}
+.personnel-inline-permissions label.permission-option:hover {
+  border-color: var(--border-strong);
+}
+.personnel-inline-permissions label.permission-option span {
+  flex: 1;
+}
+.personnel-inline-permissions input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin: 0 !important;
+  accent-color: var(--primary);
+}
+.personnel-inline-permissions .admin-permission-actions {
+  display: flex;
+  justify-content: flex-end;
 }
 .personnel-actions {
   display: flex;
@@ -1744,6 +1839,10 @@ html .mobile-only {
     width: 100%;
   }
 
+  .personnel-inline-permissions .admin-permission-actions button {
+    width: 100%;
+  }
+
   .filter-bar {
     width: 100%;
   }
@@ -2180,6 +2279,11 @@ textarea::placeholder {
   border-color: #365b50;
   color: #a9e4c3;
 }
+.warning-banner {
+  background: #3a321e;
+  border-color: #685832;
+  color: #f3d78a;
+}
 .loading-state {
   color: #a6bedb;
 }
@@ -2191,6 +2295,17 @@ textarea::placeholder {
   .company-tabs button {
     white-space: normal;
   }
+}
+
+/* Keep the personnel table readable on narrow screens and expose every action. */
+.workspace-main .personnel-directory .table-wrap {
+  max-width: 100%;
+}
+.personnel-directory .table-wrap table {
+  min-width: 980px;
+}
+.personnel-directory .personnel-actions {
+  flex-wrap: nowrap;
 }
 
 /* Keep visually hidden table labels inside the horizontal scroll container. */

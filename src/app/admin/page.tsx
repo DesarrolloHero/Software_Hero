@@ -64,9 +64,12 @@ export default async function AdminPage() {
               <p className="section-kicker">PERSONAL POR ORGANIZACIÓN</p>
               <h2 id="admin-personnel-title">Directorio de personas</h2>
             </div>
-            {organizations.length ? (
-              <Link className="admin-text-link" href="/personnel">Abrir directorio completo →</Link>
-            ) : null}
+            <div className="admin-section-links">
+              <Link className="admin-text-link" href="/admin/permissions">Administrar permisos →</Link>
+              {organizations.length ? (
+                <Link className="admin-text-link" href="/personnel">Abrir directorio completo →</Link>
+              ) : null}
+            </div>
           </div>
 
           {organizations.length ? (

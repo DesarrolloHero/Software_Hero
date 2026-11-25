@@ -48,4 +48,6 @@ export const personnelDeleteSchema = z.object({
 
 export type PersonnelCreateInput = z.infer<typeof personnelCreateSchema>;
 export type PersonnelUpdateInput = z.infer<typeof personnelUpdateSchema>;
-export type PersonnelActionResult = { ok: true } | { ok: false; error: string };
+export type PersonnelActionResult =
+  | { ok: true; message?: string; warning?: boolean }
+  | { ok: false; error: string };

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type FormEvent } from "react";
 import { Dialog, Field } from "@/components/workspace/ui";
+import { PersonnelPermissionEditor } from "@/app/admin/permissions/permission-settings";
 import type { PersonnelCreateInput, PersonnelUpdateInput } from "@/contracts/personnel";
 import type { PersonnelDirectoryRow } from "./page";
 import { createPersonnelAction, deletePersonnelAction, updatePersonnelAction } from "./actions";
@@ -11,6 +12,7 @@ type OrganizationDirectory = {
   organization: { id: string; name: string };
   personnel: PersonnelDirectoryRow[];
   canManage: boolean;
+  canManageUsers: boolean;
 };
 
 type FormMode = { kind: "create" } | { kind: "edit"; person: PersonnelDirectoryRow } | null;
@@ -28,11 +30,13 @@ function PersonnelForm({
   organizationId,
   close,
   saved,
+  canManageUsers,
 }: {
   mode: Exclude<FormMode, null>;
   organizationId: string;
   close: () => void;
-  saved: () => void;
+  saved: (message?: string, warning?: boolean) => void;
+  canManageUsers: boolean;
 }) {
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
@@ -87,13 +91,18 @@ function PersonnelForm({
           setError(result.error);
           return;
         }
-        saved();
+        saved(result.message, result.warning);
       });
     });
   }
 
   return (
     <form className="entry-form" onSubmit={submit}>
+      {!person ? (
+        <p className="subtle">
+          Al crear un empleado activo, se enviará una invitación al correo laboral para activar su cuenta y acceder a HERO Control.
+        </p>
+      ) : null}
       <div className="form-grid">
         <Field label="Número de empleado">
           <input
@@ -107,6 +116,13 @@ function PersonnelForm({
           <input name="fullName" required maxLength={200} defaultValue={person?.full_name} />
         </Field>
       </div>
+
+      {person && canManageUsers ? (
+        <div className="personnel-access-settings">
+          <strong>Acceso a HERO Control</strong>
+          <PersonnelPermissionEditor organizationId={organizationId} email={person.work_email} />
+        </div>
+      ) : null}
 
       {!person ? (
         <div className="form-grid">
@@ -248,9 +264,10 @@ export function PersonnelDirectory({
   const [form, setForm] = useState<FormMode>(null);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
-  const [feedback, setFeedback] = useState<{ tone: "success" | "error"; message: string } | null>(
-    null,
-  );
+  const [feedback, setFeedback] = useState<{
+    tone: "success" | "warning" | "error";
+    message: string;
+  } | null>(null);
   const [pending, startTransition] = useTransition();
   const selected =
     organizations.find(({ organization }) => organization.id === selectedId) ?? organizations[0];
@@ -277,9 +294,12 @@ export function PersonnelDirectory({
     );
   }
 
-  function saved() {
+  function saved(message?: string, warning = false) {
     setForm(null);
-    setFeedback({ tone: "success", message: "El registro se guardó correctamente." });
+    setFeedback({
+      tone: warning ? "warning" : "success",
+      message: message ?? "El registro se guardó correctamente.",
+    });
     router.refresh();
   }
 
@@ -339,8 +359,8 @@ export function PersonnelDirectory({
 
       {feedback ? (
         <p
-          className={feedback.tone === "success" ? "success-banner" : "error-banner"}
-          role={feedback.tone === "success" ? "status" : "alert"}
+          className={`${feedback.tone}-banner`}
+          role={feedback.tone === "error" ? "alert" : "status"}
         >
           {feedback.message}
         </p>
@@ -469,6 +489,7 @@ export function PersonnelDirectory({
             organizationId={selected.organization.id}
             close={() => setForm(null)}
             saved={saved}
+            canManageUsers={selected.canManageUsers}
           />
         </Dialog>
       ) : null}
