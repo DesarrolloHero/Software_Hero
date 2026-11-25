@@ -36,6 +36,7 @@ yarn-error.log*
 
 # private personnel imports and generated reports
 /supabase/private/
+/supabase/.temp/
 
 # vercel
 .vercel
