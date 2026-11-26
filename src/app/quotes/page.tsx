@@ -146,9 +146,14 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
               <Icon name="download" size={17} /> Exportar CSV <span aria-hidden="true">⌄</span>
             </a>
             {ctx.effective.permissions.includes("manage_quotes") ? (
-              <Link className="quotes-btn quotes-btn-primary" href="/quotes/new">
-                <Icon name="plus" size={18} /> Nueva cotización
-              </Link>
+              <>
+                <Link className="quotes-btn quotes-btn-secondary" href="/quotes/import">
+                  <Icon name="file" size={17} /> Importar Excel
+                </Link>
+                <Link className="quotes-btn quotes-btn-primary" href="/quotes/new">
+                  <Icon name="plus" size={18} /> Nueva cotización
+                </Link>
+              </>
             ) : null}
           </nav>
         </header>
