@@ -97,9 +97,23 @@ export function AccountSettings({
         >
           <label>
             Nombre completo
-            <input name="displayName" required minLength={2} maxLength={120} defaultValue={displayName} disabled={!connected} />
+            <input
+              name="displayName"
+              required
+              minLength={2}
+              maxLength={120}
+              defaultValue={displayName}
+              disabled={!connected}
+            />
           </label>
-          {results.name ? <p className={`account-feedback ${results.name.ok ? "is-success" : "is-error"}`} role={results.name.ok ? "status" : "alert"}>{results.name.ok ? results.name.message : results.name.error}</p> : null}
+          {results.name ? (
+            <p
+              className={`account-feedback ${results.name.ok ? "is-success" : "is-error"}`}
+              role={results.name.ok ? "status" : "alert"}
+            >
+              {results.name.ok ? results.name.message : results.name.error}
+            </p>
+          ) : null}
         </AccountForm>
 
         <AccountForm
@@ -116,9 +130,23 @@ export function AccountSettings({
           </label>
           <label>
             Nuevo correo
-            <input name="email" type="email" required maxLength={254} autoComplete="email" disabled={!connected} />
+            <input
+              name="email"
+              type="email"
+              required
+              maxLength={254}
+              autoComplete="email"
+              disabled={!connected}
+            />
           </label>
-          {results.email ? <p className={`account-feedback ${results.email.ok ? "is-success" : "is-error"}`} role={results.email.ok ? "status" : "alert"}>{results.email.ok ? results.email.message : results.email.error}</p> : null}
+          {results.email ? (
+            <p
+              className={`account-feedback ${results.email.ok ? "is-success" : "is-error"}`}
+              role={results.email.ok ? "status" : "alert"}
+            >
+              {results.email.ok ? results.email.message : results.email.error}
+            </p>
+          ) : null}
         </AccountForm>
 
         <AccountForm
@@ -131,13 +159,36 @@ export function AccountSettings({
         >
           <label>
             Nueva contraseña
-            <input name="password" type="password" required minLength={12} maxLength={128} autoComplete="new-password" disabled={!connected} />
+            <input
+              name="password"
+              type="password"
+              required
+              minLength={12}
+              maxLength={128}
+              autoComplete="new-password"
+              disabled={!connected}
+            />
           </label>
           <label>
             Confirmar contraseña
-            <input name="confirmation" type="password" required minLength={12} maxLength={128} autoComplete="new-password" disabled={!connected} />
+            <input
+              name="confirmation"
+              type="password"
+              required
+              minLength={12}
+              maxLength={128}
+              autoComplete="new-password"
+              disabled={!connected}
+            />
           </label>
-          {results.password ? <p className={`account-feedback ${results.password.ok ? "is-success" : "is-error"}`} role={results.password.ok ? "status" : "alert"}>{results.password.ok ? results.password.message : results.password.error}</p> : null}
+          {results.password ? (
+            <p
+              className={`account-feedback ${results.password.ok ? "is-success" : "is-error"}`}
+              role={results.password.ok ? "status" : "alert"}
+            >
+              {results.password.ok ? results.password.message : results.password.error}
+            </p>
+          ) : null}
         </AccountForm>
       </div>
     </section>

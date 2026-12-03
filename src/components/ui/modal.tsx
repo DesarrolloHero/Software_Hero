@@ -122,7 +122,9 @@ export function ConfirmationDialog({
         </>
       }
     >
-      <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", margin: 0, lineHeight: 1.5 }}>
+      <p
+        style={{ color: "var(--text-secondary)", fontSize: "0.95rem", margin: 0, lineHeight: 1.5 }}
+      >
         {description}
       </p>
     </Modal>

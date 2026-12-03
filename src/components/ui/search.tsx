@@ -44,15 +44,12 @@ export interface FilterBarProps {
   className?: string;
 }
 
-export function FilterBar({
-  children,
-  searchSlot,
-  actionsSlot,
-  className = "",
-}: FilterBarProps) {
+export function FilterBar({ children, searchSlot, actionsSlot, className = "" }: FilterBarProps) {
   return (
     <div className={`hero-filter-bar ${className}`}>
-      {searchSlot && <div style={{ display: "flex", flex: 1, minWidth: "260px" }}>{searchSlot}</div>}
+      {searchSlot && (
+        <div style={{ display: "flex", flex: 1, minWidth: "260px" }}>{searchSlot}</div>
+      )}
       {children && (
         <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
           {children}

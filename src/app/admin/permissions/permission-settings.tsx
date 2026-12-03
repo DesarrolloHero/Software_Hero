@@ -7,7 +7,10 @@ import { loadPermissionMembers, saveMemberPermissions } from "./actions";
 
 export type PermissionOrganization = { id: string; name: string };
 
-export const permissionGroups: { title: string; items: { permission: Permission; label: string }[] }[] = [
+export const permissionGroups: {
+  title: string;
+  items: { permission: Permission; label: string }[];
+}[] = [
   {
     title: "Inicio y recursos",
     items: [
@@ -76,8 +79,10 @@ export function PermissionSettings({
   const [members, setMembers] = useState(initialMembers);
   const [drafts, setDrafts] = useState<Record<string, Permission[]>>({});
   const normalizedInitialEmail = initialEmail?.trim().toLowerCase();
-  const [openUser, setOpenUser] = useState<string | null>(() =>
-    initialMembers.find((member) => member.email.trim().toLowerCase() === normalizedInitialEmail)?.user_id ?? null,
+  const [openUser, setOpenUser] = useState<string | null>(
+    () =>
+      initialMembers.find((member) => member.email.trim().toLowerCase() === normalizedInitialEmail)
+        ?.user_id ?? null,
   );
   const [notice, setNotice] = useState("");
   const [pending, startTransition] = useTransition();
@@ -91,7 +96,10 @@ export function PermissionSettings({
         const nextMembers = await loadPermissionMembers(nextId);
         setMembers(nextMembers);
         setDrafts({});
-        setOpenUser(nextMembers.find((member) => member.email.trim().toLowerCase() === normalizedInitialEmail)?.user_id ?? null);
+        setOpenUser(
+          nextMembers.find((member) => member.email.trim().toLowerCase() === normalizedInitialEmail)
+            ?.user_id ?? null,
+        );
       } catch {
         setMembers([]);
         setNotice("No fue posible cargar los accesos de esa organización.");
@@ -121,9 +129,13 @@ export function PermissionSettings({
       });
       setNotice(result.message);
       if (result.ok) {
-        setMembers((current) => current.map((row) => row.user_id === member.user_id
-          ? { ...row, permissions: selectedPermissions(member), customized: true }
-          : row));
+        setMembers((current) =>
+          current.map((row) =>
+            row.user_id === member.user_id
+              ? { ...row, permissions: selectedPermissions(member), customized: true }
+              : row,
+          ),
+        );
         setDrafts((current) => {
           const next = { ...current };
           delete next[member.user_id];
@@ -139,7 +151,9 @@ export function PermissionSettings({
         <span>Organización</span>
         <select value={organizationId} onChange={(event) => selectOrganization(event.target.value)}>
           {organizations.map((organization) => (
-            <option key={organization.id} value={organization.id}>{organization.name}</option>
+            <option key={organization.id} value={organization.id}>
+              {organization.name}
+            </option>
           ))}
         </select>
       </label>
@@ -147,18 +161,41 @@ export function PermissionSettings({
         Los cambios aplican solo a la organización seleccionada. El permiso para administrar accesos
         se reserva a las cuentas propietarias.
       </p>
-      {notice ? <p className="admin-permissions-notice" role="status">{notice}</p> : null}
-      {pending ? <p className="admin-permissions-loading" role="status">Cargando…</p> : null}
+      {notice ? (
+        <p className="admin-permissions-notice" role="status">
+          {notice}
+        </p>
+      ) : null}
+      {pending ? (
+        <p className="admin-permissions-loading" role="status">
+          Cargando…
+        </p>
+      ) : null}
       {!pending && members.length === 0 ? (
         <div className="admin-empty-card">
-          <strong>{normalizedInitialEmail ? "No encontramos una cuenta vinculada a este correo." : "No hay cuentas para configurar en esta organización."}</strong>
-          {normalizedInitialEmail ? <p>Confirma que la persona aceptó la invitación y que su correo de acceso coincide con el correo laboral.</p> : null}
+          <strong>
+            {normalizedInitialEmail
+              ? "No encontramos una cuenta vinculada a este correo."
+              : "No hay cuentas para configurar en esta organización."}
+          </strong>
+          {normalizedInitialEmail ? (
+            <p>
+              Confirma que la persona aceptó la invitación y que su correo de acceso coincide con el
+              correo laboral.
+            </p>
+          ) : null}
         </div>
       ) : null}
-      {!pending && members.length > 0 && normalizedInitialEmail && !members.some((member) => member.email.trim().toLowerCase() === normalizedInitialEmail) ? (
+      {!pending &&
+      members.length > 0 &&
+      normalizedInitialEmail &&
+      !members.some((member) => member.email.trim().toLowerCase() === normalizedInitialEmail) ? (
         <div className="admin-empty-card">
           <strong>No encontramos una cuenta vinculada a {normalizedInitialEmail}.</strong>
-          <p>Confirma que la persona aceptó la invitación y que su correo de acceso coincide con el correo laboral.</p>
+          <p>
+            Confirma que la persona aceptó la invitación y que su correo de acceso coincide con el
+            correo laboral.
+          </p>
         </div>
       ) : null}
       <div className="admin-member-list">
@@ -172,8 +209,22 @@ export function PermissionSettings({
                 <div>
                   <h3>{member.display_name}</h3>
                   <p>{member.email}</p>
-                  <p>Rol: {member.role === "employee" ? "Empleado" : member.role === "operator" ? "Operador" : member.role === "viewer" ? "Solo lectura" : member.role} · {member.membership_status === "active" ? "Activo" : member.membership_status}</p>
-                  <small>{member.customized ? "Permisos personalizados" : "Permisos predeterminados del rol"}</small>
+                  <p>
+                    Rol:{" "}
+                    {member.role === "employee"
+                      ? "Empleado"
+                      : member.role === "operator"
+                        ? "Operador"
+                        : member.role === "viewer"
+                          ? "Solo lectura"
+                          : member.role}{" "}
+                    · {member.membership_status === "active" ? "Activo" : member.membership_status}
+                  </p>
+                  <small>
+                    {member.customized
+                      ? "Permisos personalizados"
+                      : "Permisos predeterminados del rol"}
+                  </small>
                 </div>
                 <button
                   type="button"
@@ -211,18 +262,24 @@ export function PermissionSettings({
                       className="button-secondary"
                       type="button"
                       disabled={!changed || pending}
-                      onClick={() => setDrafts((current) => {
-                        const next = { ...current };
-                        delete next[member.user_id];
-                        return next;
-                      })}
-                    >Cancelar cambios</button>
+                      onClick={() =>
+                        setDrafts((current) => {
+                          const next = { ...current };
+                          delete next[member.user_id];
+                          return next;
+                        })
+                      }
+                    >
+                      Cancelar cambios
+                    </button>
                     <button
                       className="button-primary"
                       type="button"
                       disabled={!changed || pending}
                       onClick={() => save(member)}
-                    >Guardar permisos</button>
+                    >
+                      Guardar permisos
+                    </button>
                   </div>
                 </>
               ) : null}
@@ -253,7 +310,8 @@ export function PersonnelPermissionEditor({
     void loadPermissionMembers(organizationId)
       .then((rows) => {
         if (!active) return;
-        const found = rows.find((row) => row.email.trim().toLowerCase() === normalizedEmail) ?? null;
+        const found =
+          rows.find((row) => row.email.trim().toLowerCase() === normalizedEmail) ?? null;
         setMember(found);
         setSelected(found?.permissions ?? []);
         setMessage("");
@@ -264,13 +322,17 @@ export function PersonnelPermissionEditor({
       .finally(() => {
         if (active) setLoading(false);
       });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [organizationId, normalizedEmail]);
 
   function toggle(permission: Permission) {
-    setSelected((current) => current.includes(permission)
-      ? current.filter((item) => item !== permission)
-      : [...current, permission]);
+    setSelected((current) =>
+      current.includes(permission)
+        ? current.filter((item) => item !== permission)
+        : [...current, permission],
+    );
   }
 
   function save() {
@@ -288,11 +350,17 @@ export function PersonnelPermissionEditor({
     });
   }
 
-  if (loading) return <p className="admin-permissions-loading" role="status">Cargando permisos…</p>;
+  if (loading)
+    return (
+      <p className="admin-permissions-loading" role="status">
+        Cargando permisos…
+      </p>
+    );
   if (!member) {
     return (
       <p className="admin-permissions-note" role="status">
-        {message || "Esta persona aún no tiene una cuenta vinculada. Confirma que aceptó la invitación con su correo laboral."}
+        {message ||
+          "Esta persona aún no tiene una cuenta vinculada. Confirma que aceptó la invitación con su correo laboral."}
       </p>
     );
   }
@@ -300,8 +368,20 @@ export function PersonnelPermissionEditor({
   return (
     <div className="personnel-inline-permissions">
       <div>
-        <strong>Rol: {member.role === "employee" ? "Empleado" : member.role === "operator" ? "Operador" : member.role === "viewer" ? "Solo lectura" : member.role}</strong>
-        <p>Selecciona los permisos de esta persona en esta organización. La administración de usuarios se reserva a las cuentas propietarias.</p>
+        <strong>
+          Rol:{" "}
+          {member.role === "employee"
+            ? "Empleado"
+            : member.role === "operator"
+              ? "Operador"
+              : member.role === "viewer"
+                ? "Solo lectura"
+                : member.role}
+        </strong>
+        <p>
+          Selecciona los permisos de esta persona en esta organización. La administración de
+          usuarios se reserva a las cuentas propietarias.
+        </p>
       </div>
       <div className="admin-permission-groups">
         {permissionGroups.map((group) => (
@@ -323,7 +403,11 @@ export function PersonnelPermissionEditor({
           </fieldset>
         ))}
       </div>
-      {message ? <p className="admin-permissions-notice" role="status">{message}</p> : null}
+      {message ? (
+        <p className="admin-permissions-notice" role="status">
+          {message}
+        </p>
+      ) : null}
       <div className="admin-permission-actions">
         <button className="button-primary" type="button" disabled={pending} onClick={save}>
           {pending ? "Guardando…" : "Guardar permisos"}

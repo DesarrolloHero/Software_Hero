@@ -50,9 +50,10 @@ export async function saveMemberPermissions(input: unknown) {
   if (error) {
     return {
       ok: false as const,
-      message: error.code === "42501"
-        ? "No tienes permiso para cambiar este acceso."
-        : "No fue posible guardar los permisos. Inténtalo nuevamente.",
+      message:
+        error.code === "42501"
+          ? "No tienes permiso para cambiar este acceso."
+          : "No fue posible guardar los permisos. Inténtalo nuevamente.",
     };
   }
 

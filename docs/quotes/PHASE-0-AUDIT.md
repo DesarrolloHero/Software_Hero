@@ -4,11 +4,11 @@ Fecha: 2026-11-24. Alcance: solo lectura. No se modificó código en esta fase.
 
 ## 1. Origen actual de los datos
 
-| Fuente | Estado | Detalle |
-|---|---|---|
-| Tarifario demo (`src/components/workspace/pricing-quotes.tsx`, `workspace.tsx`) | Solo demo | Guardado en `sessionStorage`, nunca en base. Quitado del menú en esta sesión. |
-| Tablas `quotes` y `quote_lines` | Creadas por nosotros | Migraciones `202611240001`, `202611250001`, `202611260001`. Su aplicación en Supabase la confirmó el usuario; los datos actuales son 0 cotizaciones. |
-| Histórico Excel | No cargado | `Copia de TODAS las cotizaciones de ejecutados.xlsx`. Simulación: 457 cotizaciones y 3 066 líneas listas; 95 grupos rechazados. Carga real pendiente de autorización. |
+| Fuente                                                                          | Estado               | Detalle                                                                                                                                                               |
+| ------------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tarifario demo (`src/components/workspace/pricing-quotes.tsx`, `workspace.tsx`) | Solo demo            | Guardado en `sessionStorage`, nunca en base. Quitado del menú en esta sesión.                                                                                         |
+| Tablas `quotes` y `quote_lines`                                                 | Creadas por nosotros | Migraciones `202611240001`, `202611250001`, `202611260001`. Su aplicación en Supabase la confirmó el usuario; los datos actuales son 0 cotizaciones.                  |
+| Histórico Excel                                                                 | No cargado           | `Copia de TODAS las cotizaciones de ejecutados.xlsx`. Simulación: 457 cotizaciones y 3 066 líneas listas; 95 grupos rechazados. Carga real pendiente de autorización. |
 
 Conclusión: la base de datos es la fuente de verdad. El Excel solo aparece como origen de migración.
 
@@ -16,15 +16,15 @@ Conclusión: la base de datos es la fuente de verdad. El Excel solo aparece como
 
 No existe API REST. Todo usa componentes de servidor, acciones de servidor y funciones SQL.
 
-| Ruta | Tipo | Notas |
-|---|---|---|
-| `/quotes` | Página de servidor | Lista con filtros en la URL, orden y paginación (25 fijos). |
-| `/quotes/new` | Página | Formulario de alta. |
-| `/quotes/[code]` | Página | Detalle, líneas por categoría, alertas, bitácora. |
-| `/quotes/[code]/edit` | Página | Edición si la cotización no está Facturada ni Anulada. |
-| `/quotes/dashboard` | Página | Agregados. |
-| `/quotes/export` | Route handler GET | CSV con encabezado y detalle. |
-| `/workspace/pricing` | Redirección | Lleva a `/quotes`. |
+| Ruta                  | Tipo               | Notas                                                       |
+| --------------------- | ------------------ | ----------------------------------------------------------- |
+| `/quotes`             | Página de servidor | Lista con filtros en la URL, orden y paginación (25 fijos). |
+| `/quotes/new`         | Página             | Formulario de alta.                                         |
+| `/quotes/[code]`      | Página             | Detalle, líneas por categoría, alertas, bitácora.           |
+| `/quotes/[code]/edit` | Página             | Edición si la cotización no está Facturada ni Anulada.      |
+| `/quotes/dashboard`   | Página             | Agregados.                                                  |
+| `/quotes/export`      | Route handler GET  | CSV con encabezado y detalle.                               |
+| `/workspace/pricing`  | Redirección        | Lleva a `/quotes`.                                          |
 
 Acciones y funciones:
 
@@ -37,9 +37,9 @@ Acciones y funciones:
 
 Hay dos conjuntos distintos. **Esta decisión está pendiente.**
 
-| Origen | Estados | Persistencia |
-|---|---|---|
-| Tarifario demo original | `draft`, `sent`, `accepted`, `rejected` | Nunca persistido |
+| Origen                              | Estados                                                    | Persistencia       |
+| ----------------------------------- | ---------------------------------------------------------- | ------------------ |
+| Tarifario demo original             | `draft`, `sent`, `accepted`, `rejected`                    | Nunca persistido   |
 | Spec de cotizaciones (implementado) | Borrador, Enviada, Aprobada, Ejecutada, Facturada, Anulada | En `quotes.status` |
 
 El prompt pide conservar los estados existentes. Ninguno de los dos conjuntos está en base de datos, excepto el de la spec. Hay que decidir si se mantienen los seis estados en español (y se descartan los del demo) o se mapean.
@@ -48,11 +48,11 @@ Transiciones implementadas en la base: Ejecutada exige costo y proveedor en lín
 
 ## 4. Permisos
 
-| Permiso | Owner | Otros roles | Aplicación |
-|---|---|---|---|
-| `view_quotes` | Sí | No | RLS de lectura y página |
-| `manage_quotes` | Sí | No | RLS de escritura y `quote_save` |
-| `approve_quote_margin` | Sí | No | Definido, **no se aplica en ninguna regla todavía** |
+| Permiso                | Owner | Otros roles | Aplicación                                          |
+| ---------------------- | ----- | ----------- | --------------------------------------------------- |
+| `view_quotes`          | Sí    | No          | RLS de lectura y página                             |
+| `manage_quotes`        | Sí    | No          | RLS de escritura y `quote_save`                     |
+| `approve_quote_margin` | Sí    | No          | Definido, **no se aplica en ninguna regla todavía** |
 
 La matriz final por rol sigue pendiente. El prompt pide validar costos y utilidades por permiso; hoy los costos se muestran a quien tenga `view_quotes`.
 
@@ -60,13 +60,13 @@ La matriz final por rol sigue pendiente. El prompt pide validar costos y utilida
 
 El prompt propone `quotations`, `quotation_items`, `quotation_imports`, `quotation_status_history` y `quotation_audit`. El repo ya tiene `quotes`, `quote_lines`, `quote_audit`, `quote_clients`, `quote_executives`, `quote_suppliers` y `quote_categories`. Según el prompt, se adapta al esquema existente y no se duplican entidades. Equivalencias:
 
-| Prompt | Existente |
-|---|---|
-| quotations | quotes |
-| quotation_items | quote_lines |
-| quotation_audit | quote_audit (ya existe) |
-| quotation_status_history | No existe; el estado queda en la bitácora de campos |
-| quotation_imports | **No existe**: sin hash, usuario, conteos ni errores por importación |
+| Prompt                   | Existente                                                            |
+| ------------------------ | -------------------------------------------------------------------- |
+| quotations               | quotes                                                               |
+| quotation_items          | quote_lines                                                          |
+| quotation_audit          | quote_audit (ya existe)                                              |
+| quotation_status_history | No existe; el estado queda en la bitácora de campos                  |
+| quotation_imports        | **No existe**: sin hash, usuario, conteos ni errores por importación |
 
 Faltan en la base: registro de importaciones con hash SHA-256, detección de un archivo ya cargado, y estrategia explícita para códigos duplicados.
 
@@ -83,6 +83,7 @@ Campos del prompt que no existen: "Porcentaje de utilidad unitaria" (se calcula)
 Existente: filtros por código, texto de líneas, cliente, ejecutivo, estado, fechas, mes, categoría, proveedor, rango de venta, margen, calidad, alertas, cobertura de costo, cortesías, interno. Totales y exportación CSV.
 
 Faltante frente al prompt:
+
 - Búsqueda con debounce (el formulario se envía con el botón).
 - Filas expandibles con ítems (hoy hay un detalle aparte).
 - Paginación de 10, 25, 50 y 100.

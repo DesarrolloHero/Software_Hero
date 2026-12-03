@@ -76,7 +76,11 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
   const filterChips: { key: string; name: string; value: string; label: string }[] = [];
   const addChip = (name: string, label: string, value: string) =>
     filterChips.push({ key: `${name}:${value}`, name, value, label });
-  const addListChips = (name: string, label: string, options: { value: string; label: string }[]) => {
+  const addListChips = (
+    name: string,
+    label: string,
+    options: { value: string; label: string }[],
+  ) => {
     const labels = new Map(options.map((option) => [option.value, option.label]));
     for (const value of ([] as string[]).concat(raw[name] ?? [])) {
       addChip(name, `${label}: ${labels.get(value) ?? value}`, value);
@@ -87,21 +91,43 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
   addListChips("ejecutivo", "Ejecutivo", execOptions);
   addListChips("proveedor", "Proveedor", supplierOptions);
   addListChips("categoria", "Categoría", categoryOptions);
-  addListChips("estado", "Estado", QUOTE_STATUSES.map((value) => ({ value, label: value })));
-  addListChips("calidad", "Calidad", ["OK", "Revisar", "Revisar - crítico"].map((value) => ({ value, label: value })));
-  addListChips("alerta", "Alerta", Object.entries(ALERT_LABELS).map(([value, label]) => ({ value, label })));
+  addListChips(
+    "estado",
+    "Estado",
+    QUOTE_STATUSES.map((value) => ({ value, label: value })),
+  );
+  addListChips(
+    "calidad",
+    "Calidad",
+    ["OK", "Revisar", "Revisar - crítico"].map((value) => ({ value, label: value })),
+  );
+  addListChips(
+    "alerta",
+    "Alerta",
+    Object.entries(ALERT_LABELS).map(([value, label]) => ({ value, label })),
+  );
   for (const [name, label] of [
-    ["desde", "Desde"], ["hasta", "Hasta"], ["mes", "Mes"], ["ventaMin", "Venta mín."],
-    ["ventaMax", "Venta máx."], ["costoMin", "Costo mín."], ["costoMax", "Costo máx."],
-    ["utilidadMin", "Utilidad mín."], ["utilidadMax", "Utilidad máx."],
-    ["margenMin", "Margen mín."], ["margenMax", "Margen máx."], ["texto", "Texto"],
+    ["desde", "Desde"],
+    ["hasta", "Hasta"],
+    ["mes", "Mes"],
+    ["ventaMin", "Venta mín."],
+    ["ventaMax", "Venta máx."],
+    ["costoMin", "Costo mín."],
+    ["costoMax", "Costo máx."],
+    ["utilidadMin", "Utilidad mín."],
+    ["utilidadMax", "Utilidad máx."],
+    ["margenMin", "Margen mín."],
+    ["margenMax", "Margen máx."],
+    ["texto", "Texto"],
   ]) {
     const value = raw[name];
     if (value) addChip(name, `${label}: ${value}`, String(value));
   }
   for (const [name, label, value] of [
-    ["margen", "Margen", raw.margen], ["costo", "Cobertura de costo", raw.costo],
-    ["interno", "Cliente interno", raw.interno], ["cortesias", "Cortesías", raw.cortesias],
+    ["margen", "Margen", raw.margen],
+    ["costo", "Cobertura de costo", raw.costo],
+    ["interno", "Cliente interno", raw.interno],
+    ["cortesias", "Cortesías", raw.cortesias],
   ] as const) {
     if (value) addChip(name, `${label}: ${value}`, String(value));
   }
@@ -112,7 +138,21 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
     const query = toQueryString(nextRaw, { pagina: undefined });
     return `/quotes${query ? `?${query}` : ""}`;
   };
-  const commercialFilters = ["estado", "calidad", "alerta", "ventaMin", "ventaMax", "costoMin", "costoMax", "utilidadMin", "utilidadMax", "margen", "margenMin", "margenMax", "costo"];
+  const commercialFilters = [
+    "estado",
+    "calidad",
+    "alerta",
+    "ventaMin",
+    "ventaMax",
+    "costoMin",
+    "costoMax",
+    "utilidadMin",
+    "utilidadMax",
+    "margen",
+    "margenMin",
+    "margenMax",
+    "costo",
+  ];
   const advancedFilters = ["texto", "mes", "interno", "cortesias"];
   const defaultFilterTab = commercialFilters.some((name) => raw[name])
     ? "commercial"
@@ -131,7 +171,9 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
       <div className="quotes-page">
         <header className="quotes-header">
           <div className="quotes-title-block">
-            <span className="quotes-title-icon"><Icon name="receipt" size={30} /></span>
+            <span className="quotes-title-icon">
+              <Icon name="receipt" size={30} />
+            </span>
             <div>
               <p className="quotes-eyebrow">OPERACIÓN / COTIZACIONES</p>
               <h1>Cotizaciones</h1>
@@ -159,18 +201,36 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
         </header>
 
         <section className="quotes-totals quotes-overview" aria-label="Indicadores de la base">
-          <Stat icon="receipt" label="Cotizaciones únicas" value={String(indicadores.cotizaciones)} accent />
-          <Stat icon="layers" label="Ítems (filas)" value={indicadores.items.toLocaleString("es-CO")} />
+          <Stat
+            icon="receipt"
+            label="Cotizaciones únicas"
+            value={String(indicadores.cotizaciones)}
+            accent
+          />
+          <Stat
+            icon="layers"
+            label="Ítems (filas)"
+            value={indicadores.items.toLocaleString("es-CO")}
+          />
           <Stat icon="users" label="Clientes" value={String(indicadores.clientes)} />
           <Stat icon="briefcase" label="Ejecutivos" value={String(indicadores.ejecutivos)} />
         </section>
 
         <details className="quotes-search-panel" open>
           <summary className="quotes-search-heading">
-            <span className="quotes-search-icon"><Icon name="filter" size={20} /></span>
-            <span className="quotes-search-title"><strong>Filtros de búsqueda</strong><small>Encuentra cotizaciones por código, cliente, ejecutivo y más.</small></span>
-            <span className="quotes-filter-count">{filterChips.length} {filterChips.length === 1 ? "filtro activo" : "filtros activos"}</span>
-            <span className="quotes-chevron" aria-hidden="true">⌃</span>
+            <span className="quotes-search-icon">
+              <Icon name="filter" size={20} />
+            </span>
+            <span className="quotes-search-title">
+              <strong>Filtros de búsqueda</strong>
+              <small>Encuentra cotizaciones por código, cliente, ejecutivo y más.</small>
+            </span>
+            <span className="quotes-filter-count">
+              {filterChips.length} {filterChips.length === 1 ? "filtro activo" : "filtros activos"}
+            </span>
+            <span className="quotes-chevron" aria-hidden="true">
+              ⌃
+            </span>
           </summary>
           <SearchForm className="quotes-filters">
             <QuoteFilterTabs
@@ -185,17 +245,54 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
                     <div className="quotes-filter-grid quotes-filter-general">
                       <label>
                         Código
-                        <span className="quotes-input-icon"><Icon name="search" size={17} /><input name="q" defaultValue={raw.q as string} placeholder="Ej. 812-26" /></span>
+                        <span className="quotes-input-icon">
+                          <Icon name="search" size={17} />
+                          <input name="q" defaultValue={raw.q as string} placeholder="Ej. 812-26" />
+                        </span>
                       </label>
-                      <MultiSelect name="cliente" label="Cliente" options={clientOptions} selected={selected("cliente")} placeholder="Buscar cliente…" />
-                      <MultiSelect name="ejecutivo" label="Ejecutivo" options={execOptions} selected={selected("ejecutivo")} placeholder="Todos los ejecutivos" />
-                      <MultiSelect name="proveedor" label="Proveedor" options={supplierOptions} selected={selected("proveedor")} placeholder="Todos los proveedores" />
-                      <MultiSelect name="categoria" label="Categoría" options={categoryOptions} selected={selected("categoria")} placeholder="Todas las categorías" />
+                      <MultiSelect
+                        name="cliente"
+                        label="Cliente"
+                        options={clientOptions}
+                        selected={selected("cliente")}
+                        placeholder="Buscar cliente…"
+                      />
+                      <MultiSelect
+                        name="ejecutivo"
+                        label="Ejecutivo"
+                        options={execOptions}
+                        selected={selected("ejecutivo")}
+                        placeholder="Todos los ejecutivos"
+                      />
+                      <MultiSelect
+                        name="proveedor"
+                        label="Proveedor"
+                        options={supplierOptions}
+                        selected={selected("proveedor")}
+                        placeholder="Todos los proveedores"
+                      />
+                      <MultiSelect
+                        name="categoria"
+                        label="Categoría"
+                        options={categoryOptions}
+                        selected={selected("categoria")}
+                        placeholder="Todas las categorías"
+                      />
                       <fieldset className="quotes-range">
                         <legend>Fecha de ejecución</legend>
-                        <input type="date" name="desde" aria-label="Desde" defaultValue={raw.desde as string} />
+                        <input
+                          type="date"
+                          name="desde"
+                          aria-label="Desde"
+                          defaultValue={raw.desde as string}
+                        />
                         <span aria-hidden="true">→</span>
-                        <input type="date" name="hasta" aria-label="Hasta" defaultValue={raw.hasta as string} />
+                        <input
+                          type="date"
+                          name="hasta"
+                          aria-label="Hasta"
+                          defaultValue={raw.hasta as string}
+                        />
                       </fieldset>
                     </div>
                   ),
@@ -206,22 +303,84 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
                   icon: "▤",
                   content: (
                     <div className="quotes-filter-grid quotes-filter-commercial">
-                      <MultiSelect name="estado" label="Estado" options={QUOTE_STATUSES.map((st) => ({ value: st, label: st }))} selected={selected("estado")} placeholder="Todos los estados" />
-                      <MultiSelect name="calidad" label="Calidad" options={["OK", "Revisar", "Revisar - crítico"].map((q) => ({ value: q, label: q }))} selected={selected("calidad")} placeholder="Todas las calidades" />
-                      <MultiSelect name="alerta" label="Alertas" options={Object.entries(ALERT_LABELS).map(([value, label]) => ({ value, label }))} selected={selected("alerta")} placeholder="Todas las alertas" />
-                      <Range label="Rango de venta" minName="ventaMin" maxName="ventaMax" raw={raw} minPlaceholder="Valor mínimo" maxPlaceholder="Valor máximo" />
-                      <Range label="Rango de costo" minName="costoMin" maxName="costoMax" raw={raw} minPlaceholder="Costo mínimo" maxPlaceholder="Costo máximo" />
-                      <Range label="Rango de utilidad" minName="utilidadMin" maxName="utilidadMax" raw={raw} minPlaceholder="Utilidad mínima" maxPlaceholder="Utilidad máxima" allowNegative />
+                      <MultiSelect
+                        name="estado"
+                        label="Estado"
+                        options={QUOTE_STATUSES.map((st) => ({ value: st, label: st }))}
+                        selected={selected("estado")}
+                        placeholder="Todos los estados"
+                      />
+                      <MultiSelect
+                        name="calidad"
+                        label="Calidad"
+                        options={["OK", "Revisar", "Revisar - crítico"].map((q) => ({
+                          value: q,
+                          label: q,
+                        }))}
+                        selected={selected("calidad")}
+                        placeholder="Todas las calidades"
+                      />
+                      <MultiSelect
+                        name="alerta"
+                        label="Alertas"
+                        options={Object.entries(ALERT_LABELS).map(([value, label]) => ({
+                          value,
+                          label,
+                        }))}
+                        selected={selected("alerta")}
+                        placeholder="Todas las alertas"
+                      />
+                      <Range
+                        label="Rango de venta"
+                        minName="ventaMin"
+                        maxName="ventaMax"
+                        raw={raw}
+                        minPlaceholder="Valor mínimo"
+                        maxPlaceholder="Valor máximo"
+                      />
+                      <Range
+                        label="Rango de costo"
+                        minName="costoMin"
+                        maxName="costoMax"
+                        raw={raw}
+                        minPlaceholder="Costo mínimo"
+                        maxPlaceholder="Costo máximo"
+                      />
+                      <Range
+                        label="Rango de utilidad"
+                        minName="utilidadMin"
+                        maxName="utilidadMax"
+                        raw={raw}
+                        minPlaceholder="Utilidad mínima"
+                        maxPlaceholder="Utilidad máxima"
+                        allowNegative
+                      />
                       <label>
                         Margen
                         <select name="margen" defaultValue={(raw.margen as string) ?? ""}>
-                          <option value="">Cualquier margen</option><option value="negativo">Margen negativo</option><option value="menor25">Menor a 25 %</option><option value="mayor80">Mayor a 80 %</option>
+                          <option value="">Cualquier margen</option>
+                          <option value="negativo">Margen negativo</option>
+                          <option value="menor25">Menor a 25 %</option>
+                          <option value="mayor80">Mayor a 80 %</option>
                         </select>
                       </label>
-                      <Range label="Rango de margen (%)" minName="margenMin" maxName="margenMax" raw={raw} minPlaceholder="Mínimo %" maxPlaceholder="Máximo %" allowNegative />
+                      <Range
+                        label="Rango de margen (%)"
+                        minName="margenMin"
+                        maxName="margenMax"
+                        raw={raw}
+                        minPlaceholder="Mínimo %"
+                        maxPlaceholder="Máximo %"
+                        allowNegative
+                      />
                       <label>
                         Cobertura de costo
-                        <select name="costo" defaultValue={(raw.costo as string) ?? ""}><option value="">Todas</option><option value="con">Con costo</option><option value="parcial">Costo parcial</option><option value="sin">Sin costo</option></select>
+                        <select name="costo" defaultValue={(raw.costo as string) ?? ""}>
+                          <option value="">Todas</option>
+                          <option value="con">Con costo</option>
+                          <option value="parcial">Costo parcial</option>
+                          <option value="sin">Sin costo</option>
+                        </select>
                       </label>
                     </div>
                   ),
@@ -232,10 +391,35 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
                   icon: "⚙",
                   content: (
                     <div className="quotes-filter-grid quotes-filter-advanced">
-                      <label>Texto en líneas<input name="texto" defaultValue={raw.texto as string} placeholder="Buscar en la descripción…" /></label>
-                      <label>Mes de ejecución<input type="month" name="mes" defaultValue={raw.mes as string} /></label>
-                      <label>Cliente interno HERO<select name="interno" defaultValue={(raw.interno as string) ?? ""}><option value="">Todos</option><option value="si">Solo internos</option><option value="no">Excluir internos</option></select></label>
-                      <label className="quotes-check"><input type="checkbox" name="cortesias" value="si" defaultChecked={raw.cortesias === "si"} /> Con cortesías</label>
+                      <label>
+                        Texto en líneas
+                        <input
+                          name="texto"
+                          defaultValue={raw.texto as string}
+                          placeholder="Buscar en la descripción…"
+                        />
+                      </label>
+                      <label>
+                        Mes de ejecución
+                        <input type="month" name="mes" defaultValue={raw.mes as string} />
+                      </label>
+                      <label>
+                        Cliente interno HERO
+                        <select name="interno" defaultValue={(raw.interno as string) ?? ""}>
+                          <option value="">Todos</option>
+                          <option value="si">Solo internos</option>
+                          <option value="no">Excluir internos</option>
+                        </select>
+                      </label>
+                      <label className="quotes-check">
+                        <input
+                          type="checkbox"
+                          name="cortesias"
+                          value="si"
+                          defaultChecked={raw.cortesias === "si"}
+                        />{" "}
+                        Con cortesías
+                      </label>
                     </div>
                   ),
                 },
@@ -245,7 +429,18 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
             {filterChips.length ? (
               <div className="quotes-active-filters">
                 <strong>Filtros activos:</strong>
-                <div>{filterChips.map((chip) => <Link key={chip.key} href={removeFilterHref(chip.name, chip.value)} className="quotes-filter-chip">{chip.label}<span aria-hidden="true">×</span></Link>)}</div>
+                <div>
+                  {filterChips.map((chip) => (
+                    <Link
+                      key={chip.key}
+                      href={removeFilterHref(chip.name, chip.value)}
+                      className="quotes-filter-chip"
+                    >
+                      {chip.label}
+                      <span aria-hidden="true">×</span>
+                    </Link>
+                  ))}
+                </div>
               </div>
             ) : null}
 
@@ -260,7 +455,9 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
                   ))}
                 </select>
               </label>
-              <Link href="/quotes" className="quotes-btn quotes-btn-secondary">Limpiar</Link>
+              <Link href="/quotes" className="quotes-btn quotes-btn-secondary">
+                Limpiar
+              </Link>
               <button type="submit" className="quotes-btn quotes-btn-primary">
                 <Icon name="search" size={17} /> Buscar
               </button>
@@ -307,12 +504,30 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
               {page.items.length === 0 ? (
                 <tr>
                   <td colSpan={COLUMNS.length} className="quotes-empty">
-                    <span className="quotes-empty-icon"><Icon name="box" size={38} /></span>
-                    <strong>{ctx.rows.length === 0 ? "Aún no hay cotizaciones" : "Sin cotizaciones para estos filtros"}</strong>
-                    <small>{ctx.rows.length === 0 ? "Crea la primera cotización para empezar a consultar tus resultados." : "Ajusta los criterios de búsqueda o crea una nueva cotización."}</small>
+                    <span className="quotes-empty-icon">
+                      <Icon name="box" size={38} />
+                    </span>
+                    <strong>
+                      {ctx.rows.length === 0
+                        ? "Aún no hay cotizaciones"
+                        : "Sin cotizaciones para estos filtros"}
+                    </strong>
+                    <small>
+                      {ctx.rows.length === 0
+                        ? "Crea la primera cotización para empezar a consultar tus resultados."
+                        : "Ajusta los criterios de búsqueda o crea una nueva cotización."}
+                    </small>
                     <div className="quotes-empty-actions">
-                      {canManage ? <Link href="/quotes/new" className="quotes-btn quotes-btn-primary"><Icon name="plus" size={16} /> Nueva cotización</Link> : null}
-                      {filterChips.length ? <Link href="/quotes" className="quotes-btn quotes-btn-secondary">Limpiar filtros</Link> : null}
+                      {canManage ? (
+                        <Link href="/quotes/new" className="quotes-btn quotes-btn-primary">
+                          <Icon name="plus" size={16} /> Nueva cotización
+                        </Link>
+                      ) : null}
+                      {filterChips.length ? (
+                        <Link href="/quotes" className="quotes-btn quotes-btn-secondary">
+                          Limpiar filtros
+                        </Link>
+                      ) : null}
                     </div>
                   </td>
                 </tr>
@@ -329,13 +544,31 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
                         <td data-label="Cliente">{r.clienteNombre}</td>
                         <td data-label="Ejecutivo">{r.ejecutivoNombre}</td>
                         <td data-label="Ejecución">{r.fechaEjecucion}</td>
-                        <td data-label="Estado"><span className={`quotes-status quotes-status-${r.estado.toLocaleLowerCase("es").replaceAll(" ", "-")}`}>{r.estado}</span></td>
-                        <td className="num" data-label="Líneas">{r.numLineas}</td>
-                        <td className="num" data-label="Venta">{formatMoney(r.venta)}</td>
-                        <td className="num" data-label="Costo">{formatMoney(r.costo)}</td>
-                        <td className="num" data-label="Utilidad">{formatMoney(r.utilidad)}</td>
-                        <td className="num" data-label="Margen">{formatPct(r.margen)}</td>
-                        <td className="num" data-label="% venta con costo">{formatPct(r.pctVentaConCosto)}</td>
+                        <td data-label="Estado">
+                          <span
+                            className={`quotes-status quotes-status-${r.estado.toLocaleLowerCase("es").replaceAll(" ", "-")}`}
+                          >
+                            {r.estado}
+                          </span>
+                        </td>
+                        <td className="num" data-label="Líneas">
+                          {r.numLineas}
+                        </td>
+                        <td className="num" data-label="Venta">
+                          {formatMoney(r.venta)}
+                        </td>
+                        <td className="num" data-label="Costo">
+                          {formatMoney(r.costo)}
+                        </td>
+                        <td className="num" data-label="Utilidad">
+                          {formatMoney(r.utilidad)}
+                        </td>
+                        <td className="num" data-label="Margen">
+                          {formatPct(r.margen)}
+                        </td>
+                        <td className="num" data-label="% venta con costo">
+                          {formatPct(r.pctVentaConCosto)}
+                        </td>
                         <td data-label="Calidad">
                           <span className={`quotes-badge ${qualityTone(r.calidad)}`}>
                             {r.calidad}
@@ -354,15 +587,30 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
                         </td>
                         <td className="quotes-row-actions" data-label="Acciones">
                           <div className="quotes-action-buttons">
-                          <Link className="quotes-action-link quotes-action-view" href={`/quotes/${r.codigo}`}>Ver</Link>
-                          {canManage ? (
-                            <>
-                              {quote && isEditable(quote) ? (
-                                <Link className="quotes-action-link quotes-action-edit" href={`/quotes/${r.codigo}/edit`}>Editar</Link>
-                              ) : null}
-                              <Link className="quotes-action-link quotes-action-duplicate" href={`/quotes/new?from=${r.codigo}`}>Duplicar</Link>
-                            </>
-                          ) : null}
+                            <Link
+                              className="quotes-action-link quotes-action-view"
+                              href={`/quotes/${r.codigo}`}
+                            >
+                              Ver
+                            </Link>
+                            {canManage ? (
+                              <>
+                                {quote && isEditable(quote) ? (
+                                  <Link
+                                    className="quotes-action-link quotes-action-edit"
+                                    href={`/quotes/${r.codigo}/edit`}
+                                  >
+                                    Editar
+                                  </Link>
+                                ) : null}
+                                <Link
+                                  className="quotes-action-link quotes-action-duplicate"
+                                  href={`/quotes/new?from=${r.codigo}`}
+                                >
+                                  Duplicar
+                                </Link>
+                              </>
+                            ) : null}
                           </div>
                         </td>
                       </tr>
@@ -501,19 +749,47 @@ function Range({
   return (
     <fieldset className="quotes-range">
       <legend>{label}</legend>
-      <input type="number" name={minName} aria-label={minPlaceholder} defaultValue={format(raw[minName])} placeholder={minPlaceholder} min={allowNegative ? undefined : 0} />
+      <input
+        type="number"
+        name={minName}
+        aria-label={minPlaceholder}
+        defaultValue={format(raw[minName])}
+        placeholder={minPlaceholder}
+        min={allowNegative ? undefined : 0}
+      />
       <span aria-hidden="true">→</span>
-      <input type="number" name={maxName} aria-label={maxPlaceholder} defaultValue={format(raw[maxName])} placeholder={maxPlaceholder} min={allowNegative ? undefined : 0} />
+      <input
+        type="number"
+        name={maxName}
+        aria-label={maxPlaceholder}
+        defaultValue={format(raw[maxName])}
+        placeholder={maxPlaceholder}
+        min={allowNegative ? undefined : 0}
+      />
     </fieldset>
   );
 }
 
-function Stat({ label, value, icon, accent = false }: { label: string; value: string; icon: string; accent?: boolean }) {
+function Stat({
+  label,
+  value,
+  icon,
+  accent = false,
+}: {
+  label: string;
+  value: string;
+  icon: string;
+  accent?: boolean;
+}) {
   return (
     <div className={`quotes-stat ${accent ? "is-accent" : ""}`}>
-      <span className="quotes-stat-icon"><Icon name={icon} size={22} /></span>
-      <div><span className="quotes-stat-label">{label}</span>
-      <strong>{value}</strong></div>
+      <span className="quotes-stat-icon">
+        <Icon name={icon} size={22} />
+      </span>
+      <div>
+        <span className="quotes-stat-label">{label}</span>
+        <strong>{value}</strong>
+      </div>
     </div>
   );
 }

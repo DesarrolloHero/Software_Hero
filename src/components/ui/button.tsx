@@ -59,12 +59,7 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
   ({ icon, className = "", ...props }, ref) => {
     return (
-      <button
-        ref={ref}
-        type="button"
-        className={`hero-btn-icon ${className}`}
-        {...props}
-      >
+      <button ref={ref} type="button" className={`hero-btn-icon ${className}`} {...props}>
         {icon}
       </button>
     );

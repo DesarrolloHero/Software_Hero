@@ -79,23 +79,23 @@ export function requestsDashboardSources(context: DashboardContext): DashboardSo
         data.summary.open + data.summary.progress + data.summary.information;
       const counts = { ...data.summary, submitted };
       return {
-            status: "ready",
-            data: (
-              [
-                ["submitted", "Mis solicitudes enviadas", ""],
-                ["progress", "Mis solicitudes en proceso", "status=in_progress"],
-                ["information", "Solicitudes que debo responder", "status=needs_info"],
-                ["overdue", "Mis fechas comprometidas vencidas", "overdue=yes"],
-              ] as const
-            ).map(([key, title, query]) => ({
-              id: `requests-${key}`,
-              title,
-              count: counts[key],
-              organizationId: context.organization.id,
-              userIds: [context.user.id],
-              href: `/workspace/requests${query ? `?${query}` : ""}`,
-            })),
-          };
+        status: "ready",
+        data: (
+          [
+            ["submitted", "Mis solicitudes enviadas", ""],
+            ["progress", "Mis solicitudes en proceso", "status=in_progress"],
+            ["information", "Solicitudes que debo responder", "status=needs_info"],
+            ["overdue", "Mis fechas comprometidas vencidas", "overdue=yes"],
+          ] as const
+        ).map(([key, title, query]) => ({
+          id: `requests-${key}`,
+          title,
+          count: counts[key],
+          organizationId: context.organization.id,
+          userIds: [context.user.id],
+          href: `/workspace/requests${query ? `?${query}` : ""}`,
+        })),
+      };
     },
   };
 }

@@ -100,12 +100,7 @@ export interface SectionHeaderProps {
   className?: string;
 }
 
-export function SectionHeader({
-  title,
-  description,
-  actions,
-  className = "",
-}: SectionHeaderProps) {
+export function SectionHeader({ title, description, actions, className = "" }: SectionHeaderProps) {
   return (
     <div className={`hero-section-header ${className}`}>
       <div>

@@ -26,10 +26,14 @@ export function MultiSelect({
 
   return (
     <details className="quotes-select">
-      <summary aria-label={`${label}: ${chosen.length ? chosen.map((item) => item.label).join(", ") : placeholder}`}>
+      <summary
+        aria-label={`${label}: ${chosen.length ? chosen.map((item) => item.label).join(", ") : placeholder}`}
+      >
         <span>{chosen.length ? chosen.map((item) => item.label).join(", ") : placeholder}</span>
         {chosen.length ? <small>{chosen.length}</small> : null}
-        <span className="quotes-select-chevron" aria-hidden="true">⌄</span>
+        <span className="quotes-select-chevron" aria-hidden="true">
+          ⌄
+        </span>
       </summary>
       <div className="quotes-select-popover">
         <label className="quotes-select-search">
@@ -44,7 +48,12 @@ export function MultiSelect({
         <div className="quotes-select-options">
           {visible.map((option) => (
             <label key={option.value} className="quotes-select-option">
-              <input type="checkbox" name={name} value={option.value} defaultChecked={selected.includes(option.value)} />
+              <input
+                type="checkbox"
+                name={name}
+                value={option.value}
+                defaultChecked={selected.includes(option.value)}
+              />
               <span>{option.label}</span>
             </label>
           ))}

@@ -37,7 +37,8 @@ async function inviteEmployee(email: string): Promise<EmployeeInviteResult> {
   if (!admin || !redirectTo) {
     return {
       warning: true,
-      message: "El empleado se guardó, pero falta configurar el envío de invitaciones en el servidor.",
+      message:
+        "El empleado se guardó, pero falta configurar el envío de invitaciones en el servidor.",
     };
   }
 
@@ -138,7 +139,10 @@ export async function createPersonnelAction(
   await audit("personnel.created", value.organizationId, String(data.id));
   revalidatePath("/personnel");
   if (value.employmentStatus !== "active") {
-    return { ok: true, message: "El registro se guardó como inactivo; no se envió una invitación de acceso." };
+    return {
+      ok: true,
+      message: "El registro se guardó como inactivo; no se envió una invitación de acceso.",
+    };
   }
 
   const invitation = await inviteEmployee(value.workEmail.trim().toLowerCase());

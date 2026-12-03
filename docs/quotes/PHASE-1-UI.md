@@ -1,6 +1,7 @@
 # Fase 1 — Diseño visual del módulo de cotizaciones
 
 ## Cambios
+
 - Tokens de color con la paleta del prompt, en `src/app/quotes/quotes.css`, bajo `.quotes-page`:
   - Claro: fondo #F4F7FC, superficie #FFFFFF, primario #145CFF, texto #10213F, secundario #64748B, bordes #DFE8F7.
   - Oscuro: fondo #071225, superficie #101F38, superficie 2 #162945, primario #3285FF, texto #F1F5FF, secundario #A7B5CA, bordes #263C5D.
@@ -9,10 +10,12 @@
 - Indicadores de la portada calculados desde la base: cotizaciones, ítems, clientes y ejecutivos.
 
 ## Pendiente
+
 - Los tokens de cotizaciones no están unificados con el sistema de temas global del repo (`0b76db8`). Hay que mapearlos al mismo sistema, sin crear un segundo sistema de temas.
 - Los colores de éxito, advertencia y error (#16A36A, #E9A23B, #E05252) están definidos como tokens, pero las insignias usan sus colores anteriores.
 
 ## Pruebas
+
 - Typecheck, lint y pruebas unitarias del repo: PASS (154 pruebas).
 - Revisión visual en modo claro y oscuro en el navegador: NOT TESTED.
 - Diseño responsive: NOT TESTED.
@@ -20,6 +23,7 @@
 ## Rediseño según maqueta (2026-11-24)
 
 Aplicado en `/quotes` y `/quotes/new`:
+
 - Encabezado con "Exportar CSV" y "+ Nueva cotización".
 - Cuatro indicadores desde la base: Cotizaciones únicas, Ítems (filas), Clientes, Ejecutivos.
 - Panel "Filtros de búsqueda" con los campos principales visibles (código, cliente, ejecutivo, fecha de ejecución, proveedor, categoría, rango de valor). Los filtros avanzados se despliegan aparte.
@@ -29,6 +33,7 @@ Aplicado en `/quotes` y `/quotes/new`:
 - Botones "Guardar borrador" y "Enviar cotización" para borradores. Una cotización ya enviada o aprobada solo muestra "Guardar cambios".
 
 Diferencias con la maqueta, deliberadas porque no existen en el modelo o no están aprobadas:
+
 - **Vigencia (días)**, **Proveedor principal** y **Categoría de encabezado**: no existen en el Excel ni en la base. La categoría es por ítem. No se inventan.
 - **Estado "En revisión"**: no existe en la spec ni en la base. Pendiente de la decisión de estados.
 - **Pedidos, Proyectos y Facturación** en el menú: son otros módulos; no se implementan aquí.

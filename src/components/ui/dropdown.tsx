@@ -50,7 +50,11 @@ export function DropdownMenu({
   }, [isOpen]);
 
   return (
-    <div ref={containerRef} style={{ position: "relative", display: "inline-block" }} className={className}>
+    <div
+      ref={containerRef}
+      style={{ position: "relative", display: "inline-block" }}
+      className={className}
+    >
       <div onClick={() => setIsOpen(!isOpen)} role="button" tabIndex={0}>
         {trigger}
       </div>
@@ -109,7 +113,9 @@ export function DropdownMenu({
                 e.currentTarget.style.background = "transparent";
               }}
             >
-              {item.icon && <span style={{ display: "grid", placeItems: "center" }}>{item.icon}</span>}
+              {item.icon && (
+                <span style={{ display: "grid", placeItems: "center" }}>{item.icon}</span>
+              )}
               <span>{item.label}</span>
             </button>
           ))}

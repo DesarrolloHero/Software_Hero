@@ -1,11 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import {
-  accountEmailSchema,
-  accountNameSchema,
-  accountPasswordSchema,
-} from "@/contracts/account";
+import { accountEmailSchema, accountNameSchema, accountPasswordSchema } from "@/contracts/account";
 import { requireSessionContext } from "@/server/auth/current";
 import { usesDemoAuth } from "@/server/auth/mode";
 import { createSupabaseServerClient } from "@/server/supabase/server";
@@ -13,7 +9,10 @@ import { createSupabaseServerClient } from "@/server/supabase/server";
 export type AccountActionResult = { ok: true; message: string } | { ok: false; error: string };
 
 function unavailable(): AccountActionResult {
-  return { ok: false, error: "No fue posible guardar el cambio. Revisa los datos e inténtalo de nuevo." };
+  return {
+    ok: false,
+    error: "No fue posible guardar el cambio. Revisa los datos e inténtalo de nuevo.",
+  };
 }
 
 async function writeAudit(eventName: string, fields: string[]) {
@@ -48,7 +47,9 @@ export async function updateAccountNameAction(formData: FormData): Promise<Accou
   return { ok: true, message: "Tu nombre se actualizó correctamente." };
 }
 
-export async function requestAccountEmailChangeAction(formData: FormData): Promise<AccountActionResult> {
+export async function requestAccountEmailChangeAction(
+  formData: FormData,
+): Promise<AccountActionResult> {
   const parsed = accountEmailSchema.safeParse({ email: formData.get("email") });
   if (!parsed.success || usesDemoAuth()) return unavailable();
   const { identity } = await requireSessionContext();
@@ -62,17 +63,22 @@ export async function requestAccountEmailChangeAction(formData: FormData): Promi
   refreshAccountPages();
   return {
     ok: true,
-    message: "Enviamos la confirmación del cambio de correo. Sigue las instrucciones de Supabase para completarlo.",
+    message:
+      "Enviamos la confirmación del cambio de correo. Sigue las instrucciones de Supabase para completarlo.",
   };
 }
 
-export async function updateAccountPasswordAction(formData: FormData): Promise<AccountActionResult> {
+export async function updateAccountPasswordAction(
+  formData: FormData,
+): Promise<AccountActionResult> {
   const parsed = accountPasswordSchema.safeParse({
     password: formData.get("password"),
     confirmation: formData.get("confirmation"),
   });
-  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Revisa la contraseña." };
-  if (usesDemoAuth()) return { ok: false, error: "Los ajustes de cuenta requieren una sesión conectada." };
+  if (!parsed.success)
+    return { ok: false, error: parsed.error.issues[0]?.message ?? "Revisa la contraseña." };
+  if (usesDemoAuth())
+    return { ok: false, error: "Los ajustes de cuenta requieren una sesión conectada." };
   await requireSessionContext();
   const client = await createSupabaseServerClient();
   const { error } = await client.auth.updateUser({ password: parsed.data.password });

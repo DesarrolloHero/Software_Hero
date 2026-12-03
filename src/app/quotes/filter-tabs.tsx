@@ -9,7 +9,13 @@ export type QuoteFilterTab = {
   content: ReactNode;
 };
 
-export function QuoteFilterTabs({ tabs, defaultActive }: { tabs: QuoteFilterTab[]; defaultActive?: string }) {
+export function QuoteFilterTabs({
+  tabs,
+  defaultActive,
+}: {
+  tabs: QuoteFilterTab[];
+  defaultActive?: string;
+}) {
   const [active, setActive] = useState(defaultActive ?? tabs[0]?.id ?? "general");
 
   return (

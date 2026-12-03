@@ -213,7 +213,8 @@ export function QuoteImportForm() {
             </div>
           ) : null}
           <p className="quote-import-selected">
-            {preview.rowsRead.toLocaleString("es-CO")} filas revisadas · {preview.blankRows.toLocaleString("es-CO")} vacías omitidas
+            {preview.rowsRead.toLocaleString("es-CO")} filas revisadas ·{" "}
+            {preview.blankRows.toLocaleString("es-CO")} vacías omitidas
           </p>
 
           <div className="quote-import-calculation" role="note">
@@ -290,25 +291,42 @@ export function QuoteImportForm() {
                 <table className="quotes-table quotes-items-table">
                   <thead>
                     <tr>
-                      <th>Código</th><th>Categoría</th><th>Descripción</th><th>Proveedor</th>
-                      <th>Días</th><th>Cantidad</th><th>Valor unitario</th><th>Costo unitario</th>
-                      <th>Venta calculada</th><th>Costo calculado</th><th>Cortesía</th>
+                      <th>Código</th>
+                      <th>Categoría</th>
+                      <th>Descripción</th>
+                      <th>Proveedor</th>
+                      <th>Días</th>
+                      <th>Cantidad</th>
+                      <th>Valor unitario</th>
+                      <th>Costo unitario</th>
+                      <th>Venta calculada</th>
+                      <th>Costo calculado</th>
+                      <th>Cortesía</th>
                     </tr>
                   </thead>
                   <tbody>
                     {preview.lineSamples.map((line, index) => (
                       <tr key={`${line.code}-${index}`}>
-                        <td>{line.code}</td><td>{line.category}</td><td>{line.description}</td>
-                        <td>{line.supplier}</td><td>{line.days}</td><td>{line.quantity}</td>
-                        <td>{money(line.unitValue)}</td><td>{money(line.unitCost)}</td>
-                        <td>{money(line.valueTotal)}</td><td>{money(line.costTotal)}</td>
+                        <td>{line.code}</td>
+                        <td>{line.category}</td>
+                        <td>{line.description}</td>
+                        <td>{line.supplier}</td>
+                        <td>{line.days}</td>
+                        <td>{line.quantity}</td>
+                        <td>{money(line.unitValue)}</td>
+                        <td>{money(line.unitCost)}</td>
+                        <td>{money(line.valueTotal)}</td>
+                        <td>{money(line.costTotal)}</td>
                         <td>{line.courtesy ? "Sí" : "No"}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
                 {preview.linesReady > preview.lineSamples.length ? (
-                  <p>Mostrando {preview.lineSamples.length} de {preview.linesReady.toLocaleString("es-CO")} líneas.</p>
+                  <p>
+                    Mostrando {preview.lineSamples.length} de{" "}
+                    {preview.linesReady.toLocaleString("es-CO")} líneas.
+                  </p>
                 ) : null}
               </div>
             </div>

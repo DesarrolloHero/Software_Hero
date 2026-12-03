@@ -10,14 +10,7 @@ export interface StatCardProps {
   className?: string;
 }
 
-export function StatCard({
-  label,
-  value,
-  icon,
-  subtext,
-  href,
-  className = "",
-}: StatCardProps) {
+export function StatCard({ label, value, icon, subtext, href, className = "" }: StatCardProps) {
   const content = (
     <article className={`hero-stat-card ${className}`}>
       <div className="hero-stat-card-header">

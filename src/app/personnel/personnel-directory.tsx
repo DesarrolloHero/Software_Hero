@@ -100,7 +100,8 @@ function PersonnelForm({
     <form className="entry-form" onSubmit={submit}>
       {!person ? (
         <p className="subtle">
-          Al crear un empleado activo, se enviará una invitación al correo laboral para activar su cuenta y acceder a HERO Control.
+          Al crear un empleado activo, se enviará una invitación al correo laboral para activar su
+          cuenta y acceder a HERO Control.
         </p>
       ) : null}
       <div className="form-grid">

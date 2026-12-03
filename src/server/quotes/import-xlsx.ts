@@ -619,9 +619,7 @@ export function parseQuoteWorkbook(
     const rowsOfGroup = lines.map((line) => line.row);
     const invalidLines = lines.filter((line) => line.invalidValues.length > 0);
     if (invalidLines.length) {
-      const fields = [...new Set(invalidLines.flatMap((line) => line.invalidValues))].join(
-        ", ",
-      );
+      const fields = [...new Set(invalidLines.flatMap((line) => line.invalidValues))].join(", ");
       rejected.push({
         code,
         rows: invalidLines.map((line) => line.row),
@@ -630,9 +628,7 @@ export function parseQuoteWorkbook(
       continue;
     }
     if (
-      lines.some(
-        (line) => line.isCourtesy === true && (!line.courtesyReason || !line.approvedBy),
-      )
+      lines.some((line) => line.isCourtesy === true && (!line.courtesyReason || !line.approvedBy))
     ) {
       rejected.push({
         code,
@@ -794,8 +790,8 @@ export function parseQuoteWorkbook(
         unit_value: unitValue,
         unit_cost: unitCost,
         is_courtesy: courtesy,
-        courtesy_reason: courtesy ? line.courtesyReason ?? IMPORT_PLACEHOLDER : null,
-        approved_by: courtesy ? line.approvedBy ?? IMPORT_PLACEHOLDER : null,
+        courtesy_reason: courtesy ? (line.courtesyReason ?? IMPORT_PLACEHOLDER) : null,
+        approved_by: courtesy ? (line.approvedBy ?? IMPORT_PLACEHOLDER) : null,
       });
     }
 

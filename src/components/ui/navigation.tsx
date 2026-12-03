@@ -95,8 +95,7 @@ export function Pagination({
   className = "",
 }: PaginationProps) {
   const startItem = totalItems && pageSize ? (currentPage - 1) * pageSize + 1 : null;
-  const endItem =
-    totalItems && pageSize ? Math.min(currentPage * pageSize, totalItems) : null;
+  const endItem = totalItems && pageSize ? Math.min(currentPage * pageSize, totalItems) : null;
 
   return (
     <nav className={`hero-pagination ${className}`} aria-label="Paginación de resultados">

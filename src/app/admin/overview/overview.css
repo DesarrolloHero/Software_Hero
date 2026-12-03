@@ -3,7 +3,9 @@
   padding: 3.5rem clamp(1.25rem, 4vw, 5rem);
   background: var(--bg-app);
   color: var(--text-primary);
-  transition: background-color var(--transition-base), color var(--transition-base);
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
 }
 .overview-header {
   max-width: 1180px;

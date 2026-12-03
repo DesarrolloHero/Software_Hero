@@ -2,7 +2,10 @@ import { WorkspaceShell } from "@/components/workspace/shell";
 import { roleLabels } from "@/lib/auth/roles";
 import { requireEffectivePermission } from "@/server/auth/current";
 import { createSupabaseServerClient } from "@/server/supabase/server";
-import { ApplicationsDirectory, type ApplicationRecord } from "@/app/applications/applications-directory";
+import {
+  ApplicationsDirectory,
+  type ApplicationRecord,
+} from "@/app/applications/applications-directory";
 import "@/app/applications/applications.css";
 
 export async function ApplicationsPage() {
@@ -34,12 +37,18 @@ export async function ApplicationsPage() {
           <div>
             <p className="applications-eyebrow">OPERACIÓN / APLICACIONES</p>
             <h1>Aplicaciones</h1>
-            <p>Catálogo de herramientas, responsables y relaciones técnicas de {membership.organization.name}.</p>
+            <p>
+              Catálogo de herramientas, responsables y relaciones técnicas de{" "}
+              {membership.organization.name}.
+            </p>
           </div>
-          <span className="applications-source"><i /> DATOS SUPABASE</span>
+          <span className="applications-source">
+            <i /> DATOS SUPABASE
+          </span>
         </header>
         <p className="applications-scope-note">
-          El catálogo guarda metadatos. No comprueba disponibilidad ni guarda contraseñas, tokens o claves.
+          El catálogo guarda metadatos. No comprueba disponibilidad ni guarda contraseñas, tokens o
+          claves.
         </p>
         <ApplicationsDirectory
           organizationId={membership.organization.id}

@@ -65,9 +65,13 @@ export default async function AdminPage() {
               <h2 id="admin-personnel-title">Directorio de personas</h2>
             </div>
             <div className="admin-section-links">
-              <Link className="admin-text-link" href="/admin/permissions">Administrar permisos →</Link>
+              <Link className="admin-text-link" href="/admin/permissions">
+                Administrar permisos →
+              </Link>
               {organizations.length ? (
-                <Link className="admin-text-link" href="/personnel">Abrir directorio completo →</Link>
+                <Link className="admin-text-link" href="/personnel">
+                  Abrir directorio completo →
+                </Link>
               ) : null}
             </div>
           </div>
@@ -80,7 +84,9 @@ export default async function AdminPage() {
                   href={`/personnel?organization=${encodeURIComponent(organization.id)}`}
                   key={organization.id}
                 >
-                  <span className="admin-card-icon"><Icon name="users" size={21} /></span>
+                  <span className="admin-card-icon">
+                    <Icon name="users" size={21} />
+                  </span>
                   <span className="admin-organization-copy">
                     <strong>{organization.name}</strong>
                     <small>
@@ -98,7 +104,10 @@ export default async function AdminPage() {
               <Icon name="users" size={22} />
               <div>
                 <strong>Directorio disponible al conectar una organización</strong>
-                <p>En producción se mostrarán aquí las organizaciones a las que tienes acceso, como Agencia Hero y Nimbo.</p>
+                <p>
+                  En producción se mostrarán aquí las organizaciones a las que tienes acceso, como
+                  Agencia Hero y Nimbo.
+                </p>
               </div>
             </div>
           )}
@@ -115,12 +124,18 @@ export default async function AdminPage() {
             <div className="admin-tools-grid">
               <Link className="admin-tool-card" href="/admin/overview">
                 <Icon name="chart" size={21} />
-                <span><strong>Resultados de la empresa</strong><small>Solicitudes, tareas y actividad por organización.</small></span>
+                <span>
+                  <strong>Resultados de la empresa</strong>
+                  <small>Solicitudes, tareas y actividad por organización.</small>
+                </span>
                 <Icon name="arrow" size={18} />
               </Link>
               <Link className="admin-tool-card" href="/admin/work">
                 <Icon name="calendar" size={21} />
-                <span><strong>Tareas y calendario</strong><small>Organiza el trabajo y los eventos del equipo.</small></span>
+                <span>
+                  <strong>Tareas y calendario</strong>
+                  <small>Organiza el trabajo y los eventos del equipo.</small>
+                </span>
                 <Icon name="arrow" size={18} />
               </Link>
             </div>

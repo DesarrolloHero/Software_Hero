@@ -15,29 +15,38 @@ export default async function PermissionAdministrationPage({
 }) {
   const { organization, email } = await searchParams;
   const { identity, effective } = await requireEffectivePermission("manage_users");
-  const activeMemberships = identity.memberships.filter((membership) => membership.status === "active");
+  const activeMemberships = identity.memberships.filter(
+    (membership) => membership.status === "active",
+  );
   let organizations: PermissionOrganization[] = [];
   if (usesDemoAuth()) {
-    organizations = activeMemberships.map(({ organization: item }) => ({ id: item.id, name: item.name }));
+    organizations = activeMemberships.map(({ organization: item }) => ({
+      id: item.id,
+      name: item.name,
+    }));
   } else {
     const client = await createSupabaseServerClient();
-    const rows = await Promise.all(activeMemberships.map(async (membership) => {
-      try {
-        const permissions = await getEffectivePermissions(client, membership.organization.id);
-        return permissions.permissions.includes("manage_users")
-          ? { id: membership.organization.id, name: membership.organization.name }
-          : null;
-      } catch {
-        return null;
-      }
-    }));
+    const rows = await Promise.all(
+      activeMemberships.map(async (membership) => {
+        try {
+          const permissions = await getEffectivePermissions(client, membership.organization.id);
+          return permissions.permissions.includes("manage_users")
+            ? { id: membership.organization.id, name: membership.organization.name }
+            : null;
+        } catch {
+          return null;
+        }
+      }),
+    );
     organizations = rows.filter((row): row is PermissionOrganization => row !== null);
   }
 
   const selected = organizations.find((item) => item.id === organization) ?? organizations[0];
   const isDemo = usesDemoAuth();
   const members = selected && !isDemo ? await loadPermissionMembers(selected.id) : [];
-  const currentMembership = activeMemberships.find((membership) => membership.id === effective.membershipId);
+  const currentMembership = activeMemberships.find(
+    (membership) => membership.id === effective.membershipId,
+  );
 
   return (
     <WorkspaceShell
@@ -54,7 +63,9 @@ export default async function PermissionAdministrationPage({
             <h1>Permisos del equipo</h1>
             <p>Configura a qué módulos puede acceder cada persona en HERO o Nimbo.</p>
           </div>
-          <Link className="admin-account-link" href="/admin">← Administración</Link>
+          <Link className="admin-account-link" href="/admin">
+            ← Administración
+          </Link>
         </header>
         {isDemo ? (
           <div className="admin-empty-card">

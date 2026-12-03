@@ -1301,7 +1301,10 @@ html .mfa-qr {
   font-size: 11px;
   line-height: 1.4;
   cursor: pointer;
-  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 .personnel-inline-permissions label.permission-option {
   display: flex !important;
@@ -2524,9 +2527,18 @@ html textarea {
   background: var(--surface);
   color: var(--text-primary);
 }
-.account-settings-heading h2 { margin: 4px 0 6px; color: var(--text-primary); }
-.account-settings-heading p { margin: 0; color: var(--text-secondary); }
-.account-settings-grid { display: grid; gap: 12px; }
+.account-settings-heading h2 {
+  margin: 4px 0 6px;
+  color: var(--text-primary);
+}
+.account-settings-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.account-settings-grid {
+  display: grid;
+  gap: 12px;
+}
 .account-form {
   display: grid;
   gap: 12px;
@@ -2535,9 +2547,24 @@ html textarea {
   border-radius: var(--radius-lg);
   background: var(--surface-secondary);
 }
-.account-form-heading h3 { margin: 0; color: var(--text-primary); font-size: 1rem; }
-.account-form-heading p { margin: 4px 0 0; color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5; }
-.account-form label { display: grid; gap: 6px; color: var(--text-primary); font-size: 0.82rem; font-weight: 650; }
+.account-form-heading h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+.account-form-heading p {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.account-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
 .account-form input {
   width: 100%;
   min-height: 42px;
@@ -2548,7 +2575,10 @@ html textarea {
   color: var(--text-primary);
   font: inherit;
 }
-.account-form input:disabled { opacity: 0.6; cursor: not-allowed; }
+.account-form input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 .account-form button {
   justify-self: start;
   min-height: 40px;
@@ -2562,13 +2592,33 @@ html textarea {
   font-weight: 700;
   cursor: pointer;
 }
-.account-form button:hover { background: var(--primary-hover); }
-.account-form button:disabled { opacity: 0.65; cursor: wait; }
+.account-form button:hover {
+  background: var(--primary-hover);
+}
+.account-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
 .account-feedback,
-.account-settings-notice { margin: 0; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.82rem; line-height: 1.5; }
-.account-feedback.is-success { background: var(--success-bg); color: var(--success-text); }
-.account-feedback.is-error { background: var(--danger-bg); color: var(--danger-text); }
-.account-settings-notice { background: var(--warning-bg); color: var(--warning-text); }
+.account-settings-notice {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.account-feedback.is-success {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+.account-feedback.is-error {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+.account-settings-notice {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
 .theme-settings {
   min-width: 0;
   margin: 0;

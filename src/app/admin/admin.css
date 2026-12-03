@@ -90,7 +90,9 @@
   color: var(--text-primary);
   text-decoration: none;
   box-shadow: var(--shadow-sm);
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .admin-organization-card:hover,
@@ -271,7 +273,10 @@
   border-radius: var(--radius-md);
   background: var(--surface);
   cursor: pointer;
-  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 .admin-permission-groups label.permission-option-selected {
   border-color: var(--primary);

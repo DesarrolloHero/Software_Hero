@@ -58,7 +58,14 @@ export function NotificationItem({
       </div>
 
       <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "4px" }}>
-        <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "8px" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "baseline",
+            justifyContent: "space-between",
+            gap: "8px",
+          }}
+        >
           <strong
             style={{
               fontSize: "0.95rem",
@@ -68,18 +75,29 @@ export function NotificationItem({
           >
             {title}
           </strong>
-          <span style={{ fontSize: "0.75rem", color: "var(--text-tertiary)", whiteSpace: "nowrap" }}>
+          <span
+            style={{ fontSize: "0.75rem", color: "var(--text-tertiary)", whiteSpace: "nowrap" }}
+          >
             {createdAt}
           </span>
         </div>
         {message && (
-          <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--text-secondary)", lineHeight: 1.4 }}>
+          <p
+            style={{
+              margin: 0,
+              fontSize: "0.85rem",
+              color: "var(--text-secondary)",
+              lineHeight: 1.4,
+            }}
+          >
             {message}
           </p>
         )}
       </div>
 
-      {actions && <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>{actions}</div>}
+      {actions && (
+        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>{actions}</div>
+      )}
 
       {!read && onMarkAsRead && (
         <button
