@@ -104,25 +104,27 @@ describe("shared workspace navigation", () => {
       "/workspace/requests",
       "/workspace/notifications",
       "/workspace/applications",
-      "/workspace/incidents",
       "/workspace/approvals",
-      "/alerts",
-      "/assets",
-      "/workspace/databases",
       "/workspace/backups",
       "/workspace/deployments",
-      "/workspace/integrations",
       "/clients",
-      "/users",
       "/personnel",
       "/providers",
-      "/workspace/costs",
       "/quotes",
-      "/workspace/audit",
       "/workspace/documents",
       "/workspace/settings",
     ]) {
       expect(html).toContain(`href="${route}"`);
+    }
+    // Módulos ocultos del menú a propósito (navigationModuleKeys): no deben aparecer.
+    for (const hidden of [
+      "/workspace/incidents",
+      "/alerts",
+      "/assets",
+      "/users",
+      "/workspace/audit",
+    ]) {
+      expect(html).not.toContain(`href="${hidden}"`);
     }
     expect(html).toContain("Mis solicitudes");
     expect(html).toContain("Notificaciones");
