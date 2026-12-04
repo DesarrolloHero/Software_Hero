@@ -70,3 +70,26 @@ export async function cancelQuoteAction(
   revalidatePath(`/quotes/${code}`);
   return { ok: true };
 }
+
+/** Envía una cotización a revisión (con motivo) o la quita de revisión. No cambia su estado comercial. */
+export async function setQuoteReviewAction(
+  code: string,
+  on: boolean,
+  reason: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const trimmed = reason.trim();
+  if (on && trimmed.length < 3) return { ok: false, error: "Escribe el motivo de la revisión." };
+  const ctx = await requireQuoteContext();
+  if (!ctx.effective.permissions.includes("manage_quotes"))
+    return { ok: false, error: NO_PERMISSION };
+  const { error } = await ctx.client.rpc("quote_set_review", {
+    org: ctx.organizationId,
+    code_in: code,
+    on_flag: on,
+    reason: on ? trimmed : null,
+  });
+  if (error) return { ok: false, error: error.message };
+  revalidatePath("/quotes");
+  revalidatePath(`/quotes/${code}`);
+  return { ok: true };
+}

@@ -32,7 +32,7 @@ export async function requireQuoteContext(): Promise<QuoteContext> {
   const rows = quotes.map((q) => ({
     ...toRow(q, { asOf }),
     clienteNombre: clientName.get(q.clienteId) ?? q.clienteId,
-    ejecutivoNombre: execName.get(q.ejecutivoId) ?? q.ejecutivoId,
+    ejecutivoNombre: q.ejecutivoId ? (execName.get(q.ejecutivoId) ?? q.ejecutivoId) : "Pendiente",
   }));
   return {
     identity,

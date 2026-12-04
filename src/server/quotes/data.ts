@@ -49,13 +49,15 @@ type QuoteRowDb = {
   client_id: string;
   executive_id: string;
   event_name: string;
-  quote_date: string;
-  execution_date: string;
+  quote_date: string | null;
+  execution_date: string | null;
   status: QuoteStatus;
   invoice_number: string | null;
   client_is_internal: boolean;
   notes: string | null;
   source_row: number | null;
+  review: boolean;
+  review_reason: string | null;
 };
 
 type LineRowDb = {
@@ -81,7 +83,7 @@ export async function loadQuoteData(client: Client, organizationId: string) {
         client
           .from("quotes")
           .select(
-            "code,client_id,executive_id,event_name,quote_date,execution_date,status,invoice_number,client_is_internal,notes,source_row",
+            "code,client_id,executive_id,event_name,quote_date,execution_date,status,invoice_number,client_is_internal,notes,source_row,review,review_reason",
           )
           .eq("organization_id", organizationId)
           .order("code")
@@ -167,6 +169,8 @@ export async function loadQuoteData(client: Client, organizationId: string) {
     nombreEvento: q.event_name,
     fechaCotizacion: q.quote_date,
     fechaEjecucion: q.execution_date,
+    enRevision: q.review,
+    motivoRevision: q.review_reason,
     estado: q.status,
     numeroFactura: q.invoice_number ?? undefined,
     observaciones: q.notes ?? undefined,

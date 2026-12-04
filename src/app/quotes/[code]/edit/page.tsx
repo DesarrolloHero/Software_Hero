@@ -46,10 +46,10 @@ export default async function EditQuotePage({ params }: { params: Promise<{ code
             initial={{
               code: quote.codigo,
               clientId: quote.clienteId,
-              executiveId: quote.ejecutivoId,
+              executiveId: quote.ejecutivoId ?? "",
               eventName: quote.nombreEvento,
-              quoteDate: quote.fechaCotizacion,
-              executionDate: quote.fechaEjecucion,
+              quoteDate: quote.fechaCotizacion ?? "",
+              executionDate: quote.fechaEjecucion ?? "",
               status: quote.estado,
               invoiceNumber: quote.numeroFactura ?? "",
               notes: quote.observaciones ?? "",

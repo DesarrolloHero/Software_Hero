@@ -17,11 +17,11 @@ export default async function QuotesDashboardPage() {
   const categoryName = new Map(ctx.catalogs.categories.map((c) => [c.id, c.name]));
   const supplierName = new Map(ctx.catalogs.suppliers.map((s) => [s.id, s.name]));
 
-  const byMonth = aggregateBy(rows, (r) => r.fechaEjecucion.slice(0, 7)).sort((a, b) =>
-    a.key.localeCompare(b.key),
-  );
+  const byMonth = aggregateBy(rows, (r) =>
+    r.fechaEjecucion ? r.fechaEjecucion.slice(0, 7) : "Sin fecha",
+  ).sort((a, b) => a.key.localeCompare(b.key));
   const byClient = aggregateBy(rows, (r) => r.clienteId).slice(0, 10);
-  const byExec = aggregateBy(rows, (r) => r.ejecutivoId);
+  const byExec = aggregateBy(rows, (r) => r.ejecutivoId ?? "Pendiente");
   const byCategory = lineAggregate(
     ctx.quotes,
     (l) => l.categoriaId ?? "sin-categoria",
@@ -41,7 +41,7 @@ export default async function QuotesDashboardPage() {
   }));
   const pendingInvoice = rows
     .filter((r) => r.estado === "Ejecutada")
-    .sort((a, b) => a.fechaEjecucion.localeCompare(b.fechaEjecucion));
+    .sort((a, b) => (a.fechaEjecucion ?? "").localeCompare(b.fechaEjecucion ?? ""));
 
   return (
     <WorkspaceShell
@@ -244,7 +244,7 @@ function PendingTable({ rows }: { rows: QuoteRow[] }) {
               <td>
                 <Link href={`/quotes/${r.codigo}`}>{r.codigo}</Link>
               </td>
-              <td>{r.fechaEjecucion}</td>
+              <td>{r.fechaEjecucion ?? "Pendiente"}</td>
               <td className="num">{formatMoney(r.venta)}</td>
               <td className="num">{r.alerts.length}</td>
             </tr>

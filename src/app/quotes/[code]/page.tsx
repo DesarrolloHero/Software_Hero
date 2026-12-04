@@ -6,6 +6,7 @@ import { lineTotals, summarizeQuote, type Alert, type QuoteLine } from "@/lib/qu
 import { requireQuoteContext } from "@/server/quotes/service";
 import { isEditable } from "@/lib/quotes/model";
 import { CancelQuote } from "../cancel-quote";
+import { ReviewQuote } from "../review-quote";
 import { loadQuoteAudit } from "@/server/quotes/data";
 import { alertTone, formatMoney, formatPct, qualityTone } from "../format";
 import "../quotes.css";
@@ -79,6 +80,11 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ co
               <>
                 <Link href={`/quotes/${quote.codigo}/edit`}>Editar</Link>
                 <CancelQuote code={quote.codigo} />
+                <ReviewQuote
+                  code={quote.codigo}
+                  enRevision={quote.enRevision ?? false}
+                  motivo={quote.motivoRevision ?? null}
+                />
               </>
             ) : null}
           </div>
@@ -91,11 +97,11 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ co
           </div>
           <div>
             <dt>Cotizada</dt>
-            <dd>{quote.fechaCotizacion}</dd>
+            <dd>{quote.fechaCotizacion ?? "Sin registrar"}</dd>
           </div>
           <div>
             <dt>Ejecución</dt>
-            <dd>{quote.fechaEjecucion}</dd>
+            <dd>{quote.fechaEjecucion ?? "Pendiente"}</dd>
           </div>
           <div>
             <dt>Factura</dt>

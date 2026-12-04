@@ -96,10 +96,10 @@ type ImportLine = {
 type ImportQuote = {
   code: string;
   client_id: string;
-  executive_id: string;
+  executive_id: string | null;
   event_name: string;
-  quote_date: string;
-  execution_date: string;
+  quote_date: string | null;
+  execution_date: string | null;
   status: QuoteStatus;
   invoice_number: string | null;
   cancel_reason: string | null;
@@ -155,10 +155,10 @@ export type QuoteImportPreview = {
   samples: {
     code: string;
     client: string;
-    executive: string;
+    executive: string | null;
     eventName: string;
-    quoteDate: string;
-    executionDate: string;
+    quoteDate: string | null;
+    executionDate: string | null;
     status: QuoteStatus;
     lines: number;
     value: number;
@@ -608,7 +608,7 @@ export function parseQuoteWorkbook(
   const accepted: {
     quote: ImportQuote;
     clientName: string;
-    executiveName: string;
+    executiveName: string | null;
     linesInput: ParsedRow[];
   }[] = [];
   let totalMismatchesValue = 0;
@@ -659,23 +659,17 @@ export function parseQuoteWorkbook(
       });
       continue;
     }
-    if (executives.size !== 1) {
+    if (executives.size > 1) {
       rejected.push({
         code,
         rows: rowsOfGroup,
-        reason: `Ejecutivo inconsistente o vacío (${executives.size} valores distintos).`,
+        reason: `Ejecutivo inconsistente (${executives.size} valores distintos).`,
       });
       continue;
     }
-    const executionDate = mode(lines.map((line) => line.executionDate));
-    if (!executionDate) {
-      rejected.push({
-        code,
-        rows: rowsOfGroup,
-        reason: "No hay una fecha de ejecución válida en las líneas.",
-      });
-      continue;
-    }
+    // Sin fecha de ejecución: se acepta como fecha pendiente (nula), con advertencia.
+    const executionDate = mode(lines.map((line) => line.executionDate)) ?? null;
+    if (!executionDate) addWarning(warnings, "Sin fecha de ejecución: queda como fecha pendiente.");
     if (new Set(lines.map((line) => line.executionDate).filter(Boolean)).size > 1) {
       addWarning(
         warnings,
@@ -707,10 +701,12 @@ export function parseQuoteWorkbook(
       continue;
     }
     const clientName = [...clients][0];
-    const executiveName = [...executives][0];
+    // Sin ejecutivo en el Excel: queda pendiente (nulo), con advertencia.
+    const executiveName = [...executives][0] ?? null;
+    if (!executiveName) addWarning(warnings, "Sin ejecutivo: queda como ejecutivo pendiente.");
     const eventName = mode(lines.map((line) => line.eventName)) ?? `Cotización histórica ${code}`;
     const quoteDate = mode(lines.map((line) => line.quoteDate)) ?? executionDate;
-    if (!mode(lines.map((line) => line.quoteDate)))
+    if (!mode(lines.map((line) => line.quoteDate)) && executionDate)
       addWarning(warnings, "No había fecha de cotización; se usó la fecha de ejecución.");
     if (!mode(lines.map((line) => line.eventName)))
       addWarning(warnings, "No había nombre de evento; se generó uno con el código.");
@@ -796,7 +792,9 @@ export function parseQuoteWorkbook(
     }
 
     const clientId = catalogId(clientName, existingCatalogs.clients, "IMP-CLI");
-    const executiveId = catalogId(executiveName, existingCatalogs.executives, "IMP-EJE");
+    const executiveId = executiveName
+      ? catalogId(executiveName, existingCatalogs.executives, "IMP-EJE")
+      : null;
     const quote: ImportQuote = {
       code,
       client_id: clientId,

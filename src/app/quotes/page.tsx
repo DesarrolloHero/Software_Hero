@@ -24,6 +24,7 @@ const ALERT_LABELS: Record<string, string> = {
   linea_duplicada: "Línea duplicada",
   margen_bajo: "Margen bajo",
   cliente_interno: "Cliente interno",
+  fecha_pendiente: "Fecha pendiente",
   sin_factura_vencida: "Sin factura > 30 días",
   fecha_futura: "Fecha futura",
 };
@@ -181,6 +182,13 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
             </div>
           </div>
           <nav className="quotes-actions">
+            <Link
+              className={`quotes-btn quotes-btn-secondary${raw.revision === "si" ? " quotes-btn-active" : ""}`}
+              href="/quotes?revision=si"
+              aria-current={raw.revision === "si" ? "page" : undefined}
+            >
+              En revisión ({ctx.rows.filter((r) => r.enRevision).length})
+            </Link>
             <a
               className="quotes-btn quotes-btn-secondary"
               href={`/quotes/export${exportQuery ? `?${exportQuery}` : ""}`}
@@ -411,6 +419,14 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
                           <option value="no">Excluir internos</option>
                         </select>
                       </label>
+                      <label>
+                        En revisión
+                        <select name="revision" defaultValue={(raw.revision as string) ?? ""}>
+                          <option value="">Todas</option>
+                          <option value="si">Solo en revisión</option>
+                          <option value="no">Excluir en revisión</option>
+                        </select>
+                      </label>
                       <label className="quotes-check">
                         <input
                           type="checkbox"
@@ -540,10 +556,13 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
                       <tr className="quotes-data-row">
                         <td data-label="Código">
                           <Link href={`/quotes/${r.codigo}`}>{r.codigo}</Link>
+                          {r.enRevision ? (
+                            <span className="quotes-badge review">En revisión</span>
+                          ) : null}
                         </td>
                         <td data-label="Cliente">{r.clienteNombre}</td>
                         <td data-label="Ejecutivo">{r.ejecutivoNombre}</td>
-                        <td data-label="Ejecución">{r.fechaEjecucion}</td>
+                        <td data-label="Ejecución">{r.fechaEjecucion ?? "Pendiente"}</td>
                         <td data-label="Estado">
                           <span
                             className={`quotes-status quotes-status-${r.estado.toLocaleLowerCase("es").replaceAll(" ", "-")}`}

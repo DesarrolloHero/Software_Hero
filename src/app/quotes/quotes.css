@@ -1719,3 +1719,7 @@
     justify-content: center;
   }
 }
+.quotes-btn-active {
+  border-color: var(--q-primary);
+  color: var(--q-primary);
+}

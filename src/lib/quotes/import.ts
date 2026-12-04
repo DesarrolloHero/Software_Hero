@@ -165,21 +165,23 @@ export function importHistorical(input: ImportInput): { quotes: Quote[]; report:
     if (!QUOTE_CODE_PATTERN.test(codigo)) return reject(`código inválido: "${codigo}"`);
     if (seenCodes.has(codigo)) return reject(`código duplicado: ${codigo}`);
     if (!clientes.has(row.id_cliente)) return reject(`id_cliente inexistente: ${row.id_cliente}`);
-    if (!ejecutivos.has(row.id_ejecutivo))
+    // Ejecutivo vacío = pendiente (nulo). Un id escrito debe existir en el catálogo.
+    if (row.id_ejecutivo && !ejecutivos.has(row.id_ejecutivo))
       return reject(`id_ejecutivo inexistente: ${row.id_ejecutivo}`);
-    if (!DATE.test(row.fecha_cotizacion))
+    // Fechas vacías = pendientes (nulas). Solo se rechaza un valor escrito que no es fecha.
+    if (row.fecha_cotizacion && !DATE.test(row.fecha_cotizacion))
       return reject(`fecha_cotizacion inválida: ${row.fecha_cotizacion}`);
-    if (!DATE.test(row.fecha_ejecucion))
+    if (row.fecha_ejecucion && !DATE.test(row.fecha_ejecucion))
       return reject(`fecha_ejecucion inválida: ${row.fecha_ejecucion}`);
     seenCodes.add(codigo);
     quotes.set(codigo, {
       codigo,
       clienteId: row.id_cliente,
       clienteInterno: bool(row.es_cliente_interno ?? ""),
-      ejecutivoId: row.id_ejecutivo,
+      ejecutivoId: row.id_ejecutivo || null,
       nombreEvento: row.nombre_evento,
-      fechaCotizacion: row.fecha_cotizacion,
-      fechaEjecucion: row.fecha_ejecucion,
+      fechaCotizacion: row.fecha_cotizacion || null,
+      fechaEjecucion: row.fecha_ejecucion || null,
       estado: "Ejecutada",
       numeroFactura: row.numero_factura || undefined,
       observaciones: row.observaciones || undefined,

@@ -14,9 +14,10 @@ export type QuoteRow = QuoteSummary & {
   codigo: string;
   clienteId: string;
   clienteInterno: boolean;
-  ejecutivoId: string;
+  ejecutivoId: string | null;
+  enRevision: boolean;
   estado: QuoteStatus;
-  fechaEjecucion: string;
+  fechaEjecucion: string | null;
   categoriaIds: string[];
   proveedorIds: string[];
   tieneCortesias: boolean;
@@ -37,6 +38,7 @@ export function toRow(quote: Quote, opts: SummaryOptions): QuoteRow {
     clienteId: quote.clienteId,
     clienteInterno: quote.clienteInterno,
     ejecutivoId: quote.ejecutivoId,
+    enRevision: quote.enRevision ?? false,
     estado: quote.estado,
     fechaEjecucion: quote.fechaEjecucion,
     categoriaIds: unique(quote.lines.map((l) => l.categoriaId)),
@@ -81,6 +83,7 @@ export type Filters = {
   coverage?: QuoteRow["cobertura"];
   withCourtesies?: boolean;
   internal?: boolean;
+  review?: boolean;
   text?: string;
 };
 
@@ -94,11 +97,16 @@ export function applyFilters<T extends QuoteRow>(rows: T[], f: Filters): T[] {
   return rows.filter((r) => {
     if (code && !r.codigo.toLowerCase().includes(code)) return false;
     if (!inList(f.clientIds, r.clienteId)) return false;
-    if (!inList(f.executiveIds, r.ejecutivoId)) return false;
+    if (
+      f.executiveIds?.length &&
+      (r.ejecutivoId === null || !f.executiveIds.includes(r.ejecutivoId))
+    )
+      return false;
     if (!inList(f.statuses, r.estado)) return false;
-    if (f.executedFrom && r.fechaEjecucion < f.executedFrom) return false;
-    if (f.executedTo && r.fechaEjecucion > f.executedTo) return false;
-    if (f.month && !r.fechaEjecucion.startsWith(f.month)) return false;
+    if ((f.executedFrom || f.executedTo || f.month) && r.fechaEjecucion === null) return false;
+    if (f.executedFrom && (r.fechaEjecucion ?? "") < f.executedFrom) return false;
+    if (f.executedTo && (r.fechaEjecucion ?? "") > f.executedTo) return false;
+    if (f.month && !(r.fechaEjecucion ?? "").startsWith(f.month)) return false;
     if (!anyIn(f.categoryIds, r.categoriaIds)) return false;
     if (!anyIn(f.supplierIds, r.proveedorIds)) return false;
     if (f.saleMin !== undefined && r.venta < f.saleMin) return false;
@@ -125,6 +133,7 @@ export function applyFilters<T extends QuoteRow>(rows: T[], f: Filters): T[] {
     if (f.coverage && r.cobertura !== f.coverage) return false;
     if (f.withCourtesies !== undefined && r.tieneCortesias !== f.withCourtesies) return false;
     if (f.internal !== undefined && r.clienteInterno !== f.internal) return false;
+    if (f.review !== undefined && r.enRevision !== f.review) return false;
     if (text && !r.textoLineas.includes(text)) return false;
     return true;
   });

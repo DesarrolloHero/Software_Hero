@@ -57,10 +57,12 @@ export type Quote = {
   codigo: string;
   clienteId: string;
   clienteInterno: boolean;
-  ejecutivoId: string;
+  ejecutivoId: string | null;
   nombreEvento: string;
-  fechaCotizacion: string; // YYYY-MM-DD
-  fechaEjecucion: string; // YYYY-MM-DD
+  fechaCotizacion: string | null; // YYYY-MM-DD; nula si no hay fecha en el histórico
+  fechaEjecucion: string | null; // YYYY-MM-DD; nula = fecha pendiente
+  enRevision?: boolean;
+  motivoRevision?: string | null;
   estado: QuoteStatus;
   numeroFactura?: string;
   motivoAnulacion?: string;
@@ -81,7 +83,8 @@ export type AlertType =
   | "margen_bajo"
   | "cliente_interno"
   | "sin_factura_vencida"
-  | "fecha_futura";
+  | "fecha_futura"
+  | "fecha_pendiente";
 
 export type Alert = {
   type: AlertType;
@@ -201,7 +204,14 @@ export function summarizeQuote(quote: Quote, opts: SummaryOptions): QuoteSummary
     alerts.push({ type: "cliente_interno", severity: "info", message: "Cliente interno HERO" });
   }
   const executed = quote.estado === "Ejecutada" || quote.estado === "Facturada";
-  if (executed && daysBetween(opts.asOf, quote.fechaEjecucion) > 0) {
+  if (quote.fechaEjecucion === null) {
+    alerts.push({
+      type: "fecha_pendiente",
+      severity: "info",
+      message: "Fecha de ejecución pendiente",
+    });
+  }
+  if (executed && quote.fechaEjecucion && daysBetween(opts.asOf, quote.fechaEjecucion) > 0) {
     alerts.push({
       type: "fecha_futura",
       severity: "critical",
@@ -211,6 +221,7 @@ export function summarizeQuote(quote: Quote, opts: SummaryOptions): QuoteSummary
   if (
     quote.estado === "Ejecutada" &&
     !quote.numeroFactura &&
+    quote.fechaEjecucion &&
     daysBetween(quote.fechaEjecucion, opts.asOf) > INVOICE_OVERDUE_DAYS
   ) {
     alerts.push({
@@ -273,7 +284,7 @@ export function validateQuote(
     }
   }
   if (status === "Ejecutada" || status === "Facturada") {
-    if (daysBetween(opts.asOf, quote.fechaEjecucion) > 0) {
+    if (quote.fechaEjecucion && daysBetween(opts.asOf, quote.fechaEjecucion) > 0) {
       blocking.push("La fecha de ejecución no puede ser futura");
     }
   }

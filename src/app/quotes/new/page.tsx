@@ -20,7 +20,7 @@ export default async function NewQuotePage({
     ? {
         code: null,
         clientId: source.clienteId,
-        executiveId: source.ejecutivoId,
+        executiveId: source.ejecutivoId ?? "",
         eventName: `${source.nombreEvento} (copia)`,
         quoteDate: today,
         executionDate: today,

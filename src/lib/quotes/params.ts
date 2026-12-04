@@ -32,6 +32,7 @@ const ALERT_TYPES: AlertType[] = [
   "cliente_interno",
   "sin_factura_vencida",
   "fecha_futura",
+  "fecha_pendiente",
 ];
 
 const list = (raw: string | string[] | undefined): string[] =>
@@ -91,6 +92,7 @@ export function parseListParams(raw: RawParams): ListState {
     coverage: (["con", "sin", "parcial"] as const).find((c) => c === one(raw.costo)),
     withCourtesies: one(raw.cortesias) === "si" ? true : undefined,
     internal: one(raw.interno) === "si" ? true : one(raw.interno) === "no" ? false : undefined,
+    review: one(raw.revision) === "si" ? true : one(raw.revision) === "no" ? false : undefined,
     text: one(raw.texto),
   };
   const sortRaw = one(raw.orden) as SortKey | undefined;

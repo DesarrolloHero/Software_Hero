@@ -252,37 +252,49 @@ def build(path: Path) -> dict:
 
     quotes: list[dict] = []
     for code, lines in sorted(groups.items(), key=lambda kv: (kv[0][-2:], int(kv[0][:3]))):
+        # Cantidades >= 100.000 son valores de dinero capturados en "Cant": se cargan con cantidad 1
+        # y la cotización queda en revisión (el importe del archivo se conserva).
         suspicious = [p["row"] for p in lines if p["quantity"] is not None and p["quantity"] >= SUSPICIOUS_QUANTITY]
+        review_reason = None
         if suspicious:
-            report["rechazos"].append({"codigo": code, "filas": [p["row"] for p in lines], "filas_sospechosas": suspicious, "motivo": f"cantidad >= {SUSPICIOUS_QUANTITY:,}: valor de dinero capturado en Cant; corregir en el archivo"})
-            continue
+            review_reason = (
+                "Cantidad capturada como valor de dinero en el Excel (filas "
+                + ", ".join(str(r) for r in suspicious)
+                + "): cargada con cantidad 1 y el importe del archivo; revisar."
+            )
+            report["advertencias"]["cotización con cantidades sospechosas (se carga en revisión)"] += 1
         clients = {p["client"] for p in lines if p["client"]}
         execs = {p["executive"] for p in lines if p["executive"]}
         if len(clients) != 1:
             report["rechazos"].append({"codigo": code, "filas": [p["row"] for p in lines], "motivo": f"cliente inconsistente o ausente ({len(clients)} valores)"})
             continue
-        if len(execs) != 1:
-            report["rechazos"].append({"codigo": code, "filas": [p["row"] for p in lines], "motivo": f"ejecutivo inconsistente o ausente ({len(execs)} valores)"})
+        if len(execs) > 1:
+            report["rechazos"].append({"codigo": code, "filas": [p["row"] for p in lines], "motivo": f"ejecutivo inconsistente ({len(execs)} valores)"})
             continue
+        # Sin ejecutivo en el Excel: se acepta como ejecutivo pendiente (nulo), con advertencia.
+        if not execs:
+            report["advertencias"]["cotización sin ejecutivo (se acepta como ejecutivo pendiente)"] += 1
         dates = collections.Counter(p["date"] for p in lines if p["date"])
+        # Sin fecha en el Excel: se acepta con fecha pendiente (nula), no se rechaza.
+        execution_date = dates.most_common(1)[0][0] if dates else None
         if not dates:
-            report["rechazos"].append({"codigo": code, "filas": [p["row"] for p in lines], "motivo": "sin fecha de ejecución"})
-            continue
-        execution_date = dates.most_common(1)[0][0]
+            report["advertencias"]["cotización sin fecha de ejecución (se acepta como fecha pendiente)"] += 1
         if len(dates) > 1:
             report["advertencias"]["código con fechas de ejecución distintas (se usa la más frecuente)"] += 1
-        if execution_date > dt.date.today():
+        if execution_date and execution_date > dt.date.today():
             report["advertencias"]["fecha de ejecución futura (queda como alerta)"] += 1
         year_suffix = code[-2:]
-        if execution_date.strftime("%y") != year_suffix:
+        if execution_date and execution_date.strftime("%y") != year_suffix:
             report["advertencias"]["año del código distinto al de ejecución"] += 1
 
         client_name = clients.pop()
-        exec_name = execs.pop()
+        exec_name = execs.pop() if execs else None
         out_lines = []
         for p in lines:
             days = p["days"] if p["days"] is not None else 1.0
             quantity = p["quantity"] if p["quantity"] is not None else 1.0
+            if p["row"] in suspicious:
+                quantity = 1.0
             unit_value = p["unit_value"] if p["unit_value"] is not None else 0.0
             unit_cost = p["unit_cost"] if p["unit_cost"] is not None else 0.0
             if p["days"] is None or p["quantity"] is None:
@@ -312,7 +324,9 @@ def build(path: Path) -> dict:
                 report["categorias_otros"][p["category_raw"]] += 1
             if category:
                 category_names.add(category)
-            courtesy = days * quantity * unit_value == 0
+            # Total de origen: el del archivo manda; si viene vacío, cuenta la fórmula.
+            effective_value = p["file_total"] if p["file_total"] is not None else days * quantity * unit_value
+            courtesy = effective_value == 0
             if courtesy:
                 report["advertencias"]["línea con valor $0 (cortesía sin motivo registrado)"] += 1
             out_lines.append({
@@ -325,6 +339,8 @@ def build(path: Path) -> dict:
                 "quantity": quantity,
                 "unit_value": unit_value,
                 "unit_cost": unit_cost,
+                "source_value_total": None if p["file_total"] is None else round(p["file_total"], 2),
+                "source_cost_total": None if p["file_cost_total"] is None else round(p["file_cost_total"], 2),
                 "is_courtesy": courtesy,
                 "courtesy_reason": PLACEHOLDER if courtesy else None,
                 "approved_by": PLACEHOLDER if courtesy else None,
@@ -336,6 +352,7 @@ def build(path: Path) -> dict:
             "execution_date": execution_date,
             "source_rows": [p["row"] for p in lines],
             "lines": out_lines,
+            "review_reason": review_reason,
         })
 
     category_id = {n: f"CAT{i + 1:02d}" for i, n in enumerate(sorted(category_names))}
@@ -357,15 +374,17 @@ def to_payload(data: dict) -> dict:
     maps = data["maps"]
     quotes = []
     for q in data["quotes"]:
-        date_text = q["execution_date"].isoformat()
+        date_text = q["execution_date"].isoformat() if q["execution_date"] else None
         quotes.append({
             "code": q["code"],
             "client_id": maps["client_id"][q["client"]],
-            "executive_id": maps["exec_id"][q["executive"]],
+            "executive_id": maps["exec_id"][q["executive"]] if q["executive"] else None,
             "event_name": f"Cotización histórica {q['code']}",
             "quote_date": date_text,
             "execution_date": date_text,
             "source_row": min(q["source_rows"]),
+            "review": q["review_reason"] is not None,
+            "review_reason": q["review_reason"],
             "lines": [
                 {
                     **line,
@@ -385,7 +404,7 @@ def write_csvs(out: Path, data: dict) -> None:
         w = csv.writer(f)
         w.writerow(["codigo_cotizacion", "id_cliente", "id_ejecutivo", "nombre_evento", "fecha_cotizacion", "fecha_ejecucion", "estado", "fila_origen"])
         for q in data["quotes"]:
-            w.writerow([q["code"], data["maps"]["client_id"][q["client"]], data["maps"]["exec_id"][q["executive"]], f"Cotización histórica {q['code']}", q["execution_date"], q["execution_date"], "Ejecutada", min(q["source_rows"])])
+            w.writerow([q["code"], data["maps"]["client_id"][q["client"]], (data["maps"]["exec_id"][q["executive"]] if q["executive"] else ""), f"Cotización histórica {q['code']}", q["execution_date"] or "", q["execution_date"] or "", "Ejecutada", min(q["source_rows"])])
     with (out / "lineas.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["id_linea", "codigo_cotizacion", "id_categoria", "descripcion", "id_proveedor", "dias", "cantidad", "valor_unitario", "costo_unitario", "es_cortesia", "motivo_cortesia", "aprobado_por", "fila_origen"])
@@ -450,12 +469,64 @@ def load(url: str, secret: str, payload: dict) -> dict:
         return json.loads(response.read() or b"{}")
 
 
+def apply_source_totals(payload: dict, execute: bool, batch: int) -> int:
+    """Escribe en líneas ya cargadas los totales de origen y la cortesía. Dry-run por defecto."""
+    quotes = []
+    for q in payload["quotes"]:
+        lines = [
+            {
+                "id": line["id"],
+                "source_value_total": line["source_value_total"],
+                "source_cost_total": line["source_cost_total"],
+                "is_courtesy": line["is_courtesy"],
+                "courtesy_reason": line["courtesy_reason"],
+                "approved_by": line["approved_by"],
+            }
+            for line in q["lines"]
+        ]
+        quotes.append({"code": q["code"], "lines": lines})
+    total_lines = sum(len(q["lines"]) for q in quotes)
+    print(f"Corrección: {len(quotes)} cotizaciones, {total_lines} líneas.")
+    if not execute:
+        print("Simulación: no se escribió en la base de datos. Use --execute para aplicar.")
+        return 0
+    url = os.environ.get("NEXT_PUBLIC_SUPABASE_URL", "")
+    secret = os.environ.get("SUPABASE_SECRET_KEY", "")
+    if not url or not secret:
+        print("Falta NEXT_PUBLIC_SUPABASE_URL o SUPABASE_SECRET_KEY", file=sys.stderr)
+        return 2
+    updated = missing = failed = 0
+    for start in range(0, len(quotes), batch):
+        body = {"organization_id": HERO_ORGANIZATION_ID, "quotes": quotes[start:start + batch]}
+        try:
+            result = rpc(url, secret, "quote_apply_source_totals", body)
+            updated += result.get("lines_updated", 0)
+            missing += result.get("lines_not_found", 0)
+        except urllib.error.HTTPError as error:
+            failed += len(body["quotes"])
+            print(f"Lote desde la cotización {start}: rechazado ({error.code}). Ningún cambio de ese lote quedó aplicado.", file=sys.stderr)
+    print(f"Líneas corregidas: {updated}. No encontradas: {missing}. Cotizaciones en lotes rechazados: {failed}.")
+    return 1 if failed or missing else 0
+
+
+def rpc(url: str, secret: str, name: str, body: dict) -> dict:
+    request = urllib.request.Request(
+        url.rstrip("/") + f"/rest/v1/rpc/{name}",
+        data=json.dumps(body).encode(),
+        method="POST",
+        headers={"apikey": secret, "Authorization": f"Bearer {secret}", "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(request, timeout=120) as response:
+        return json.loads(response.read() or b"{}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("workbook", type=Path, help="Libro .xlsx histórico (fuera del repositorio)")
     parser.add_argument("--out", type=Path, required=True, help="Carpeta de salida (fuera del repositorio)")
     parser.add_argument("--batch", type=int, default=50, help="Cotizaciones por lote al cargar")
     parser.add_argument("--execute", action="store_true", help="Carga en Supabase con SUPABASE_SECRET_KEY")
+    parser.add_argument("--apply-source-totals", action="store_true", help="Corrige cotizaciones ya cargadas con los totales de origen (no crea ni borra cotizaciones)")
     args = parser.parse_args()
 
     load_local_environment()
@@ -478,6 +549,8 @@ def main() -> int:
     for message, count in sorted(report["advertencias"].items(), key=lambda kv: -kv[1]):
         print(f"  {count:6d}  {message}")
 
+    if args.apply_source_totals:
+        return apply_source_totals(payload, args.execute, args.batch)
     if not args.execute:
         print("Simulación: no se escribió en la base de datos. Use --execute para cargar.")
         return 0
