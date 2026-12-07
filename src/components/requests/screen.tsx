@@ -925,6 +925,7 @@ function ActionDialog({
     "ask_info",
     "respond",
     "complete",
+    "complete_and_delete",
     "cancel",
     "reopen",
     "comment",
@@ -971,11 +972,15 @@ function ActionDialog({
         <p>
           {operation === "delete"
             ? "Se eliminará este borrador. Esta acción no se permite para solicitudes enviadas."
-            : operation === "complete"
-              ? "Confirma qué se realizó. La resolución quedará en el historial."
-              : operation === "cancel"
-                ? "La solicitud se conservará con el motivo y la fecha de cancelación."
-                : "El cambio quedará registrado con tu usuario y fecha."}
+            : operation === "delete_completed"
+              ? "Se eliminará esta solicitud completada con sus comentarios e historial. El registro de auditoría se conserva. Esta acción no se puede deshacer."
+              : operation === "complete_and_delete"
+                ? "Se completará y se eliminará la solicitud con sus comentarios e historial. El registro de auditoría se conserva. Esta acción no se puede deshacer."
+                : operation === "complete"
+                  ? "Confirma qué se realizó. La resolución quedará en el historial."
+                  : operation === "cancel"
+                    ? "La solicitud se conservará con el motivo y la fecha de cancelación."
+                    : "El cambio quedará registrado con tu usuario y fecha."}
         </p>
         {requiresMessage ? (
           <label className="field">
